@@ -1,0 +1,11 @@
+bin/
+obj/
+*.log
+sample-board.json
+
+__pycache__/
+*.pyc
+*.tmp
+
+# Regenerable PDF text extracts and rendered previews
+Docs/Extracted/

@@ -1,0 +1,204 @@
+{
+  "files": [
+    {
+      "sha256": "D4185B650CFF17D43330CDDD8A0EA56CDF0050CC574C09411C0C013140E03593",
+      "path": "Domain\\BoardChange.cs"
+    },
+    {
+      "sha256": "AA09B3AEC5FB64B304C48BCD4108C8B86EFDFC8E6E3A365E35E4357016DCAFA0",
+      "path": "Domain\\BoardCut.cs"
+    },
+    {
+      "sha256": "33D707068A0F376A6493AB561665A6F2E4CC00C405295771DEC3214FCC4A8815",
+      "path": "Domain\\BoardDefinition.cs"
+    },
+    {
+      "sha256": "C443E860C7C80BEC72FA3AC6A555FEEE82EE4F877129A738C0C1F98B820B1CD4",
+      "path": "Domain\\BoardGeometry.cs"
+    },
+    {
+      "sha256": "63130CEB97003435A4FB06D2CBEC2E81104FEF5A5482A762A6C6DC88E47F838A",
+      "path": "Domain\\BoardRating.cs"
+    },
+    {
+      "sha256": "ADCAF27D781AC8FEAAC25B8B2BE6D4528759D3E94BFD524852CAF0F77667D74D",
+      "path": "Domain\\BoardRules.cs"
+    },
+    {
+      "sha256": "8C291B96CF2A4D9779C02DCBE2CF1579C40E92A87E723E32C245F188487E4DEE",
+      "path": "Domain\\BoardSearchResult.cs"
+    },
+    {
+      "sha256": "8D414D3B063E82CF23D52B9DFE33BE357A868C6FA73FB5981E347B862C20580B",
+      "path": "Domain\\BoardSnapshot.cs"
+    },
+    {
+      "sha256": "2CC70717AFD8976A6E3510EA97C0D82E8DC4320B8164A4C041BAB6E9A4436B9C",
+      "path": "Domain\\BoardSolver.cs"
+    },
+    {
+      "sha256": "28B1C145FB7DA65B643EA91F67FB826DB064F8ED62C9335DEDFE67DE66A91333",
+      "path": "Domain\\BoardState.cs"
+    },
+    {
+      "sha256": "04B24170B6BD0139AC13D2AE364E725E78BE3B322521AA134DA6BEEA894A5E9F",
+      "path": "Domain\\BoosterAvailability.cs"
+    },
+    {
+      "sha256": "0E4F610BEBBB347F0AE9C94AA6DE403BE66129D101B65130F85A1ACC75B8B4AD",
+      "path": "Domain\\BouquetArrangement.cs"
+    },
+    {
+      "sha256": "8BC5441320DAC896D1CDD9AA32817973F7E448C1342727F1750666211AEE175B",
+      "path": "Domain\\CutPreview.cs"
+    },
+    {
+      "sha256": "B1E500D577D9E6B25B2C3BF259D41D5DC250B47CA9F90E6AECC5EA27A3846593",
+      "path": "Generation\\FlowerDescriptor.cs"
+    },
+    {
+      "sha256": "7537E50B8C033F0A4ED05EBB8AEF30D6ABD2EACEE436779BCFFA86C90D670EE5",
+      "path": "Generation\\GenerationMethod.cs"
+    },
+    {
+      "sha256": "BA3477AA39628DF15BDF49E1E7018696C128756FF95542A456C8FBE81554A940",
+      "path": "Generation\\GenerationRequest.cs"
+    },
+    {
+      "sha256": "641FE90B7CCDEB83D93B215C7BDE97FEEBC43ECE301904C2506D4606C276FF17",
+      "path": "Generation\\GenerationResult.cs"
+    },
+    {
+      "sha256": "C3F3FCABADE4476DDDAB90D7A7CC24B8FD7E89133186B21CCBCB6D75FF3B4134",
+      "path": "Generation\\GenerationService.cs"
+    },
+    {
+      "sha256": "BB3A3A597F61EF95B8C23D7EB7CB4C0563DA8C63F1B8B978835E729CC9CC6D76",
+      "path": "Generation\\GenerationTuning.cs"
+    },
+    {
+      "sha256": "36AC24759992BB50D52C4AE0C20DD8C1F505BD621C839EA06B66A6D32F9843AB",
+      "path": "Generation\\Construction\\BnsPrebuiltBoardsData.cs"
+    },
+    {
+      "sha256": "60BED4FD37DF947D975C48D4195971ED957AE93C1CC40F82376A90CF7787FEA1",
+      "path": "Generation\\Construction\\BouquetBoardAlgorithm.cs"
+    },
+    {
+      "sha256": "21D9F5913CF1A6DBCA58CD016E354394E86EC8B026C6CA6E911E413460ED0923",
+      "path": "Generation\\Construction\\BouquetBoardExperiments.cs"
+    },
+    {
+      "sha256": "6FF57DC3B6B4C1366BC5DE3B59841D271E871D5797A32811641F354DCC4AB4B7",
+      "path": "Generation\\Construction\\BouquetBoardMetrics.cs"
+    },
+    {
+      "sha256": "5D8B28AB978C052D56ED2A8090D170132472C23C09602DA5F317B03858D5CAA5",
+      "path": "Generation\\Construction\\BouquetDifficulty.cs"
+    },
+    {
+      "sha256": "DCEDAA10E30E0376A15E141C39D363AE7E0A02E49AE42ABDE89698BAA357AE51",
+      "path": "Generation\\Construction\\BouquetDrag.cs"
+    },
+    {
+      "sha256": "855BBFDCDD6C585ED3851762514A16788382D974BAA8E3372F1CB8FFD8394317",
+      "path": "Generation\\Construction\\BouquetExperimentParameters.cs"
+    },
+    {
+      "sha256": "F8CFE67E35190F9358A8C50E8F701E6EF54005FD0F10FD274C3BE55230435CC2",
+      "path": "Generation\\Construction\\BouquetFlowerProfile.cs"
+    },
+    {
+      "sha256": "29B237E46DD804F84214322B69ABDF6188AC5A0FA5BD0B91A21145A52EE87D25",
+      "path": "Generation\\Construction\\BouquetGenerationProfile.cs"
+    },
+    {
+      "sha256": "1530A912936428183D03F3F4AD84F6C314E7DF784EE26E917DF275918EEE2218",
+      "path": "Generation\\Construction\\BouquetGenerator.cs"
+    },
+    {
+      "sha256": "F97FC716F793C189023D9E28C9D1635EC231C3DE76499806F8B3D23B4C9C1402",
+      "path": "Generation\\Construction\\BouquetGeneratorSettings.cs"
+    },
+    {
+      "sha256": "6BDEAF99D9AD78C4E86757FFE9915FA76AE7066E2EB84E1E668A9B6E57D7E246",
+      "path": "Generation\\Construction\\BouquetLevel.cs"
+    },
+    {
+      "sha256": "2CA3D5FBEC8D4DBE37B300AF9A50AA2A567BF8DB77DFEE1D8F6D3D0FD2BAD7F1",
+      "path": "Generation\\Construction\\BouquetPuzzle.cs"
+    },
+    {
+      "sha256": "394EC2E61536249F3F312AFDF4DEA0D488F668E7C5CF57DF299EB2C6DB9CCEEF",
+      "path": "Generation\\Construction\\BouquetThemes.cs"
+    },
+    {
+      "sha256": "C0C6E7DA8585B7A8E6246A88775B1A50888EB7EB8E624552660E3F1817F86ED6",
+      "path": "Generation\\Construction\\Cut.cs"
+    },
+    {
+      "sha256": "C46D93D0DF79599691B599F54F13AD9E64A29322395A9CF704E6DD594FEAC77F",
+      "path": "Generation\\Construction\\DependencyBoardAlgorithm.cs"
+    },
+    {
+      "sha256": "F5737F11EFAA11BA7737F81849D76FB316FC542CB29F6782CE1464969FBB9637",
+      "path": "Generation\\Construction\\DependencyChainSettings.cs"
+    },
+    {
+      "sha256": "C51312014E1696495436D29AEAF130BF746DCC86BE9FF54C862B68CDDE45D1F9",
+      "path": "Generation\\Construction\\ExperimentBoardSearch.cs"
+    },
+    {
+      "sha256": "6EC326678315B100A50927AAEBDADCF2BBB08A04B63916693FA42E5F1B7CC186",
+      "path": "Generation\\Construction\\ExperimentSearchLimitException.cs"
+    },
+    {
+      "sha256": "0F4209B3B2DB197A4B98F64AFCD152700283CE67137B72E72304461C6FF2CC27",
+      "path": "Generation\\Construction\\IBouquetBoardAlgorithm.cs"
+    },
+    {
+      "sha256": "E7F2E814AB80D2946D6D38EB7C4911EEEA85676E67F3906B4EECE1EEFE287CCC",
+      "path": "Generation\\Construction\\InterlockWeaveAlgorithm.cs"
+    },
+    {
+      "sha256": "C0AC252C3924A75998D28F4A91745E8157DFDEE1AA8F7E70C194CF89DA43267E",
+      "path": "Generation\\Construction\\PrebuiltDecisionQuality.cs"
+    },
+    {
+      "sha256": "7B704A596F1CF4E4BA3C41715F3A23578E7F3BA2D1881053194DDF61AC0E0A20",
+      "path": "Generation\\Construction\\PrebuiltStyleAlgorithm.cs"
+    },
+    {
+      "sha256": "59F80AA1D859DC11BF94E854DDFF34C011D810E2CA8DA32A7DA58204C190025D",
+      "path": "Generation\\Construction\\PushInsertAlgorithm.cs"
+    },
+    {
+      "sha256": "851802D0F339D7CE4B071F441606B7EC0872D37E98D9D4D303CE6773A021B66D",
+      "path": "Generation\\Construction\\PushInsertDependencyGuard.cs"
+    },
+    {
+      "sha256": "C512C953A9CB61286E6CEDC011DB6C097A7EAAC6BA4101DD16F6919CECC28AF3",
+      "path": "Generation\\Construction\\ScreenshotBoardsAlgorithm.cs"
+    },
+    {
+      "sha256": "D1890D97570D7BB602EBCEF0A03D9CEEA2C7BBB536E580C4D23A194E4CD202CC",
+      "path": "Generation\\Construction\\SolvableShuffleAlgorithm.cs"
+    },
+    {
+      "sha256": "4E621A4905828387E8CA9B055E95006AC20B5B0A1551F910BB1BFE528951E6A3",
+      "path": "Generation\\Construction\\SpiderBoardAlgorithm.cs"
+    },
+    {
+      "sha256": "059200E9B910122C781D2E80A1A8E65A6F6B1804331FF44DD9C21270666A4A01",
+      "path": "Generation\\Construction\\SpiderSettings.cs"
+    },
+    {
+      "sha256": "0E1BCC4064932B9D8DCAD1DBCBDD78444B40963F0091C06A02A672327DB87354",
+      "path": "Generation\\Construction\\SpiderSolutionMode.cs"
+    }
+  ],
+  "branch": "codex/bouquet-mvp",
+  "source": "B:\\Work\\BoMoMe\\Projects\\Bouquet_Puzzle\\Assets\\_GameAssets\\Features\\Bouquet",
+  "note": "Includes uncommitted No fillers implementation. Snapshot, not a live dependency.",
+  "commit": "2a61b4abf6cdf1cef2071877ba6db3218e2b215d"
+}

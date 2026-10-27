@@ -1,0 +1,670 @@
+{
+  "id": "bns-pck_7x7_sam_p1-069",
+  "fingerprint": "f901a8910e213fd477e22f974475bba9bd5a66f74c27034642925ba9d1430b44",
+  "source": {
+    "pack": "pck_7x7_sam_p1.dat",
+    "level": 69,
+    "sha256": "cbe6a86a59247141fb663806f3113acd1c2659ac751d6ec25aeb355b46589f64"
+  },
+  "method": "Prebuilt",
+  "profile": "Recorded",
+  "width": 7,
+  "height": 7,
+  "size": 7,
+  "cells": [
+    6,
+    1,
+    5,
+    3,
+    1,
+    1,
+    1,
+    6,
+    6,
+    4,
+    2,
+    3,
+    4,
+    6,
+    5,
+    3,
+    1,
+    2,
+    2,
+    2,
+    6,
+    3,
+    6,
+    1,
+    3,
+    1,
+    5,
+    3,
+    5,
+    5,
+    1,
+    6,
+    1,
+    2,
+    5,
+    4,
+    6,
+    4,
+    5,
+    6,
+    4,
+    3,
+    5,
+    4,
+    5,
+    2,
+    6,
+    3,
+    3
+  ],
+  "solution": [
+    {
+      "start": 13,
+      "end": 20
+    },
+    {
+      "start": 47,
+      "end": 41
+    },
+    {
+      "start": 0,
+      "end": 8
+    },
+    {
+      "start": 35,
+      "end": 43
+    },
+    {
+      "start": 42,
+      "end": 44
+    },
+    {
+      "start": 4,
+      "end": 6
+    },
+    {
+      "start": 16,
+      "end": 23
+    },
+    {
+      "start": 39,
+      "end": 46
+    },
+    {
+      "start": 10,
+      "end": 18
+    },
+    {
+      "start": 2,
+      "end": 26
+    },
+    {
+      "start": 19,
+      "end": 33
+    },
+    {
+      "start": 11,
+      "end": 27
+    },
+    {
+      "start": 9,
+      "end": 12
+    },
+    {
+      "start": 21,
+      "end": 3
+    },
+    {
+      "start": 7,
+      "end": 31
+    },
+    {
+      "start": 30,
+      "end": 32
+    },
+    {
+      "start": 28,
+      "end": 34
+    },
+    {
+      "start": 22,
+      "end": 36
+    },
+    {
+      "start": 14,
+      "end": 38
+    },
+    {
+      "start": 37,
+      "end": 40
+    },
+    {
+      "start": 24,
+      "end": 48
+    },
+    {
+      "start": 17,
+      "end": 45
+    },
+    {
+      "start": 1,
+      "end": 25
+    }
+  ],
+  "certified": true,
+  "status": "Succeeded",
+  "analysis": {
+    "version": "geometry-v1",
+    "computedAt": "2026-10-26T02:07:01.560564+00:00",
+    "groups": 23,
+    "construction": [
+      {
+        "cut": {
+          "start": 1,
+          "end": 25
+        },
+        "path": [
+          1,
+          9,
+          17,
+          25
+        ],
+        "removed": [
+          1,
+          25
+        ],
+        "type": 1
+      },
+      {
+        "cut": {
+          "start": 17,
+          "end": 45
+        },
+        "path": [
+          17,
+          24,
+          31,
+          38,
+          45
+        ],
+        "removed": [
+          17,
+          45
+        ],
+        "type": 2
+      },
+      {
+        "cut": {
+          "start": 24,
+          "end": 48
+        },
+        "path": [
+          24,
+          32,
+          40,
+          48
+        ],
+        "removed": [
+          24,
+          48
+        ],
+        "type": 3
+      },
+      {
+        "cut": {
+          "start": 37,
+          "end": 40
+        },
+        "path": [
+          37,
+          38,
+          39,
+          40
+        ],
+        "removed": [
+          37,
+          40
+        ],
+        "type": 4
+      },
+      {
+        "cut": {
+          "start": 14,
+          "end": 38
+        },
+        "path": [
+          14,
+          22,
+          30,
+          38
+        ],
+        "removed": [
+          14,
+          38
+        ],
+        "type": 5
+      },
+      {
+        "cut": {
+          "start": 22,
+          "end": 36
+        },
+        "path": [
+          22,
+          29,
+          36
+        ],
+        "removed": [
+          22,
+          36
+        ],
+        "type": 6
+      },
+      {
+        "cut": {
+          "start": 28,
+          "end": 34
+        },
+        "path": [
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "removed": [
+          28,
+          29,
+          34
+        ],
+        "type": 5
+      },
+      {
+        "cut": {
+          "start": 30,
+          "end": 32
+        },
+        "path": [
+          30,
+          31,
+          32
+        ],
+        "removed": [
+          30,
+          32
+        ],
+        "type": 1
+      },
+      {
+        "cut": {
+          "start": 7,
+          "end": 31
+        },
+        "path": [
+          7,
+          15,
+          23,
+          31
+        ],
+        "removed": [
+          7,
+          31
+        ],
+        "type": 6
+      },
+      {
+        "cut": {
+          "start": 21,
+          "end": 3
+        },
+        "path": [
+          21,
+          15,
+          9,
+          3
+        ],
+        "removed": [
+          21,
+          15,
+          3
+        ],
+        "type": 3
+      },
+      {
+        "cut": {
+          "start": 9,
+          "end": 12
+        },
+        "path": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "removed": [
+          9,
+          12
+        ],
+        "type": 4
+      },
+      {
+        "cut": {
+          "start": 11,
+          "end": 27
+        },
+        "path": [
+          11,
+          19,
+          27
+        ],
+        "removed": [
+          11,
+          27
+        ],
+        "type": 3
+      },
+      {
+        "cut": {
+          "start": 19,
+          "end": 33
+        },
+        "path": [
+          19,
+          26,
+          33
+        ],
+        "removed": [
+          19,
+          33
+        ],
+        "type": 2
+      },
+      {
+        "cut": {
+          "start": 2,
+          "end": 26
+        },
+        "path": [
+          2,
+          10,
+          18,
+          26
+        ],
+        "removed": [
+          2,
+          26
+        ],
+        "type": 5
+      },
+      {
+        "cut": {
+          "start": 10,
+          "end": 18
+        },
+        "path": [
+          10,
+          18
+        ],
+        "removed": [
+          10,
+          18
+        ],
+        "type": 2
+      },
+      {
+        "cut": {
+          "start": 39,
+          "end": 46
+        },
+        "path": [
+          39,
+          46
+        ],
+        "removed": [
+          39,
+          46
+        ],
+        "type": 6
+      },
+      {
+        "cut": {
+          "start": 16,
+          "end": 23
+        },
+        "path": [
+          16,
+          23
+        ],
+        "removed": [
+          16,
+          23
+        ],
+        "type": 1
+      },
+      {
+        "cut": {
+          "start": 4,
+          "end": 6
+        },
+        "path": [
+          4,
+          5,
+          6
+        ],
+        "removed": [
+          4,
+          5,
+          6
+        ],
+        "type": 1
+      },
+      {
+        "cut": {
+          "start": 42,
+          "end": 44
+        },
+        "path": [
+          42,
+          43,
+          44
+        ],
+        "removed": [
+          42,
+          44
+        ],
+        "type": 5
+      },
+      {
+        "cut": {
+          "start": 35,
+          "end": 43
+        },
+        "path": [
+          35,
+          43
+        ],
+        "removed": [
+          35,
+          43
+        ],
+        "type": 4
+      },
+      {
+        "cut": {
+          "start": 0,
+          "end": 8
+        },
+        "path": [
+          0,
+          8
+        ],
+        "removed": [
+          0,
+          8
+        ],
+        "type": 6
+      },
+      {
+        "cut": {
+          "start": 47,
+          "end": 41
+        },
+        "path": [
+          47,
+          41
+        ],
+        "removed": [
+          47,
+          41
+        ],
+        "type": 3
+      },
+      {
+        "cut": {
+          "start": 13,
+          "end": 20
+        },
+        "path": [
+          13,
+          20
+        ],
+        "removed": [
+          13,
+          20
+        ],
+        "type": 6
+      }
+    ],
+    "depth": 15,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        3,
+        15
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        18,
+        19
+      ]
+    ],
+    "diagonal": 11,
+    "directions": {
+      "vertical": 6,
+      "diagonal": 11,
+      "horizontal": 6
+    },
+    "openings": 28,
+    "flowers": 49,
+    "typeCounts": {
+      "6": 10,
+      "1": 9,
+      "5": 9,
+      "3": 9,
+      "4": 6,
+      "2": 6
+    },
+    "gapCuts": 15,
+    "branchingGroups": 6,
+    "interpretation": "Certificate-relative geometric dependencies; not forced player order or a difficulty score."
+  },
+  "findings": [],
+  "solverResults": []
+}

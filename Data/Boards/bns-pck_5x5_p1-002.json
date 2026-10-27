@@ -1,0 +1,169 @@
+{
+  "id": "bns-pck_5x5_p1-002",
+  "fingerprint": "bcfaa0bbb103fe4be54bc968139a033d6d7616ede6dce4889e844ae7daa7bf04",
+  "source": {
+    "pack": "pck_5x5_p1.dat",
+    "level": 2,
+    "sha256": "802ef7a403e54264702e276ee51d95a07366bfd07e82b0d3403baf0f08da312d"
+  },
+  "method": "Prebuilt",
+  "profile": "Recorded",
+  "width": 5,
+  "height": 5,
+  "size": 5,
+  "cells": [
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    0,
+    0,
+    1,
+    4,
+    0,
+    0,
+    2,
+    3,
+    2,
+    4,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "solution": [
+    {
+      "start": 1,
+      "end": 19
+    },
+    {
+      "start": 17,
+      "end": 9
+    },
+    {
+      "start": 16,
+      "end": 18
+    },
+    {
+      "start": 20,
+      "end": 8
+    }
+  ],
+  "certified": true,
+  "status": "Succeeded",
+  "analysis": {
+    "version": "geometry-v1",
+    "computedAt": "2026-10-26T02:06:59.716048+00:00",
+    "groups": 4,
+    "construction": [
+      {
+        "cut": {
+          "start": 20,
+          "end": 8
+        },
+        "path": [
+          20,
+          16,
+          12,
+          8
+        ],
+        "removed": [
+          20,
+          12,
+          8
+        ],
+        "type": 1
+      },
+      {
+        "cut": {
+          "start": 16,
+          "end": 18
+        },
+        "path": [
+          16,
+          17,
+          18
+        ],
+        "removed": [
+          16,
+          18
+        ],
+        "type": 2
+      },
+      {
+        "cut": {
+          "start": 17,
+          "end": 9
+        },
+        "path": [
+          17,
+          13,
+          9
+        ],
+        "removed": [
+          17,
+          9
+        ],
+        "type": 3
+      },
+      {
+        "cut": {
+          "start": 1,
+          "end": 19
+        },
+        "path": [
+          1,
+          7,
+          13,
+          19
+        ],
+        "removed": [
+          1,
+          13,
+          19
+        ],
+        "type": 4
+      }
+    ],
+    "depth": 4,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "diagonal": 3,
+    "directions": {
+      "diagonal": 3,
+      "horizontal": 1
+    },
+    "openings": 4,
+    "flowers": 10,
+    "typeCounts": {
+      "4": 3,
+      "1": 3,
+      "3": 2,
+      "2": 2
+    },
+    "gapCuts": 4,
+    "branchingGroups": 0,
+    "interpretation": "Certificate-relative geometric dependencies; not forced player order or a difficulty score."
+  },
+  "findings": [],
+  "solverResults": []
+}

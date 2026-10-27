@@ -1,0 +1,997 @@
+{
+  "summary": {
+    "PushInsert": {
+      "random-viable": {
+        "clears": 188,
+        "trials": 640
+      },
+      "smallest-type": {
+        "clears": 456,
+        "trials": 640
+      }
+    },
+    "ChoiceWeave": {
+      "random-viable": {
+        "clears": 265,
+        "trials": 640
+      },
+      "smallest-type": {
+        "clears": 187,
+        "trials": 640
+      }
+    },
+    "Prebuilt": {
+      "random-viable": {
+        "clears": 191,
+        "trials": 640
+      },
+      "smallest-type": {
+        "clears": 395,
+        "trials": 640
+      }
+    }
+  },
+  "boards": [
+    {
+      "cohort": "PushInsert",
+      "id": "generated-2ccb6a3bbd58ddf8f2a5ed9a",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 2,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 6,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-f03bd01a3261753cb9312c13",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 16,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 17,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-c4c6bfd750adbdd538e63ae2",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 6,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-2e3b027b796efb5dbe0df18e",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 9,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-68a1a9e7c8df0fb17b5553e9",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 4,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-e3b14ca7961b27a43ea6c4de",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 1,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 6,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-ac6c66db00d6d0e9bf8e4798",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 23,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 21,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-afc1c5201dcba1742f2283f5",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 7,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 12,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-b64e321d56c399e445c16e91",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 8,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-a8a0c5d41ae3cdb2a05c5631",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 9,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-9d28b2a4ee1c0879b9364b64",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 16,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-42a508ec0065a379f83f1a60",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 6,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-11ac3aa90138440ad45278ad",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 3,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 23,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-afa3398da9ce36fae81cff0d",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 2,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 7,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-fd837f2175b442ea4645b50f",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 7,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-57091308a43c95aef4b8ae6c",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 7,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-88202238abe2acf4bdd8d372",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 32,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-a9595638936f40ac413006dd",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 2,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 5,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-a2ab31278f3b3e2fcef502a9",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 21,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "PushInsert",
+      "id": "generated-39a5382442dfa4eb69f53f94",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 7,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 7,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-7f5e6180cbee2b911ec382df",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 1,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 2,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-4b138ea56ff0a79b141a8262",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 8,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 0,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-ad7bb7a279d3003dbb468823",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 21,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 3,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-e9ed9dc2c819ea7a6eb153fb",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 21,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 0,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-3e8963107470ae5ea4726a3b",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 19,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 1,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-6a2a33de9c1b237a2798eda8",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 17,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-320ad2f933a3e57056261db4",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 3,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 12,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-bee0c16c725bcc6d64ccfe1c",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 5,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 13,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-292a434f987539a1030d983a",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 4,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 15,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-bc9cbcd04ced9cc3dd14941c",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 17,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-8309b74c9677d293bf31ea3f",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 2,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 3,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-b4b6eafa0021465f74461971",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 22,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 2,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-dabb037fd24d8210bf7c7d2a",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 26,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 2,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-17ee0e235d3e53ec1677f766",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 4,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 0,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-d7a4f4dfab025713c103fb35",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 12,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 0,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-7cb5498136486f58d5b948f4",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 23,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 1,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-aaa6b3f9ee836c7cd9d35635",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 19,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-d306b96f5a589f120153554e",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 21,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 0,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-b9e3415ec901b32eb4e1b8a2",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 0,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "ChoiceWeave",
+      "id": "generated-82c7dd91b00c1c13d2ab1c28",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 20,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 5,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_p1-017",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 2,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 3,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_p1-049",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 2,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 0,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_p1-082",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 1,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 9,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_p2-014",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 4,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_p2-047",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 10,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_p2-079",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 11,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_p3-012",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 8,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_p3-044",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 16,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 0,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_p3-077",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 3,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_p4-009",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 10,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_p4-042",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 2,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 4,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_pro_p1-024",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 0,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 2,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_pro_p1-057",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 9,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 0,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_pro_p1-089",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 6,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_pro_p2-022",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 3,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 0,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_pro_p2-054",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 31,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_pro_p2-087",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 18,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_sam_p1-019",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 13,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 25,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_sam_p1-052",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 32,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    },
+    {
+      "cohort": "Prebuilt",
+      "id": "bns-pck_5x5_sam_p1-084",
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 10,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 32,
+          "trials": 32
+        }
+      }
+    }
+  ],
+  "limitations": "Independent diagnostic policies, not human playtests; same 20-board cohorts, no new generation."
+}

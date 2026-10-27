@@ -1,0 +1,543 @@
+{
+  "id": "bns-pck_5x5_p4-042",
+  "fingerprint": "8ffd440131f8ebb9727c106e1e3bd6035af22d68076793e7de6f3f056e0f4869",
+  "source": {
+    "pack": "pck_5x5_p4.dat",
+    "level": 42,
+    "sha256": "39bd2d9c6708e3fc076016b46dce68cda9c35162591b9eeeba64d24d6c20b519"
+  },
+  "method": "Prebuilt",
+  "profile": "Recorded",
+  "width": 5,
+  "height": 5,
+  "size": 5,
+  "cells": [
+    1,
+    1,
+    2,
+    4,
+    1,
+    5,
+    2,
+    5,
+    5,
+    3,
+    2,
+    3,
+    1,
+    4,
+    5,
+    3,
+    2,
+    3,
+    5,
+    2,
+    1,
+    3,
+    5,
+    4,
+    4
+  ],
+  "solution": [
+    {
+      "start": 23,
+      "end": 24
+    },
+    {
+      "start": 15,
+      "end": 11
+    },
+    {
+      "start": 0,
+      "end": 1
+    },
+    {
+      "start": 22,
+      "end": 14
+    },
+    {
+      "start": 10,
+      "end": 2
+    },
+    {
+      "start": 5,
+      "end": 8
+    },
+    {
+      "start": 3,
+      "end": 13
+    },
+    {
+      "start": 21,
+      "end": 9
+    },
+    {
+      "start": 16,
+      "end": 19
+    },
+    {
+      "start": 20,
+      "end": 4
+    }
+  ],
+  "certified": true,
+  "status": "Succeeded",
+  "analysis": {
+    "version": "geometry-v1",
+    "computedAt": "2026-10-26T02:06:59.916934+00:00",
+    "groups": 10,
+    "construction": [
+      {
+        "cut": {
+          "start": 20,
+          "end": 4
+        },
+        "path": [
+          20,
+          16,
+          12,
+          8,
+          4
+        ],
+        "removed": [
+          20,
+          12,
+          4
+        ],
+        "type": 1
+      },
+      {
+        "cut": {
+          "start": 16,
+          "end": 19
+        },
+        "path": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "removed": [
+          16,
+          19
+        ],
+        "type": 2
+      },
+      {
+        "cut": {
+          "start": 21,
+          "end": 9
+        },
+        "path": [
+          21,
+          17,
+          13,
+          9
+        ],
+        "removed": [
+          21,
+          17,
+          9
+        ],
+        "type": 3
+      },
+      {
+        "cut": {
+          "start": 3,
+          "end": 13
+        },
+        "path": [
+          3,
+          8,
+          13
+        ],
+        "removed": [
+          3,
+          13
+        ],
+        "type": 4
+      },
+      {
+        "cut": {
+          "start": 5,
+          "end": 8
+        },
+        "path": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "removed": [
+          5,
+          7,
+          8
+        ],
+        "type": 5
+      },
+      {
+        "cut": {
+          "start": 10,
+          "end": 2
+        },
+        "path": [
+          10,
+          6,
+          2
+        ],
+        "removed": [
+          10,
+          6,
+          2
+        ],
+        "type": 2
+      },
+      {
+        "cut": {
+          "start": 22,
+          "end": 14
+        },
+        "path": [
+          22,
+          18,
+          14
+        ],
+        "removed": [
+          22,
+          18,
+          14
+        ],
+        "type": 5
+      },
+      {
+        "cut": {
+          "start": 0,
+          "end": 1
+        },
+        "path": [
+          0,
+          1
+        ],
+        "removed": [
+          0,
+          1
+        ],
+        "type": 1
+      },
+      {
+        "cut": {
+          "start": 15,
+          "end": 11
+        },
+        "path": [
+          15,
+          11
+        ],
+        "removed": [
+          15,
+          11
+        ],
+        "type": 3
+      },
+      {
+        "cut": {
+          "start": 23,
+          "end": 24
+        },
+        "path": [
+          23,
+          24
+        ],
+        "removed": [
+          23,
+          24
+        ],
+        "type": 4
+      }
+    ],
+    "depth": 6,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "diagonal": 5,
+    "directions": {
+      "horizontal": 4,
+      "diagonal": 5,
+      "vertical": 1
+    },
+    "openings": 15,
+    "flowers": 25,
+    "typeCounts": {
+      "1": 5,
+      "2": 5,
+      "4": 4,
+      "5": 6,
+      "3": 5
+    },
+    "gapCuts": 5,
+    "branchingGroups": 1,
+    "interpretation": "Certificate-relative geometric dependencies; not forced player order or a difficulty score."
+  },
+  "findings": [],
+  "solverResults": [],
+  "researchAnalyses": {
+    "whole-type-purge-v1": {
+      "version": "whole-type-purge-v1",
+      "computedAt": "2026-10-26T03:48:26.244035+00:00",
+      "sourceFingerprint": "8ffd440131f8ebb9727c106e1e3bd6035af22d68076793e7de6f3f056e0f4869",
+      "paper": "Single-Player_and_Two-Player_Buttons_Scissors_Game.pdf, Remark 2 (p3)",
+      "conditions": "Original board and certificate-prefix states; complete-type legal cuts only; smallest type-count tie policy; no search.",
+      "states": [
+        {
+          "certificateFraction": 0,
+          "prefixCuts": 0,
+          "remaining": 25,
+          "availableWholeTypeCuts": 0,
+          "cascadeRemoved": 0,
+          "cascadeRemovedFraction": 0.0,
+          "cascadeClears": false,
+          "cascade": []
+        },
+        {
+          "certificateFraction": 0.25,
+          "prefixCuts": 2,
+          "remaining": 21,
+          "availableWholeTypeCuts": 0,
+          "cascadeRemoved": 0,
+          "cascadeRemovedFraction": 0.0,
+          "cascadeClears": false,
+          "cascade": []
+        },
+        {
+          "certificateFraction": 0.5,
+          "prefixCuts": 5,
+          "remaining": 13,
+          "availableWholeTypeCuts": 1,
+          "cascadeRemoved": 13,
+          "cascadeRemovedFraction": 1.0,
+          "cascadeClears": true,
+          "cascade": [
+            {
+              "type": 5,
+              "cells": [
+                5,
+                7,
+                8
+              ]
+            },
+            {
+              "type": 4,
+              "cells": [
+                3,
+                13
+              ]
+            },
+            {
+              "type": 3,
+              "cells": [
+                9,
+                17,
+                21
+              ]
+            },
+            {
+              "type": 2,
+              "cells": [
+                16,
+                19
+              ]
+            },
+            {
+              "type": 1,
+              "cells": [
+                4,
+                12,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "certificateFraction": 0.75,
+          "prefixCuts": 7,
+          "remaining": 8,
+          "availableWholeTypeCuts": 1,
+          "cascadeRemoved": 8,
+          "cascadeRemovedFraction": 1.0,
+          "cascadeClears": true,
+          "cascade": [
+            {
+              "type": 3,
+              "cells": [
+                9,
+                17,
+                21
+              ]
+            },
+            {
+              "type": 2,
+              "cells": [
+                16,
+                19
+              ]
+            },
+            {
+              "type": 1,
+              "cells": [
+                4,
+                12,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "choice-pressure-v1-10-12-50000": {
+      "status": "Complete",
+      "pressure": {
+        "version": "choice-pressure-v1",
+        "score": 685.8496250072116,
+        "decisionStates": 5,
+        "delayedLosingCuts": 31,
+        "conflictingPairs": 71,
+        "greedyClears": 0,
+        "policyTrials": 12,
+        "initialPurgeFraction": 0,
+        "cleanupOnsetFraction": 0.5,
+        "sampledStates": 8,
+        "states": [
+          {
+            "step": 0,
+            "remaining": 25,
+            "legal": 15,
+            "winning": 7,
+            "delayedLosing": 8,
+            "immediateSingleton": 0,
+            "wholeType": 0,
+            "conflictingPairs": 15
+          },
+          {
+            "step": 1,
+            "remaining": 23,
+            "legal": 14,
+            "winning": 6,
+            "delayedLosing": 8,
+            "immediateSingleton": 0,
+            "wholeType": 0,
+            "conflictingPairs": 15
+          },
+          {
+            "step": 2,
+            "remaining": 21,
+            "legal": 12,
+            "winning": 5,
+            "delayedLosing": 6,
+            "immediateSingleton": 1,
+            "wholeType": 0,
+            "conflictingPairs": 15
+          },
+          {
+            "step": 3,
+            "remaining": 19,
+            "legal": 11,
+            "winning": 4,
+            "delayedLosing": 6,
+            "immediateSingleton": 1,
+            "wholeType": 0,
+            "conflictingPairs": 15
+          },
+          {
+            "step": 4,
+            "remaining": 16,
+            "legal": 7,
+            "winning": 1,
+            "delayedLosing": 3,
+            "immediateSingleton": 2,
+            "wholeType": 0,
+            "conflictingPairs": 9
+          },
+          {
+            "step": 5,
+            "remaining": 13,
+            "legal": 4,
+            "winning": 1,
+            "delayedLosing": 0,
+            "immediateSingleton": 3,
+            "wholeType": 1,
+            "conflictingPairs": 1
+          },
+          {
+            "step": 6,
+            "remaining": 10,
+            "legal": 3,
+            "winning": 1,
+            "delayedLosing": 0,
+            "immediateSingleton": 2,
+            "wholeType": 1,
+            "conflictingPairs": 0
+          },
+          {
+            "step": 7,
+            "remaining": 8,
+            "legal": 4,
+            "winning": 1,
+            "delayedLosing": 0,
+            "immediateSingleton": 3,
+            "wholeType": 1,
+            "conflictingPairs": 1
+          }
+        ],
+        "interpretation": "Measured on stored-certificate prefixes. Delayed losing = exact losing outcome with a further non-singleton move. Fixed greedy trials are diagnostic, not human difficulty or fun."
+      },
+      "conditions": {
+        "decisionStates": 10,
+        "policyTrials": 12,
+        "searchNodes": 50000
+      },
+      "sourceFingerprint": "8ffd440131f8ebb9727c106e1e3bd6035af22d68076793e7de6f3f056e0f4869",
+      "computedAt": "2026-10-26T04:02:17.5503204+00:00"
+    },
+    "held-out-policies-v1": {
+      "version": "held-out-policies-v1",
+      "conditions": "32 trials/policy; Python RNG seeds 100003+i*4999; reject singleton or a surviving flower without any aligned same-type partner; no solver oracle.",
+      "results": {
+        "random-viable": {
+          "clears": 2,
+          "trials": 32
+        },
+        "smallest-type": {
+          "clears": 4,
+          "trials": 32
+        }
+      }
+    }
+  }
+}

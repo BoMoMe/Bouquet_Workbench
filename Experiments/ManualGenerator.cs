@@ -1,0 +1,116 @@
+using System.Diagnostics;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Bomome.Bouquet.Domain;
+using Bomome.Bouquet.Generation;
+
+internal sealed record ManualOptions(double? SeedBias,double? ChainOrientationBias=null,double? ChainGroupCountBias=null,int MinimumGroups=4,int MinimumTypes=5,int MaximumTypes=6);
+internal static class ManualGenerator
+{
+    sealed record Group(int[] Cells,int[] Span,int Anchor,bool PreferredDiagonal,bool UsedDiagonal,bool IsOpening=false);
+    internal static JsonObject Generate(int seed,int node,GenerationTuning tuning,ManualOptions options,CancellationToken cancellation)
+    {
+        cancellation.ThrowIfCancellationRequested();
+        if(tuning==null||tuning.BoardSize!=5)throw new ArgumentException("MG currently supports 5×5 only.");
+        if(options==null)throw new ArgumentException("Set MG tuning values.");
+        CheckBias(options.SeedBias,"Seed bias");CheckBias(options.ChainOrientationBias,"Chain orientation bias");CheckBias(options.ChainGroupCountBias,"Chain group count bias");
+        if(options.MinimumGroups<2||options.MinimumGroups>12)throw new ArgumentException("Minimum groups must be 2–12, including the seed.");
+        if(options.MinimumTypes<2||options.MaximumTypes>12||options.MinimumTypes>options.MaximumTypes)throw new ArgumentException("Flower type range must be ordered and between 2 and 12.");
+        if(tuning.ConstructionNodes<1||tuning.TimeBudgetMilliseconds<1||tuning.TimeBudgetMilliseconds>60000)throw new ArgumentException("Invalid construction/time budget.");
+        const int size=5;var watch=Stopwatch.StartNew();var random=new Random(unchecked(seed+node*104729));
+        bool seedDiagonal=random.NextDouble()<options.SeedBias.Value;int dx,dy;
+        if(seedDiagonal){dx=1;dy=random.Next(2)==0?1:-1;}else if(random.Next(2)==0){dx=1;dy=0;}else{dx=0;dy=1;}
+        int center=12,step=dy*size+dx,first=center-step,last=center+step;
+        int typeCount=random.Next(options.MinimumTypes,options.MaximumTypes+1);
+        int required=Math.Max(options.MinimumGroups,options.MinimumTypes);
+        var sizes=new int[13];var preferred=new bool[13];var preferredAxis=new int[13];
+        for(int i=1;i<sizes.Length;i++){sizes[i]=random.NextDouble()<options.ChainGroupCountBias.Value?3:2;preferred[i]=random.NextDouble()<options.ChainOrientationBias.Value;preferredAxis[i]=random.Next(2);}
+        var cells=new int[25];var seedCells=new[]{center-2*step,center,center+2*step};foreach(int i in seedCells)cells[i]=1;
+        var groups=new List<Group>{new(seedCells,Enumerable.Range(0,5).Select(i=>center-2*step+i*step).ToArray(),-1,seedDiagonal,seedDiagonal)};
+        List<Group> best=null;int nodes=0,backtracks=0,rejectedExpandableOpenings=0;bool limited=false;
+        Search();
+        if(best!=null)typeCount=Math.Min(typeCount,best.Count);
+        var payload=new JsonObject{["method"]="Manual",["methodRevision"]="manual-chain-v7-terminal-opening",["profile"]="Manual",["effectiveProfile"]="Manual chain",["seed"]=seed,["node"]=node,["size"]=5,["width"]=5,["height"]=5,
+            ["manual"]=JsonSerializer.SerializeToNode(options,BoardStore.Json),["tuning"]=JsonSerializer.SerializeToNode(tuning,BoardStore.Json),["searchNodes"]=nodes,["backtracks"]=backtracks,["rejectedExpandableOpenings"]=rejectedExpandableOpenings,["searchLimited"]=limited,["maximumProven"]=!limited,["maximumScope"]="For the sampled group sizes, orientation preferences and specified fallback policy; not all possible bias draws.",["selectedTypeCount"]=typeCount,["elapsedMilliseconds"]=watch.Elapsed.TotalMilliseconds};
+        if(best==null){payload["status"]=limited?"BudgetExceeded":"NoCandidate";payload["diagnostic"]="No chain with a touching opening met the minimum groups and selected flower-type count. Earlier placements were retried; constraints were not relaxed.";return payload;}
+        var repeatRandom=new Random(unchecked(seed+node*104729+RepeatTypeSeedSalt));
+        var finalCells=new int[25];var owners=new int[25];var frames=new List<object>();
+        void Frame(string phase,string label,int group,int? from=null,int? to=null,int[] inserted=null,int? anchor=null,bool? preferredDiagonal=null,bool? usedDiagonal=null){frames.Add(new{cells=(int[])finalCells.Clone(),owners=(int[])owners.Clone(),phase,label,group,parent=group-1,from,to,inserted=inserted??Array.Empty<int>(),anchor,preferredDiagonal,usedDiagonal});}
+        Frame("empty","Empty board",0);
+        foreach(int i in new[]{first,center,last}){finalCells[i]=1;owners[i]=1;}
+        Frame("seed","Place centered three-flower seed",0,inserted:new[]{first,center,last});
+        finalCells[first]=0;owners[first]=0;finalCells[first-step]=1;owners[first-step]=1;Frame("push","Push first end outward",0,first,first-step);
+        finalCells[last]=0;owners[last]=0;finalCells[last+step]=1;owners[last+step]=1;Frame("push","Push second end outward: A_A_A",0,last,last+step);
+        for(int i=1;i<best.Count;i++){
+            var group=best[i];int parentType=finalCells[best[i-1].Cells[0]];
+            int type=i<typeCount?i+1:PickRepeatedType(finalCells,group.Cells,typeCount,parentType,repeatRandom);foreach(int cell in group.Cells){finalCells[cell]=type;owners[cell]=i+1;}
+            string direction=group.UsedDiagonal?"diagonal":"straight",fallback=group.UsedDiagonal!=group.PreferredDiagonal?" · orientation fallback":"";
+            Frame(group.IsOpening?"opening":"insert",$"{(group.IsOpening?"Opening":"Group")} {i+1} · type {type} · {group.Cells.Length} flowers · {direction}{fallback}",i,inserted:group.Cells,anchor:group.Anchor,preferredDiagonal:group.PreferredDiagonal,usedDiagonal:group.UsedDiagonal);
+        }
+        var cuts=best.AsEnumerable().Reverse().Select(g=>new BoardCut(g.Cells.Min(),g.Cells.Max())).ToArray();
+        var definition=new BoardDefinition("manual",1,5,Enumerable.Range(1,typeCount).Select(i=>"flower."+i).ToArray(),finalCells,cuts);
+        if(!definition.HasValidCertificate())throw new InvalidOperationException("MG chain lost its reverse clearing certificate.");
+        payload["openingGroupIndex"]=best.Count-1;
+        payload["status"]="Succeeded";payload["stage"]="chain";payload["groupCount"]=best.Count;payload["cells"]=JsonSerializer.SerializeToNode(finalCells);payload["solution"]=JsonSerializer.SerializeToNode(cuts,BoardStore.Json);payload["certified"]=true;
+        payload["diagnostic"]="Longest completed chain found within the work budget. Gapped groups end with one touching opening that blocks the previous group. No fillers.";
+        payload["generationHistory"]=JsonSerializer.SerializeToNode(new{version="manual-chain-history-v2",kind="actual-manual-construction",scope="Accepted seed and chain placements. Types first use the palette in order, then use randomized minimum-neighbor repetition. Failed branches are not timeline steps.",frames},BoardStore.Json);
+        payload["analysis"]=JsonSerializer.SerializeToNode(LabGeometry.Analyze(finalCells,5,cuts),BoardStore.Json);return payload;
+
+        void Search(){
+            cancellation.ThrowIfCancellationRequested();
+            if(++nodes>tuning.ConstructionNodes||watch.ElapsedMilliseconds>=tuning.TimeBudgetMilliseconds){limited=true;return;}
+            int depth=groups.Count;
+            if(depth>=sizes.Length)return;
+            // Only complete chains with a touching end group are eligible.
+            var openings=Choices(true,out bool openingUsed);
+            if(openings.Count>0){
+                var opening=openings[random.Next(openings.Count)];
+                groups.Add(new Group(opening.Cells,opening.Span,opening.Anchor,preferred[depth],openingUsed,true));
+                Keep();groups.RemoveAt(groups.Count-1);
+            }
+            // Upper bound includes the final opening in the sampled sizes.
+            int room=cells.Count(v=>v==0),upper=depth;
+            for(int i=depth;i<sizes.Length&&room>=sizes[i];i++){room-=sizes[i];upper++;}
+            if(best!=null&&upper<=best.Count)return;
+            var choices=Choices(false,out bool used);
+            for(int i=choices.Count-1;i>0;i--){int j=random.Next(i+1);(choices[i],choices[j])=(choices[j],choices[i]);}
+            foreach(var placement in choices){
+                int type=depth%typeCount+1;foreach(int i in placement.Cells)cells[i]=type;
+                groups.Add(new Group(placement.Cells,placement.Span,placement.Anchor,preferred[depth],used));
+                Search();groups.RemoveAt(groups.Count-1);foreach(int i in placement.Cells)cells[i]=0;backtracks++;
+                if(limited)return;
+            }
+        }
+        List<ManualChainPlacements.Placement> Choices(bool opening,out bool used){
+            int depth=groups.Count;used=preferred[depth];
+            var candidates=FindFor(used);
+            if(candidates.Count==0){used=!used;candidates=FindFor(used);}
+            List<ManualChainPlacements.Placement> FindFor(bool direction){
+                var found=ManualChainPlacements.Find(cells,5,groups[^1].Cells,sizes[depth],direction,cancellation,opening);
+                if(opening)found.RemoveAll(p=>{bool expandable=ManualChainPlacements.CanExpandOpening(cells,5,groups[^1].Cells,p);if(expandable)rejectedExpandableOpenings++;return expandable;});
+                return found;
+            }
+            int wanted=(used?2:0)+preferredAxis[depth];var axis=candidates.Where(p=>Direction(p.Cells)==wanted).ToList();
+            return axis.Count>0?axis:candidates;
+        }
+        void Keep(){if(groups[^1].IsOpening&&groups.Count>=required&&(best==null||groups.Count>best.Count))best=groups.ToList();}
+    }
+    const int RepeatTypeSeedSalt=18941;
+    static int PickRepeatedType(int[] cells,int[] group,int typeCount,int parentType,Random random)
+    {
+        var seen=new bool[25];var counts=new int[typeCount+1];
+        foreach(int cell in group)for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){
+            if(dx==0&&dy==0)continue;
+            int x=cell%5+dx,y=cell/5+dy;if(x<0||x>=5||y<0||y>=5)continue;
+            int neighbor=y*5+x;if(seen[neighbor])continue;seen[neighbor]=true;
+            int type=cells[neighbor];if(type>0)counts[type]++;
+        }
+        // Parent type cannot block its own cut. Among other types, minimize
+        // existing same-type adjacent flowers, then break ties with the seeded RNG.
+        var eligible=Enumerable.Range(1,typeCount).Where(t=>t!=parentType).ToArray();
+        int minimum=eligible.Min(t=>counts[t]);var tied=eligible.Where(t=>counts[t]==minimum).ToArray();
+        return tied[random.Next(tied.Length)];
+    }
+    static int Direction(int[] group){int a=group.Min(),b=group.Max(),dx=b%5-a%5,dy=b/5-a/5;return dy==0?0:dx==0?1:dx*dy>0?2:3;}
+    static void CheckBias(double? value,string name){if(value==null||!double.IsFinite(value.Value)||value<0||value>1)throw new ArgumentException($"Set {name} from 0 to 1.");}
+}
