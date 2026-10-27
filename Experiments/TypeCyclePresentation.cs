@@ -22,6 +22,7 @@ internal static class TypeCyclePresentation
                 if(frame["cells"] is JsonArray values)frame["cells"]=JsonSerializer.SerializeToNode(values.Select(v=>Remap(v.GetValue<int>())).ToArray());
                 if(frame["label"] is JsonValue label)frame["label"]=Regex.Replace(label.GetValue<string>(),@"type (\d+)",m=>"type "+Remap(int.Parse(m.Groups[1].Value)));
             }
+        if(board["islandFillers"]?["pairs"] is JsonArray pairs)foreach(var pair in pairs)pair["type"]=Remap(pair["type"].GetValue<int>());
         var cuts=board["solution"].AsArray().Select(c=>new BoardCut(c["start"].GetValue<int>(),c["end"].GetValue<int>())).ToArray();
         board["analysis"]=JsonSerializer.SerializeToNode(LabGeometry.Analyze(board["cells"].Deserialize<int[]>(),board["width"].GetValue<int>(),cuts),BoardStore.Json);
     }

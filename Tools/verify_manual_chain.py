@@ -35,7 +35,7 @@ def opening_expandable(cells,previous,group):
 
 def check(b):
     assert b['status']=='Succeeded',b
-    frames=b['generationHistory']['frames'];assert [f['phase'] for f in frames[:4]]==['empty','seed','push','push']
+    all_frames=b['generationHistory']['frames'];frames=[f for f in all_frames if f['phase'] not in ('island','island-counterpart')];assert [f['phase'] for f in frames[:4]]==['empty','seed','push','push']
     groups=[[i for i,v in enumerate(frames[3]['cells']) if v]]
     assert len(groups[0])==3 and frames[3]['cells'][12]==1
     used=set();fallbacks=0
@@ -65,7 +65,7 @@ def check(b):
             assert scores[actual]==min(scores.values()),(actual,scores)
         used.add(actual);groups.append(group)
     assert len(groups)==b['groupCount']>=4 and b['manual']['minimumTypes']<=len(set(b['cells'])-{0})<=b['manual']['maximumTypes']
-    assert frames[-1]['cells']==b['cells']
+    assert all_frames[-1]['cells']==b['cells']
     assert frames[-1]['phase']=='opening'
     assert sum(f['phase']=='opening' for f in frames)==1
     assert b['openingGroupIndex']==len(groups)-1
@@ -86,7 +86,7 @@ def main():
         b=post(seed);fallbacks+=check(b);counts.append(b['groupCount'])
     for count_bias,count in [(0,2),(1,3)]:
         b=post(0,options=dict(chainOrientationBias=1,chainGroupCountBias=count_bias));check(b)
-        assert all(len(f['inserted'])==count for f in b['generationHistory']['frames'][4:]);assert b['generationHistory']['frames'][4]['preferredDiagonal'] and not b['generationHistory']['frames'][4]['usedDiagonal']
+        assert all(len(f['inserted'])==count for f in b['generationHistory']['frames'][4:] if f['phase'] in ('insert','opening'));assert b['generationHistory']['frames'][4]['preferredDiagonal'] and not b['generationHistory']['frames'][4]['usedDiagonal']
     failed=post(0,constructionNodes=1);assert failed['status']!='Succeeded' and failed.get('cells') is None
     repeated=post(0);again=post(0);assert repeated['cells']==again['cells'] and repeated['generationHistory']==again['generationHistory']
     try:post(0,boardSize=7);raise AssertionError('7x7 accepted')

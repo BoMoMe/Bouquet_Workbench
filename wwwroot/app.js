@@ -122,6 +122,25 @@ function newCard(data) {
 }
 function current(c){return c.frames[c.cursor];}
 function move(c,delta){if(c.busy||!c.frames)return;c.cursor=Math.max(0,Math.min(c.frames.length-1,c.cursor+delta));c.selected=null;c.message=current(c).label;render();}
+// Summaries use the complete saved board/certificate, never the current playback frame.
+function boardStats(d) {
+    const state=[...d.cells],w=d.width||d.size,counts={};let diagonal=0,horizontal=0,vertical=0;
+    for(const cut of d.solution||[]){
+        const line=trace(w,cut.start,cut.end),type=state[cut.start];
+        const removed=line.filter(i=>type&&state[i]===type);counts[removed.length]=(counts[removed.length]||0)+1;
+        removed.forEach(i=>state[i]=0);
+        if(Math.floor(cut.start/w)===Math.floor(cut.end/w))horizontal++;
+        else if(cut.start%w===cut.end%w)vertical++;else diagonal++;
+    }
+    return {flowers:d.cells.filter(Boolean).length,capacity:d.cells.length,cuts:(d.solution||[]).length,diagonal,horizontal,vertical,counts};
+}
+function statsMarkup(stats,scope) {
+    const pct=(n,total)=>total?(100*n/total).toFixed(1)+'%':'—';
+    const cutRate=n=>`${n} · ${pct(n,stats.cuts)}`;
+    const fourPlus=Object.entries(stats.counts).filter(([n])=>Number(n)>=4).reduce((sum,[,n])=>sum+n,0);
+    const tile=(label,value)=>`<div class="stat"><span>${label}</span><strong>${value}</strong></div>`;
+    return `<div class="stat-grid">${tile('Fill rate',pct(stats.flowers,stats.capacity))}${tile('Flowers / cells',`${stats.flowers} / ${stats.capacity}`)}${tile('Solution cuts',stats.cuts)}${tile('Diagonal',cutRate(stats.diagonal))}${tile('Horizontal',cutRate(stats.horizontal))}${tile('Vertical',cutRate(stats.vertical))}${tile('2-flower cuts',cutRate(stats.counts[2]||0))}${tile('3-flower cuts',cutRate(stats.counts[3]||0))}${tile('4+ flower cuts',cutRate(fourPlus))}</div><p class="note">${scope} · cut sizes and directions follow the saved clearing solution.</p>`;
+}
 function render() {
     const playable=cards.filter(c=>c.frames&&!c.busy);
     $('previousAll').disabled=!playable.some(c=>c.cursor>0);
@@ -138,10 +157,13 @@ function render() {
         <div class="board ${night?'board-night':''}" style="grid-template-columns:repeat(${width(c)},1fr);aspect-ratio:${width(c)}/${height(c)}">${f.cells.map((v,k)=>`<button class="tile ${c.selected===k?'selected':''} ${$('overlay').value==='next'&&changed.includes(k)?'next':''}" data-card="${i}" data-cell="${k}" aria-label="Row ${Math.floor(k/width(c))+1} column ${k%width(c)+1}, type ${v}" ${!v?'disabled':''}>${v?theme?`<img src="${escape(theme.images[(v-1)%theme.images.length])}" alt="${v}">${showTypeNumbers?`<small>${v}</small>`:''}`:`<span class="flower" style="--color:${colors[(v-1)%colors.length]}">${showTypeNumbers?v:''}</span>`:''}${$('overlay').value==='groups'?`<small>${f.owners?.[k]||owner.get(k)||''}</small>`:''}</button>`).join('')}</div>
         <div class="timeline"><button data-action="previous" data-i="${i}" ${c.cursor===0||c.busy?'disabled':''}>← Previous</button><input type="range" min="0" max="${c.frames.length-1}" value="${c.cursor}" data-timeline="${i}" aria-label="Board ${i+1} timeline"><button data-action="next" data-i="${i}" ${c.cursor===c.frames.length-1||c.busy?'disabled':''}>Next →</button></div><div class="phase"><strong>${escape(c.historySource)}</strong><br>${escape(f.label)} · ${c.cursor} / ${c.frames.length-1}</div>
         <div class="toolbar"><button data-action="empty" data-i="${i}">From empty</button><button data-action="original" data-i="${i}">Original</button><button data-action="reset" data-i="${i}">Reset history</button><button data-action="solve" data-i="${i}">Check solvable</button><button data-action="analyse" data-i="${i}" ${!d.id||(d.method==='Manual'&&!d.certified)||width(c)!==5||height(c)!==5?'disabled':''}>Analyse choices</button><button data-action="export" data-i="${i}">Export</button></div>
-        <div class="metrics">${f.cells.filter(Boolean).length} flowers left · ${f.moves.length} cuts<br>${m.openings} initial legal cuts · ${m.groups} certificate groups<br>Depth ${m.depth} · ${m.diagonal} diagonal cuts · ${Math.round(d.elapsedMilliseconds||0)} ms<br>Analysis saved · ${escape(m.version)}${choice?`<br><strong>Choice pressure ${choice.score.toFixed(1)}</strong><br>${choice.decisionStates}/${choice.sampledStates} states with meaningful choices · ${choice.delayedLosingCuts} delayed losing cuts<br>Greedy clears ${choice.greedyClears}/${choice.policyTrials} · cleanup onset ${(100*choice.cleanupOnsetFraction).toFixed(0)}%<br><span class="note">Research heuristic, not a human difficulty rating.</span>`:''}</div><div class="message" role="status">${escape(c.message)}</div>
+        <div class="board-stats">${statsMarkup(boardStats(d),'Original board')}</div><div class="metrics">${f.cells.filter(Boolean).length} flowers left · ${f.moves.length} cuts<br>${m.openings} initial legal cuts · ${m.groups} certificate groups<br>Depth ${m.depth} · ${m.diagonal} diagonal cuts · ${Math.round(d.elapsedMilliseconds||0)} ms<br>Analysis saved · ${escape(m.version)}${choice?`<br><strong>Choice pressure ${choice.score.toFixed(1)}</strong><br>${choice.decisionStates}/${choice.sampledStates} states with meaningful choices · ${choice.delayedLosingCuts} delayed losing cuts<br>Greedy clears ${choice.greedyClears}/${choice.policyTrials} · cleanup onset ${(100*choice.cleanupOnsetFraction).toFixed(0)}%<br><span class="note">Research heuristic, not a human difficulty rating.</span>`:''}</div><div class="message" role="status">${escape(c.message)}</div>
         <details><summary>Findings & saved statistics (${d.findings?.length||0})</summary><div>${(d.findings||[]).map(n=>`<div class="finding">${escape(n.text)}<div class="meta">${escape(n.at)}</div></div>`).join('')}</div><p class="note">${escape(m.interpretation||'Certificate-relative geometry; not a difficulty score.')}<br>${d.solverResults?.length||0} stored solver positions.</p><textarea data-note="${i}" placeholder="Observation, hypothesis, or playtest finding…" aria-label="Board ${i+1} finding">${escape(c.noteDraft||'')}</textarea><button data-action="note" data-i="${i}" ${!d.id?'disabled':''}>Save finding</button></details></article>`;
     }).join('');
     const good=cards.filter(c=>c.data.cells);
+    const aggregate={flowers:0,capacity:0,cuts:0,diagonal:0,horizontal:0,vertical:0,counts:{}};
+    for(const c of good){const stats=boardStats(c.data);for(const k of ['flowers','capacity','cuts','diagonal','horizontal','vertical'])aggregate[k]+=stats[k];for(const [k,n] of Object.entries(stats.counts))aggregate.counts[k]=(aggregate.counts[k]||0)+n;}
+    $('batchStats').innerHTML=`<h2>Board statistics <span class="meta">${good.length} loaded · ${cards.length-good.length} unsuccessful</span></h2>`+(good.length?statsMarkup(aggregate,'All loaded boards · pooled rates'):'<p class="note">Generate or load boards to compare fill rate, cut directions and cut sizes.</p>');
     $('summary').textContent=good.length?`${good.length}/${cards.length} loaded · mean initial legal cuts ${(good.reduce((s,c)=>s+c.data.analysis.openings,0)/good.length).toFixed(1)} · mean construction depth ${(good.reduce((s,c)=>s+c.data.analysis.depth,0)/good.length).toFixed(1)}.`:'No successful boards yet.';
 }
 async function choose(i,k) {

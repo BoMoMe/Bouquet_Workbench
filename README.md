@@ -82,3 +82,8 @@ MG rejects a touching opening if either endpoint can move outward along its line
 Display & playback → **Show flower type numbers** controls the default type labels on image and primitive tiles. It starts off and remembers the browser preference. Construction-group overlays remain controlled separately.
 
 The **Same type cycle across boards** toggle defaults on and persists with generation settings. Turning it off varies the type palette deterministically per seed/node for newly generated boards, preserving groups, dependencies, counts and clearing solutions. Existing and prebuilt boards are unchanged.
+
+### MG island filler pass
+After the terminal opening, identify vacant cells with no vacant in-bounds neighbor among all eight directions. For each island, try a matching pair using an existing type and an aligned vacant counterpart anywhere on the board. Candidate pairs minimize existing same-type eight-neighbor contacts, with seeded random tie-breaking. The pair may unlock during the chain solution. Accept only a full clearing certificate where the pair removes exactly its two flowers and every earlier recorded cut retains its exact removal set. Failed islands remain empty in `islandFillers.unfilled`; no general filler pass is added. Construction history shows island and counterpart separately. This preserves a clearing route, but does not claim all alternative legal cuts are prevented.
+
+Board statistics appear above the comparison desk and inside each card. Fill rate counts occupied cells in the original board. Cut direction and 2/3/4+ flower-cut rates use the saved clearing certificate, not the current playback state or every possible solution. Batch percentages pool all loaded boards (failed boards excluded), weighted by cell/cut counts.

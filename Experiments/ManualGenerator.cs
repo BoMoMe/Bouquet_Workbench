@@ -30,7 +30,7 @@ internal static class ManualGenerator
         List<Group> best=null;int nodes=0,backtracks=0,rejectedExpandableOpenings=0;bool limited=false;
         Search();
         if(best!=null)typeCount=Math.Min(typeCount,best.Count);
-        var payload=new JsonObject{["method"]="Manual",["methodRevision"]="manual-chain-v7-terminal-opening",["profile"]="Manual",["effectiveProfile"]="Manual chain",["seed"]=seed,["node"]=node,["size"]=5,["width"]=5,["height"]=5,
+        var payload=new JsonObject{["method"]="Manual",["methodRevision"]="manual-chain-v8-island-fillers",["profile"]="Manual",["effectiveProfile"]="Manual chain",["seed"]=seed,["node"]=node,["size"]=5,["width"]=5,["height"]=5,
             ["manual"]=JsonSerializer.SerializeToNode(options,BoardStore.Json),["tuning"]=JsonSerializer.SerializeToNode(tuning,BoardStore.Json),["searchNodes"]=nodes,["backtracks"]=backtracks,["rejectedExpandableOpenings"]=rejectedExpandableOpenings,["searchLimited"]=limited,["maximumProven"]=!limited,["maximumScope"]="For the sampled group sizes, orientation preferences and specified fallback policy; not all possible bias draws.",["selectedTypeCount"]=typeCount,["elapsedMilliseconds"]=watch.Elapsed.TotalMilliseconds};
         if(best==null){payload["status"]=limited?"BudgetExceeded":"NoCandidate";payload["diagnostic"]="No chain with a touching opening met the minimum groups and selected flower-type count. Earlier placements were retried; constraints were not relaxed.";return payload;}
         var repeatRandom=new Random(unchecked(seed+node*104729+RepeatTypeSeedSalt));
@@ -48,12 +48,22 @@ internal static class ManualGenerator
             Frame(group.IsOpening?"opening":"insert",$"{(group.IsOpening?"Opening":"Group")} {i+1} · type {type} · {group.Cells.Length} flowers · {direction}{fallback}",i,inserted:group.Cells,anchor:group.Anchor,preferredDiagonal:group.PreferredDiagonal,usedDiagonal:group.UsedDiagonal);
         }
         var cuts=best.AsEnumerable().Reverse().Select(g=>new BoardCut(g.Cells.Min(),g.Cells.Max())).ToArray();
+        var fillers=ManualIslandFillers.Fill(finalCells,cuts,seed,node,cancellation);
+        for(int i=0;i<fillers.Pairs.Count;i++){
+            var pair=fillers.Pairs[i];int owner=best.Count+i+1;
+            finalCells[pair.Island]=pair.Type;owners[pair.Island]=owner;
+            Frame("island",$"Fill isolated cell · type {pair.Type}",owner-1,inserted:new[]{pair.Island});
+            finalCells[pair.Counterpart]=pair.Type;owners[pair.Counterpart]=owner;
+            Frame("island-counterpart",$"Place island counterpart · type {pair.Type}",owner-1,inserted:new[]{pair.Counterpart});
+        }
+        cuts=fillers.Solution;
+        payload["islandFillers"]=JsonSerializer.SerializeToNode(new{version="islands-v1",pairs=fillers.Pairs,unfilled=fillers.Unfilled,interpretation="Existing cut removal sets preserved; not a proof that alternative player cuts are absent."},BoardStore.Json);
         var definition=new BoardDefinition("manual",1,5,Enumerable.Range(1,typeCount).Select(i=>"flower."+i).ToArray(),finalCells,cuts);
         if(!definition.HasValidCertificate())throw new InvalidOperationException("MG chain lost its reverse clearing certificate.");
         payload["openingGroupIndex"]=best.Count-1;
         payload["status"]="Succeeded";payload["stage"]="chain";payload["groupCount"]=best.Count;payload["cells"]=JsonSerializer.SerializeToNode(finalCells);payload["solution"]=JsonSerializer.SerializeToNode(cuts,BoardStore.Json);payload["certified"]=true;
-        payload["diagnostic"]="Longest completed chain found within the work budget. Gapped groups end with one touching opening that blocks the previous group. No fillers.";
-        payload["generationHistory"]=JsonSerializer.SerializeToNode(new{version="manual-chain-history-v2",kind="actual-manual-construction",scope="Accepted seed and chain placements. Types first use the palette in order, then use randomized minimum-neighbor repetition. Failed branches are not timeline steps.",frames},BoardStore.Json);
+        payload["diagnostic"]="Longest completed chain found within the work budget. Gapped groups end with one touching opening that blocks the previous group. Island pairs preserve the existing cut removal sets.";
+        payload["generationHistory"]=JsonSerializer.SerializeToNode(new{version="manual-chain-history-v2",kind="actual-manual-construction",scope="Accepted seed and chain placements. Types first use the palette in order, then use randomized minimum-neighbor repetition. Island fillers and their counterparts follow the chain. Failed branches are not timeline steps.",frames},BoardStore.Json);
         payload["analysis"]=JsonSerializer.SerializeToNode(LabGeometry.Analyze(finalCells,5,cuts),BoardStore.Json);return payload;
 
         void Search(){
