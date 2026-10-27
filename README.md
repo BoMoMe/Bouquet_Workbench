@@ -80,3 +80,5 @@ Run `python Tools/verify_manual_chain.py` for the 20-board chain check and focus
 MG rejects a touching opening if either endpoint can move outward along its line into empty cells to form a valid gapped group while retaining exactly one blocker in the previous group's span. Pushes cannot cross occupied cells or leave the board. Such a group is not a terminal opening; the existing gapped-placement/backtracking search continues. This gate applies to both two- and three-flower openings. It does not require every other flower on the board to be immovable.
 
 Display & playback → **Show flower type numbers** controls the default type labels on image and primitive tiles. It starts off and remembers the browser preference. Construction-group overlays remain controlled separately.
+
+The **Same type cycle across boards** toggle defaults on and persists with generation settings. Turning it off varies the type palette deterministically per seed/node for newly generated boards, preserving groups, dependencies, counts and clearing solutions. Existing and prebuilt boards are unchanged.

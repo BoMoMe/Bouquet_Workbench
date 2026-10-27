@@ -24,11 +24,13 @@ app.MapPost("/api/generate",async(GenerateInput input,HttpContext context)=>{
             if(input.Tuning==null)throw new ArgumentException("Board size is required.");
             var staged=await Task.Run(()=>ManualGenerator.Generate(input.Seed,input.Node,input.Tuning,input.Manual,context.RequestAborted));
             if(staged["cells"]==null)return Results.Ok(staged);
+            TypeCyclePresentation.Apply(staged,input.SameTypeCycle,input.Seed,input.Node);
             return Results.Ok(store.SaveGenerated(staged,()=>null));
         }
         if(input.Method=="ChoiceWeave"){
             var experimental=await Task.Run(()=>ChoiceWeaveGenerator.Generate(input.Seed,input.Node,input.Tuning,input.Choice??new ChoiceWeaveOptions(),context.RequestAborted));
             if(experimental["cells"]==null)return Results.Ok(experimental);
+            TypeCyclePresentation.Apply(experimental,input.SameTypeCycle,input.Seed,input.Node);
             var array=experimental["cells"].Deserialize<int[]>();var cuts=experimental["solution"].AsArray().Select(n=>new BoardCut(n["start"].GetValue<int>(),n["end"].GetValue<int>())).ToArray();
             return Results.Ok(store.SaveGenerated(experimental,()=>LabGeometry.Analyze(array,5,cuts)));
         }
@@ -40,7 +42,8 @@ app.MapPost("/api/generate",async(GenerateInput input,HttpContext context)=>{
         var result=await Task.Run(()=>generator.Generate(request,context.RequestAborted));
         var board=result.Board;var payload=JsonSerializer.SerializeToNode(new{status=result.Status.ToString(),result.Diagnostic,result.ElapsedMilliseconds,input.Seed,input.Node,method=method.ToString(),profile=input.Profile.ToString(),effectiveProfile=request.Difficulty.ToString(),tuning=input.Tuning,size=board?.Size,width=board?.Size,height=board?.Size,cells=board?.CopyCells(),solution=board?.Solution,certified=board?.HasValidCertificate()},BoardStore.Json)!.AsObject();
         if(board!=null && method==GenerationMethod.PushInsert)payload["generationHistory"]=JsonSerializer.SerializeToNode(trace.Build(result),BoardStore.Json);
-        return Results.Ok(board==null?payload:store.SaveGenerated(payload,()=>LabGeometry.Analyze(board.CopyCells(),board.Size,board.Solution)));
+        if(board!=null)TypeCyclePresentation.Apply(payload,input.SameTypeCycle,input.Seed,input.Node);
+        return Results.Ok(board==null?payload:store.SaveGenerated(payload,()=>LabGeometry.Analyze(payload["cells"].Deserialize<int[]>(),board.Size,board.Solution)));
     }catch(ArgumentException ex){return Results.BadRequest(new{error=ex.Message});}finally{gate.Release();}
 });
 app.MapPost("/api/boards/{id}/choice-analysis",async(string id,ChoiceAnalysisInput input,HttpContext context)=>{
@@ -84,7 +87,7 @@ app.MapPost("/api/solve",async(SolveInput input,HttpContext context)=>{
     }catch(ArgumentException ex){return Results.BadRequest(new{error=ex.Message});}finally{gate.Release();}
 });
 app.Run();
-record GenerateInput(int Seed,int Node,string Method,GenerationTuning Tuning,DifficultyProfile Profile=DifficultyProfile.FreeFlow,ChoiceWeaveOptions Choice=null,ManualOptions Manual=null);
+record GenerateInput(int Seed,int Node,string Method,GenerationTuning Tuning,DifficultyProfile Profile=DifficultyProfile.FreeFlow,ChoiceWeaveOptions Choice=null,ManualOptions Manual=null,bool SameTypeCycle=true);
 record PreviewInput(int[] Cells,int Size,int Start,int End,int? Width=null,int? Height=null);
 record SolveInput(int[] Cells,int Size,int? Width=null,int? Height=null,string Id=null);
 record FindingInput(string Text);

@@ -37,7 +37,7 @@ function manualTuning() {
 }
 function saveSettings() {
     methodTunings[activeMethod]=tuning();choiceSettings=choiceTuning();manualSettings=manualTuning();
-    localStorage.setItem('bouquet.workbench.settings.v2',JSON.stringify({method:activeMethod,methodTunings,choiceSettings,manualSettings,seed:$('seed').value,node:$('node').value,count:$('count').value,columns:$('columns').value,profile:preferredProfile,advanceSeed:$('advanceSeed').checked,advanceNode:$('advanceNode').checked,theme:$('theme').value,showTypeNumbers:$('showTypeNumbers').checked}));
+    localStorage.setItem('bouquet.workbench.settings.v2',JSON.stringify({method:activeMethod,methodTunings,choiceSettings,manualSettings,seed:$('seed').value,node:$('node').value,count:$('count').value,columns:$('columns').value,profile:preferredProfile,sameTypeCycle:$('sameTypeCycle').checked,advanceSeed:$('advanceSeed').checked,advanceNode:$('advanceNode').checked,theme:$('theme').value,showTypeNumbers:$('showTypeNumbers').checked}));
 }
 function renderTuning() {
     const effective={...defaults,...methodTunings[activeMethod]};
@@ -62,7 +62,7 @@ function profileHint() {
     $('profile').disabled=forced;
     $('profile').closest('label').hidden=activeMethod==='Manual';
     $('profile').value=forced?'FreeFlow':preferredProfile;
-    $('profileHint').textContent=activeMethod==='Manual'?'MG: centered A_A_A seed, then a gapped chain ending with a touching opening. Set the three bias values in Generator tuning. 5×5 only.':activeMethod==='ChoiceWeave'?'Every board uses the same logical type order: 1 → 2 → 3 → … → 1. Always Free Flow; no arbitrary recoloring.':forced?'This method is organically constructed and always uses Free Flow. The chosen profile is retained for other methods.':$('profile').value==='Cycle'?'Cycles Easy → Medium → Hard by level. Enable Advance level / node to cycle within a batch.':$('profile').value==='FreeFlow'?'No difficulty-tier restrictions. Spider uses multiple solutions in Free Flow, matching the MVP.':'Uses the MVP’s '+$('profile').value+' rules. No new difficulty policy is added by the workbench.';
+    $('profileHint').textContent=activeMethod==='Manual'?'MG: centered A_A_A seed, then a gapped chain ending with a touching opening. Set the three bias values in Generator tuning. 5×5 only.':activeMethod==='ChoiceWeave'?'Construction cycles through types in order. Same type cycle keeps the palette aligned across boards; turn it off to vary the palette per board. Always Free Flow.':forced?'This method is organically constructed and always uses Free Flow. The chosen profile is retained for other methods.':$('profile').value==='Cycle'?'Cycles Easy → Medium → Hard by level. Enable Advance level / node to cycle within a batch.':$('profile').value==='FreeFlow'?'No difficulty-tier restrictions. Spider uses multiple solutions in Free Flow, matching the MVP.':'Uses the MVP’s '+$('profile').value+' rules. No new difficulty policy is added by the workbench.';
 }
 const width=c=>c.data.width||c.data.size;
 const height=c=>c.data.height||c.data.size;
@@ -205,7 +205,7 @@ $('generate').onclick=async()=>{
     const advanceSeed=$('advanceSeed').checked,advanceNode=$('advanceNode').checked;
     const manual=manualTuning();
     if(activeMethod==='Manual'&&['seedBias','chainOrientationBias','chainGroupCountBias'].some(k=>manual[k]===null||!Number.isFinite(manual[k])||manual[k]<0||manual[k]>1)){$('status').textContent='Set all three MG bias values from 0 to 1 in Generator tuning.';return;}
-    const options={method:activeMethod,profile:['PushInsert','PrebuiltStyle','ChoiceWeave','Manual'].includes(activeMethod)?'FreeFlow':$('profile').value,tuning:tuning(),choice:choiceTuning(),manual};
+    const options={sameTypeCycle:$('sameTypeCycle').checked,method:activeMethod,profile:['PushInsert','PrebuiltStyle','ChoiceWeave','Manual'].includes(activeMethod)?'FreeFlow':$('profile').value,tuning:tuning(),choice:choiceTuning(),manual};
     saveSettings();abort=new AbortController();busyBatch(true);if(!$('append').checked)cards=[];
     let completed=0;
     try{
@@ -237,6 +237,7 @@ function stepAll(delta) {
 $('previousAll').onclick=()=>stepAll(-1);
 $('stepAll').onclick=()=>stepAll(1);
 $('timelineSource').onchange=()=>{cards.filter(c=>c.frames&&!c.busy).forEach(resetTimeline);render();};
+$('sameTypeCycle').onchange=saveSettings;
 $('showTypeNumbers').onchange=()=>{render();saveSettings();};
 $('overlay').onchange=render;$('columns').onchange=()=>{render();saveSettings();};$('export').onclick=()=>download(cards);
 $('method').onchange=()=>{methodTunings[activeMethod]=tuning();choiceSettings=choiceTuning();manualSettings=manualTuning();activeMethod=$('method').value;renderTuning();saveSettings();};
@@ -270,7 +271,7 @@ $('import').onchange=async e=>{
         preferredProfile=saved?.profile||'FreeFlow';
         activeMethod=saved?.method||'PushInsert';$('method').value=activeMethod;methodTunings=saved?.methodTunings||{};choiceSettings=saved?.choiceSettings||{};manualSettings={seedBias:null,chainOrientationBias:null,chainGroupCountBias:null,...config.manualDefaults,...saved?.manualSettings};
         for(const k of ['seed','node','count','columns','profile'])if(saved?.[k]!=null)$(k).value=saved[k];
-        for(const k of ['advanceSeed','advanceNode','showTypeNumbers'])if(saved?.[k]!=null)$(k).checked=saved[k];
+        for(const k of ['advanceSeed','advanceNode','showTypeNumbers','sameTypeCycle'])if(saved?.[k]!=null)$(k).checked=saved[k];
         renderTuning();await refreshThemes();if(saved?.theme&&[...$('theme').options].some(o=>o.value===saved.theme))$('theme').value=saved.theme;
         prebuilt=await api('prebuilt');const packs=[...new Set(prebuilt.map(b=>b.pack))];
         $('pack').innerHTML=packs.map(p=>`<option value="${p}">${escape(p.replace('pck_','').replace('.dat',''))} · ${prebuilt.filter(b=>b.pack===p).length}</option>`).join('');
