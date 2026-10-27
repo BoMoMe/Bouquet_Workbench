@@ -7,7 +7,7 @@ async function api(path,data,signal) {
     const r=await fetch('/api/'+path,data===undefined?{signal}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal});
     const json=await r.json(); if(!r.ok) throw Error(json.error||r.statusText); return json;
 }
-const sharedFields=['boardSize','candidates','constructionNodes','searchNodes','timeBudgetMilliseconds','rankCandidates'];
+const sharedFields=['candidates','constructionNodes','searchNodes','timeBudgetMilliseconds','rankCandidates'];
 const methodFields={
     PushInsert:['pushInsertFlowers','pushInsertPreferredChainDepth','pushInsertMinimumTypes','pushInsertMaximumTypes','pushInsertMinimumFlowersPerType','pushInsertMaximumFlowersPerType'],
     Manual:[],
@@ -20,7 +20,7 @@ const methodFields={
 };
 function tuning() {
     const result={...defaults,...methodTunings[activeMethod]};
-    for(const e of document.querySelectorAll('[data-field]')) result[e.dataset.field]=e.type==='checkbox'?e.checked:e.tagName==='SELECT'?e.value:Number(e.value);
+    for(const e of document.querySelectorAll('[data-field]')) result[e.dataset.field]=e.type==='checkbox'?e.checked:e.tagName==='SELECT'&&e.dataset.field!=='boardSize'?e.value:Number(e.value);
     result.pushInsertNoFillers=$('noFillers').checked; return result;
 }
 function choiceTuning() {
@@ -37,15 +37,16 @@ function manualTuning() {
 }
 function saveSettings() {
     methodTunings[activeMethod]=tuning();choiceSettings=choiceTuning();manualSettings=manualTuning();
-    localStorage.setItem('bouquet.workbench.settings.v2',JSON.stringify({method:activeMethod,methodTunings,choiceSettings,manualSettings,seed:$('seed').value,node:$('node').value,count:$('count').value,columns:$('columns').value,profile:preferredProfile,sameTypeCycle:$('sameTypeCycle').checked,advanceSeed:$('advanceSeed').checked,advanceNode:$('advanceNode').checked,theme:$('theme').value,showTypeNumbers:$('showTypeNumbers').checked}));
+    localStorage.setItem('bouquet.workbench.settings.v2',JSON.stringify({method:activeMethod,methodTunings,choiceSettings,manualSettings,seed:$('seed').value,node:$('node').value,count:$('count').value,columns:$('columns').value,profile:preferredProfile,sameTypeCycle:$('sameTypeCycle').checked,fullBoardsOnly:$('fullBoardsOnly').checked,advanceSeed:$('advanceSeed').checked,advanceNode:$('advanceNode').checked,theme:$('theme').value,showTypeNumbers:$('showTypeNumbers').checked}));
 }
 function renderTuning() {
     const effective={...defaults,...methodTunings[activeMethod]};
+    $('boardSize').value=String(effective.boardSize||5);
     $('noFillers').checked=effective.pushInsertNoFillers;
     $('noFillers').closest('label').hidden=!['PushInsert','ChoiceWeave'].includes(activeMethod);
-    $('tuning').innerHTML=[['Search budgets',sharedFields],['Method controls',methodFields[activeMethod]||[]]].map(([heading,fields])=>(activeMethod==='Manual'?(heading==='Search budgets'?'<div class="tuning-group">Board settings</div>':''):`<div class="tuning-group">${heading}</div>`)+fields.filter(k=>activeMethod==='Manual'?k==='boardSize':!(activeMethod==='ChoiceWeave'&&k==='rankCandidates')).map(k=>{
+    $('tuning').innerHTML=[['Search budgets',sharedFields],['Method controls',methodFields[activeMethod]||[]]].map(([heading,fields])=>(activeMethod==='Manual'?'':`<div class="tuning-group">${heading}</div>`)+fields.filter(k=>activeMethod==='Manual'?false:!(activeMethod==='ChoiceWeave'&&k==='rankCandidates')).map(k=>{
         const v=effective[k];
-        const input=activeMethod==='Manual'&&k==='boardSize'?`<select data-field="boardSize"><option value="5" ${Number(v)===5?'selected':''}>5×5</option><option value="6" ${Number(v)===6?'selected':''}>6×6</option><option value="7" ${Number(v)===7?'selected':''}>7×7</option></select>`:typeof v==='boolean'?`<input data-field="${k}" type="checkbox" ${v?'checked':''}>`:typeof v==='string'?`<select data-field="${k}">${['ExactCutOrder','IndependentCutOrder','MultipleSolutions'].map(x=>`<option value="${x}" ${x===v?'selected':''}>${title(x)}</option>`).join('')}</select>`:`<input data-field="${k}" type="number" value="${v}">`;
+        const input=typeof v==='boolean'?`<input data-field="${k}" type="checkbox" ${v?'checked':''}>`:typeof v==='string'?`<select data-field="${k}">${['ExactCutOrder','IndependentCutOrder','MultipleSolutions'].map(x=>`<option value="${x}" ${x===v?'selected':''}>${title(x)}</option>`).join('')}</select>`:`<input data-field="${k}" type="number" value="${v}">`;
         return `<label>${title(k[0].toUpperCase()+k.slice(1)).replace(activeMethod==='ChoiceWeave'?'Push Insert ':'\u0000','')}${input}</label>`;
     }).join('')).join('');
     if(activeMethod==='ChoiceWeave'){
@@ -229,15 +230,30 @@ $('generate').onclick=async()=>{
     if(activeMethod==='Manual'&&['seedBias','chainOrientationBias','chainGroupCountBias'].some(k=>manual[k]===null||!Number.isFinite(manual[k])||manual[k]<0||manual[k]>1)){$('status').textContent='Set all three MG bias values from 0 to 1 in Generator tuning.';return;}
     const options={sameTypeCycle:$('sameTypeCycle').checked,method:activeMethod,profile:['PushInsert','PrebuiltStyle','ChoiceWeave','Manual'].includes(activeMethod)?'FreeFlow':$('profile').value,tuning:tuning(),choice:choiceTuning(),manual};
     saveSettings();abort=new AbortController();busyBatch(true);if(!$('append').checked)cards=[];
-    let completed=0;
+    const fullOnly=$('fullBoardsOnly').checked,maxAttempts=fullOnly?Math.min(200,count*20):count;
+    let completed=0,attempts=0,rejected=0,lastError='';
     try{
-        for(let i=0;i<count;i++){
-            if(abort.signal.aborted)break;$('status').textContent=`Generating ${i+1} / ${count}…`;
-            try{cards.push(newCard(await api('generate',{...options,seed:seed+(advanceSeed?i:0),node:node+(advanceNode?i:0)},abort.signal)));completed++;}
-            catch(e){if(e.name==='AbortError')break;cards.push(newCard({status:'Error',seed:seed+(advanceSeed?i:0),method:options.method,error:e.message}));completed++;}render();
+        while(completed<count&&attempts<maxAttempts){
+            if(abort.signal.aborted)break;
+            const candidateSeed=seed+(advanceSeed?attempts:0),candidateNode=node+(advanceNode?completed:0);
+            if(candidateSeed>2147483647){lastError='Seed range exhausted.';break;}
+            $('status').textContent=fullOnly?`Picking full boards: ${completed} / ${count} · attempt ${attempts+1} · ${rejected} skipped…`:`Generating ${completed+1} / ${count}…`;
+            attempts++;
+            try{
+                const data=await api('generate',{...options,seed:candidateSeed,node:candidateNode},abort.signal);
+                if(fullOnly&&(!data.cells?.length||data.cells.some(v=>v===0))){rejected++;if(!advanceSeed)break;continue;}
+                cards.push(newCard(data));completed++;
+            }catch(e){
+                if(e.name==='AbortError')break;
+                if(fullOnly){lastError=e.message;break;}
+                cards.push(newCard({status:'Error',seed:candidateSeed,method:options.method,error:e.message}));completed++;
+            }
+            render();
         }
-        if(advanceSeed)$('seed').value=seed+completed;if(advanceNode)$('node').value=node+completed;
-        saveSettings();$('status').textContent=abort.signal.aborted?'Batch stopped. Completed boards kept.':'Comparison ready. Boards and analysis saved on disk.';
+        render();
+        if(advanceSeed)$('seed').value=Math.min(2147483647,seed+attempts);if(advanceNode)$('node').value=node+completed;
+        saveSettings();
+        $('status').textContent=abort.signal.aborted?'Batch stopped. Completed boards kept.':fullOnly?`Picked ${completed} / ${count} full boards from ${attempts} attempts · ${rejected} skipped.${lastError?' '+lastError:completed<count?advanceSeed?' Attempt limit reached.':' Enable Advance seed to search further.':''}`:'Comparison ready. Boards and analysis saved on disk.';
     }finally{busyBatch(false);}
 };
 $('cancel').onclick=()=>abort?.abort();
@@ -259,6 +275,8 @@ function stepAll(delta) {
 $('previousAll').onclick=()=>stepAll(-1);
 $('stepAll').onclick=()=>stepAll(1);
 $('timelineSource').onchange=()=>{cards.filter(c=>c.frames&&!c.busy).forEach(resetTimeline);render();};
+$('boardSize').onchange=saveSettings;
+$('fullBoardsOnly').onchange=saveSettings;
 $('sameTypeCycle').onchange=saveSettings;
 $('showTypeNumbers').onchange=()=>{render();saveSettings();};
 $('overlay').onchange=render;$('columns').onchange=()=>{render();saveSettings();};$('export').onclick=()=>download(cards);
@@ -293,7 +311,7 @@ $('import').onchange=async e=>{
         preferredProfile=saved?.profile||'FreeFlow';
         activeMethod=saved?.method||'PushInsert';$('method').value=activeMethod;methodTunings=saved?.methodTunings||{};choiceSettings=saved?.choiceSettings||{};manualSettings={seedBias:null,chainOrientationBias:null,chainGroupCountBias:null,...config.manualDefaults,...saved?.manualSettings};
         for(const k of ['seed','node','count','columns','profile'])if(saved?.[k]!=null)$(k).value=saved[k];
-        for(const k of ['advanceSeed','advanceNode','showTypeNumbers','sameTypeCycle'])if(saved?.[k]!=null)$(k).checked=saved[k];
+        for(const k of ['advanceSeed','advanceNode','showTypeNumbers','sameTypeCycle','fullBoardsOnly'])if(saved?.[k]!=null)$(k).checked=saved[k];
         renderTuning();await refreshThemes();if(saved?.theme&&[...$('theme').options].some(o=>o.value===saved.theme))$('theme').value=saved.theme;
         prebuilt=await api('prebuilt');const packs=[...new Set(prebuilt.map(b=>b.pack))];
         $('pack').innerHTML=packs.map(p=>`<option value="${p}">${escape(p.replace('pck_','').replace('.dat',''))} · ${prebuilt.filter(b=>b.pack===p).length}</option>`).join('');

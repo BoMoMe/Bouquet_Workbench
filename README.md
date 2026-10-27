@@ -114,3 +114,5 @@ MG geometry optimization caches ordered line/placement templates and uses bit ma
 
 ### MG 7×7 core
 7×7 uses the middle **3×3 core**, rows/columns 3–5 in one-based coordinates. Select its seed center with the existing seeded row/column sampling, then apply A_A_A along the sampled orientation. This generalizes the seed-safe core width to board size minus four: 1×1 on 5×5, 2×2 on 6×6, 3×3 on 7×7. Existing 5×5/6×6 random draws and revisions stay unchanged.
+
+Board size is in **Build a comparison** and retains each method’s saved size. **100% fill only** is a persisted opt-in batch filter: accept only boards whose original cells are fully occupied, retrying successive seeds when Advance seed is enabled. Search stops at 20 attempts per requested board, capped at 200 total; cancellation keeps accepted boards. With Advance seed off, a rejected partial board stops the search instead of silently changing its seed. Generator rules are unchanged and rejected boards remain saved for analysis.
