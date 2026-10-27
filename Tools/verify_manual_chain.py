@@ -100,13 +100,13 @@ def main():
         assert all(len(f['inserted'])==count for f in b['generationHistory']['frames'][4:] if f['phase'] in ('insert','opening'));assert b['generationHistory']['frames'][4]['preferredDiagonal'] and not b['generationHistory']['frames'][4]['usedDiagonal']
     failed=post(0,constructionNodes=1);assert failed['status']!='Succeeded' and failed.get('cells') is None
     repeated=post(0);again=post(0);assert repeated['cells']==again['cells'] and repeated['generationHistory']==again['generationHistory']
-    try:post(0,boardSize=7);raise AssertionError('7x7 accepted')
+    try:post(0,boardSize=8);raise AssertionError('8x8 accepted')
     except urllib.error.HTTPError as e:assert e.code==400
     index=json.loads((ROOT/'Data/prebuilt-index.json').read_text());pool=[r for r in index if r['width']==r['height']==5];sample=[pool[int((i+.5)*len(pool)/20)] for i in range(20)]
     types=collections.Counter()
     for row in sample:
         board=json.loads((ROOT/'Data/Boards'/f"{row['id']}.json").read_text());types[len(set(board['cells'])-{0})]+=1
     print('PASS 20 MG boards: groups',counts,'orientation fallbacks',fallbacks)
-    print('PASS gapped chain plus exactly one touching opening, exact bias endpoints, backtracking, reverse certificates, ordered first pass, minimum-neighbor repeated types/range, determinism, budget failure, 5x5 restriction')
+    print('PASS gapped chain plus exactly one touching opening, exact bias endpoints, backtracking, reverse certificates, ordered first pass, minimum-neighbor repeated types/range, determinism, budget failure, unsupported-size rejection')
     print('20-board reference type-count sample:',dict(types))
 if __name__=='__main__':main()

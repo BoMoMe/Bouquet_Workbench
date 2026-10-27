@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory(prefix='bouquet-geometry-check-') as folder:
  (p/'Reference.cs').write_text(reference,encoding='utf-8')
  (p/'Optimized.cs').write_text((ROOT/'Experiments/ManualChainPlacements.cs').read_text(encoding='utf-8-sig'),encoding='utf-8')
  (p/'Program.cs').write_text(r'''var random=new Random(65183);int lists=0,expansions=0;
-foreach(int size in new[]{5,6})for(int trial=0;trial<500;trial++){
+foreach(int size in new[]{5,6,7})for(int trial=0;trial<500;trial++){
  var cells=Enumerable.Range(0,size*size).Select(_=>random.NextDouble()<.55?random.Next(1,7):0).ToArray();
  int[] previous;do{int a=random.Next(cells.Length),b=random.Next(cells.Length);previous=LabGeometry.Trace(size,a,b);}while(previous.Length<2);
  foreach(int count in new[]{2,3})foreach(bool diagonal in new[]{false,true})foreach(bool opening in new[]{false,true}){
@@ -27,7 +27,7 @@ foreach(int size in new[]{5,6})for(int trial=0;trial<500;trial++){
 using(var cancelled=new CancellationTokenSource()){
  cancelled.Cancel();try{ManualChainPlacements.Find(new int[36],6,new[]{0,7,14},2,true,cancelled.Token);throw new Exception("Cancellation ignored");}catch(OperationCanceledException){}
 }
-Console.WriteLine($"PASS {lists} ordered candidate lists and {expansions} endpoint expansion checks across 5x5/6x6; cancellation preserved.");
+Console.WriteLine($"PASS {lists} ordered candidate lists and {expansions} endpoint expansion checks across 5x5/6x6/7x7; cancellation preserved.");
 internal static class LabGeometry{
  internal static int[] Trace(int width,int start,int end){int dx=end%width-start%width,dy=end/width-start/width;if(start==end||(dx!=0&&dy!=0&&Math.Abs(dx)!=Math.Abs(dy)))return Array.Empty<int>();return Enumerable.Range(0,Math.Max(Math.Abs(dx),Math.Abs(dy))+1).Select(i=>start+i*(Math.Sign(dx)+width*Math.Sign(dy))).ToArray();}
 }

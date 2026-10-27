@@ -11,7 +11,7 @@ internal static class ManualGenerator
     internal static JsonObject Generate(int seed,int node,GenerationTuning tuning,ManualOptions options,CancellationToken cancellation)
     {
         cancellation.ThrowIfCancellationRequested();
-        if(tuning==null||tuning.BoardSize is not (5 or 6))throw new ArgumentException("MG supports 5×5 and 6×6.");
+        if(tuning==null||tuning.BoardSize is not (5 or 6 or 7))throw new ArgumentException("MG supports 5×5, 6×6 and 7×7.");
         if(options==null)throw new ArgumentException("Set MG tuning values.");
         CheckBias(options.SeedBias,"Seed bias");CheckBias(options.ChainOrientationBias,"Chain orientation bias");CheckBias(options.ChainGroupCountBias,"Chain group count bias");
         if(options.MinimumGroups<2||options.MinimumGroups>12)throw new ArgumentException("Minimum groups must be 2–12, including the seed.");
@@ -20,8 +20,9 @@ internal static class ManualGenerator
         int size=tuning.BoardSize;var watch=Stopwatch.StartNew();var random=new Random(unchecked(seed+node*104729));
         bool seedDiagonal=random.NextDouble()<options.SeedBias.Value;int dx,dy;
         if(seedDiagonal){dx=1;dy=random.Next(2)==0?1:-1;}else if(random.Next(2)==0){dx=1;dy=0;}else{dx=0;dy=1;}
-        int center=size==5?12:(2+random.Next(2))*size+2+random.Next(2);
-        int[] core=size==5?new[]{12}:new[]{14,15,20,21};
+        int coreWidth=size-4;
+        int center=size==5?12:(2+random.Next(coreWidth))*size+2+random.Next(coreWidth);
+        int[] core=Enumerable.Range(2,coreWidth).SelectMany(y=>Enumerable.Range(2,coreWidth).Select(x=>y*size+x)).ToArray();
         int step=dy*size+dx,first=center-step,last=center+step;
         int typeCount=random.Next(options.MinimumTypes,options.MaximumTypes+1);
         int required=Math.Max(options.MinimumGroups,options.MinimumTypes);
@@ -32,7 +33,7 @@ internal static class ManualGenerator
         List<Group> best=null;int nodes=0,backtracks=0,rejectedExpandableOpenings=0;bool limited=false;
         Search();
         if(best!=null)typeCount=Math.Min(typeCount,best.Count);
-        var payload=new JsonObject{["method"]="Manual",["methodRevision"]="manual-chain-v17-core-6x6",["profile"]="Manual",["effectiveProfile"]="Manual chain",["seed"]=seed,["node"]=node,["size"]=size,["width"]=size,["height"]=size,["core"]=JsonSerializer.SerializeToNode(core),["seedCenter"]=center,
+        var payload=new JsonObject{["method"]="Manual",["methodRevision"]=size==7?"manual-chain-v18-core-7x7":"manual-chain-v17-core-6x6",["profile"]="Manual",["effectiveProfile"]="Manual chain",["seed"]=seed,["node"]=node,["size"]=size,["width"]=size,["height"]=size,["core"]=JsonSerializer.SerializeToNode(core),["seedCenter"]=center,
             ["manual"]=JsonSerializer.SerializeToNode(options,BoardStore.Json),["tuning"]=JsonSerializer.SerializeToNode(tuning,BoardStore.Json),["searchNodes"]=nodes,["backtracks"]=backtracks,["rejectedExpandableOpenings"]=rejectedExpandableOpenings,["searchLimited"]=limited,["maximumProven"]=!limited,["maximumScope"]="For the sampled group sizes, orientation preferences and specified fallback policy; not all possible bias draws.",["selectedTypeCount"]=typeCount,["elapsedMilliseconds"]=watch.Elapsed.TotalMilliseconds};
         if(best==null){payload["status"]=limited?"BudgetExceeded":"NoCandidate";payload["diagnostic"]="No chain with a touching opening met the minimum groups and selected flower-type count. Earlier placements were retried; constraints were not relaxed.";return payload;}
         var repeatRandom=new Random(unchecked(seed+node*104729+RepeatTypeSeedSalt));

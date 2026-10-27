@@ -111,3 +111,6 @@ Neighbor-aware final fillers (v16): choose each final aligned fill/pocket group 
 MG supports 5×5 and 6×6 via Board settings. The middle 2×2 is the **core** on 6×6 (cells 14, 15, 20, 21). Pick one core cell with the seeded RNG and run A_A_A through it. Existing biases and flower-type limits remain tunable; no new difficulty profile is added. All fillers use board dimensions and reachable-state masks use 64 bits. Saved boards record core and seedCenter.
 
 MG geometry optimization caches ordered line/placement templates and uses bit masks without changing generation rules or RNG order. See [MG performance](Docs/MG_PERFORMANCE.md) for measured timings, exact-output verification and reproduction commands.
+
+### MG 7×7 core
+7×7 uses the middle **3×3 core**, rows/columns 3–5 in one-based coordinates. Select its seed center with the existing seeded row/column sampling, then apply A_A_A along the sampled orientation. This generalizes the seed-safe core width to board size minus four: 1×1 on 5×5, 2×2 on 6×6, 3×3 on 7×7. Existing 5×5/6×6 random draws and revisions stay unchanged.
