@@ -17,7 +17,7 @@ def replay(cells,cuts):
 total=unfilled=0
 for seed in range(20):
     b=post(seed);frames=b['generationHistory']['frames'];opening=next(f for f in frames if f['phase']=='opening')
-    chain=[f for f in frames if f['phase'] in ('insert','opening')]
+    chain=[f for f in frames if f['phase'] in ('insert','opening','middle-gap')]
     seed_group=[i for i,v in enumerate(frames[3]['cells']) if v]
     groups=[seed_group]+[f['inserted'] for f in chain]
     original_cuts=[dict(start=min(g),end=max(g)) for g in reversed(groups)]
@@ -30,10 +30,19 @@ for seed in range(20):
         assert path(a,z) and t in state
         score=sum(state[i]==t for i in neighbors(a)|neighbors(z));assert score==pair['neighborMatches']
         state[a]=state[z]=t
+    final_pair=b.get('finalPair',{})
+    if final_pair.get('applied'):
+        for i in final_pair['pair']:state[i]=final_pair['type']
+    pocket_groups=b.get('pocketFillers',{}).get('groups',[])
+    for group in pocket_groups:
+        for i in group['cells']:assert state[i]==0;state[i]=group['type']
     assert state==b['cells']
-    removed=replay(b['cells'],b['solution']);pair_steps={p['cutIndex'] for p in pairs}
-    assert [r for i,r in enumerate(removed) if i not in pair_steps]==original_removals
-    for p in pairs:assert set(removed[p['cutIndex']])=={p['island'],p['counterpart']}
+    removed=replay(b['cells'],b['solution']);pair_steps={i for i,r in enumerate(removed) if any(set(r)=={p['island'],p['counterpart']} for p in pairs) or final_pair.get('applied') and set(r)==set(final_pair['pair'])}
+    comparable=[r for i,r in enumerate(removed) if i not in pair_steps and not any(set(r)==set(g['cells']) for g in pocket_groups)]
+    if final_pair.get('applied') and final_pair.get('mode')=='island-pair-extension':
+        comparable=[[i for i in r if i not in final_pair['pair']] for r in comparable]
+    assert comparable==original_removals
+    for p in pairs:assert any(set(r)=={p['island'],p['counterpart']} for r in removed)
     assert frames[-1]['cells']==b['cells']
 assert total>0
 print(f'PASS 20 boards: {total} island pairs; {unfilled} islands safely left empty. Exact chain removals and clearing certificates preserved.')

@@ -7,7 +7,7 @@ using Bomome.Bouquet.Generation;
 internal sealed record ManualOptions(double? SeedBias,double? ChainOrientationBias=null,double? ChainGroupCountBias=null,int MinimumGroups=4,int MinimumTypes=5,int MaximumTypes=6);
 internal static class ManualGenerator
 {
-    sealed record Group(int[] Cells,int[] Span,int Anchor,bool PreferredDiagonal,bool UsedDiagonal,bool IsOpening=false);
+    sealed record Group(int[] Cells,int[] Span,int Anchor,bool PreferredDiagonal,bool UsedDiagonal,bool IsOpening=false,int RemovedMiddle=-1);
     internal static JsonObject Generate(int seed,int node,GenerationTuning tuning,ManualOptions options,CancellationToken cancellation)
     {
         cancellation.ThrowIfCancellationRequested();
@@ -30,7 +30,7 @@ internal static class ManualGenerator
         List<Group> best=null;int nodes=0,backtracks=0,rejectedExpandableOpenings=0;bool limited=false;
         Search();
         if(best!=null)typeCount=Math.Min(typeCount,best.Count);
-        var payload=new JsonObject{["method"]="Manual",["methodRevision"]="manual-chain-v8-island-fillers",["profile"]="Manual",["effectiveProfile"]="Manual chain",["seed"]=seed,["node"]=node,["size"]=5,["width"]=5,["height"]=5,
+        var payload=new JsonObject{["method"]="Manual",["methodRevision"]="manual-chain-v16-neighbor-aware-fill",["profile"]="Manual",["effectiveProfile"]="Manual chain",["seed"]=seed,["node"]=node,["size"]=5,["width"]=5,["height"]=5,
             ["manual"]=JsonSerializer.SerializeToNode(options,BoardStore.Json),["tuning"]=JsonSerializer.SerializeToNode(tuning,BoardStore.Json),["searchNodes"]=nodes,["backtracks"]=backtracks,["rejectedExpandableOpenings"]=rejectedExpandableOpenings,["searchLimited"]=limited,["maximumProven"]=!limited,["maximumScope"]="For the sampled group sizes, orientation preferences and specified fallback policy; not all possible bias draws.",["selectedTypeCount"]=typeCount,["elapsedMilliseconds"]=watch.Elapsed.TotalMilliseconds};
         if(best==null){payload["status"]=limited?"BudgetExceeded":"NoCandidate";payload["diagnostic"]="No chain with a touching opening met the minimum groups and selected flower-type count. Earlier placements were retried; constraints were not relaxed.";return payload;}
         var repeatRandom=new Random(unchecked(seed+node*104729+RepeatTypeSeedSalt));
@@ -44,8 +44,13 @@ internal static class ManualGenerator
         for(int i=1;i<best.Count;i++){
             var group=best[i];int parentType=finalCells[best[i-1].Cells[0]];
             int type=i<typeCount?i+1:PickRepeatedType(finalCells,group.Cells,typeCount,parentType,repeatRandom);foreach(int cell in group.Cells){finalCells[cell]=type;owners[cell]=i+1;}
+            if(group.RemovedMiddle>=0){
+                finalCells[group.RemovedMiddle]=type;owners[group.RemovedMiddle]=i+1;
+                Frame("terminal-triple",$"Place terminal triple · type {type}",i,inserted:group.Cells.Append(group.RemovedMiddle).OrderBy(c=>c).ToArray(),anchor:group.Anchor);
+                finalCells[group.RemovedMiddle]=0;owners[group.RemovedMiddle]=0;
+            }
             string direction=group.UsedDiagonal?"diagonal":"straight",fallback=group.UsedDiagonal!=group.PreferredDiagonal?" · orientation fallback":"";
-            Frame(group.IsOpening?"opening":"insert",$"{(group.IsOpening?"Opening":"Group")} {i+1} · type {type} · {group.Cells.Length} flowers · {direction}{fallback}",i,inserted:group.Cells,anchor:group.Anchor,preferredDiagonal:group.PreferredDiagonal,usedDiagonal:group.UsedDiagonal);
+            Frame(group.IsOpening?"opening":group.RemovedMiddle>=0?"middle-gap":"insert",$"{(group.IsOpening?"Opening":"Group")} {i+1} · type {type} · {group.Cells.Length} flowers · {direction}{fallback}",i,inserted:group.Cells,anchor:group.Anchor,preferredDiagonal:group.PreferredDiagonal,usedDiagonal:group.UsedDiagonal);
         }
         var cuts=best.AsEnumerable().Reverse().Select(g=>new BoardCut(g.Cells.Min(),g.Cells.Max())).ToArray();
         var fillers=ManualIslandFillers.Fill(finalCells,cuts,seed,node,cancellation);
@@ -57,9 +62,27 @@ internal static class ManualGenerator
             Frame("island-counterpart",$"Place island counterpart · type {pair.Type}",owner-1,inserted:new[]{pair.Counterpart});
         }
         cuts=fillers.Solution;
-        payload["islandFillers"]=JsonSerializer.SerializeToNode(new{version="islands-v1",pairs=fillers.Pairs,unfilled=fillers.Unfilled,interpretation="Existing cut removal sets preserved; not a proof that alternative player cuts are absent."},BoardStore.Json);
-        var definition=new BoardDefinition("manual",1,5,Enumerable.Range(1,typeCount).Select(i=>"flower."+i).ToArray(),finalCells,cuts);
+        var finalPair=ManualFinalPair.Fill(finalCells,cuts,seed,node,cancellation,options.MaximumTypes);
+        if(finalPair.Applied){
+            foreach(int cell in finalPair.Pair){finalCells[cell]=finalPair.Type;owners[cell]=best.Count+fillers.Pairs.Count+1;}
+            cuts=finalPair.Solution;
+            Frame("final-pair",$"Fill last aligned cells · type {finalPair.Type}",best.Count+fillers.Pairs.Count,inserted:finalPair.Pair);
+        }
+        var pockets=ManualPocketFillers.Fill(finalCells,cuts,options.MaximumTypes,seed,node,cancellation);
+        for(int i=0;i<pockets.Groups.Count;i++){
+            var group=pockets.Groups[i];int owner=best.Count+fillers.Pairs.Count+(finalPair.Applied?1:0)+i+1;
+            foreach(int cell in group.Cells){finalCells[cell]=group.Type;owners[cell]=owner;}
+            Frame("pocket-fill",$"Fill remaining pocket · type {group.Type} · {group.Cells.Length} flowers · {group.BlockedCuts} dependencies",owner-1,inserted:group.Cells);
+        }
+        cuts=pockets.Solution;
+        payload["pocketFillers"]=JsonSerializer.SerializeToNode(new{version="pockets-v1",pockets.Groups,pockets.SearchNodes,pockets.SearchLimited,pockets.Unfilled},BoardStore.Json);
+        payload["finalPair"]=JsonSerializer.SerializeToNode(new{finalPair.Applied,finalPair.Reason,finalPair.Type,finalPair.Pair,finalPair.CheckedStates,finalPair.Fallback,finalPair.ShortcutSafe,finalPair.Mode},BoardStore.Json);
+        payload["islandFillers"]=JsonSerializer.SerializeToNode(new{version="islands-v1",pairs=fillers.Pairs.Select(p=>p with{CutIndex=Array.FindIndex(cuts,c=>c.Start==p.Island&&c.End==p.Counterpart)}),unfilled=fillers.Unfilled,interpretation="Existing cut removal sets preserved; not a proof that alternative player cuts are absent."},BoardStore.Json);
+        int finalTypeCount=finalCells.Max();
+        payload["finalTypeCount"]=finalCells.Where(t=>t>0).Distinct().Count();
+        var definition=new BoardDefinition("manual",1,5,Enumerable.Range(1,finalTypeCount).Select(i=>"flower."+i).ToArray(),finalCells,cuts);
         if(!definition.HasValidCertificate())throw new InvalidOperationException("MG chain lost its reverse clearing certificate.");
+        payload["middleGapConversions"]=best.Count(g=>g.RemovedMiddle>=0);
         payload["openingGroupIndex"]=best.Count-1;
         payload["status"]="Succeeded";payload["stage"]="chain";payload["groupCount"]=best.Count;payload["cells"]=JsonSerializer.SerializeToNode(finalCells);payload["solution"]=JsonSerializer.SerializeToNode(cuts,BoardStore.Json);payload["certified"]=true;
         payload["diagnostic"]="Longest completed chain found within the work budget. Gapped groups end with one touching opening that blocks the previous group. Island pairs preserve the existing cut removal sets.";
@@ -74,34 +97,51 @@ internal static class ManualGenerator
             // Only complete chains with a touching end group are eligible.
             var openings=Choices(true,out bool openingUsed);
             if(openings.Count>0){
-                var opening=openings[random.Next(openings.Count)];
-                groups.Add(new Group(opening.Cells,opening.Span,opening.Anchor,preferred[depth],openingUsed,true));
+                var opening=openings[0];
+                groups.Add(new Group(opening.Cells,opening.Span,opening.Anchor,preferred[depth],Direction(opening.Cells)>=2,true));
                 Keep();groups.RemoveAt(groups.Count-1);
             }
-            // Upper bound includes the final opening in the sampled sizes.
+            // A blocked triple may become a gapped pair by removing its non-anchor middle.
+            foreach(var opening in openings.Where(p=>p.Cells.Length==3)){
+                int middle=opening.Cells.OrderBy(i=>i).ElementAt(1);
+                if(middle==opening.Anchor)continue;
+                var ends=opening.Cells.Where(i=>i!=middle).ToArray();int type=depth%typeCount+1;
+                foreach(int cell in ends)cells[cell]=type;
+                groups.Add(new Group(ends,opening.Span,opening.Anchor,preferred[depth],Direction(opening.Cells)>=2,false,middle));
+                Search();groups.RemoveAt(groups.Count-1);foreach(int cell in ends)cells[cell]=0;backtracks++;
+                if(limited)return;
+            }
+            // Middle removal permits two-flower groups even when a triple was sampled.
             int room=cells.Count(v=>v==0),upper=depth;
-            for(int i=depth;i<sizes.Length&&room>=sizes[i];i++){room-=sizes[i];upper++;}
+            for(int i=depth;i<sizes.Length&&room>=2;i++){room-=2;upper++;}
             if(best!=null&&upper<=best.Count)return;
             var choices=Choices(false,out bool used);
-            for(int i=choices.Count-1;i>0;i--){int j=random.Next(i+1);(choices[i],choices[j])=(choices[j],choices[i]);}
+            // Choices are shuffled within each orientation tier, preferred first.
             foreach(var placement in choices){
                 int type=depth%typeCount+1;foreach(int i in placement.Cells)cells[i]=type;
-                groups.Add(new Group(placement.Cells,placement.Span,placement.Anchor,preferred[depth],used));
+                groups.Add(new Group(placement.Cells,placement.Span,placement.Anchor,preferred[depth],Direction(placement.Cells)>=2));
                 Search();groups.RemoveAt(groups.Count-1);foreach(int i in placement.Cells)cells[i]=0;backtracks++;
                 if(limited)return;
             }
         }
         List<ManualChainPlacements.Placement> Choices(bool opening,out bool used){
             int depth=groups.Count;used=preferred[depth];
-            var candidates=FindFor(used);
-            if(candidates.Count==0){used=!used;candidates=FindFor(used);}
+            var candidates=FindFor(used);var alternate=FindFor(!used);
             List<ManualChainPlacements.Placement> FindFor(bool direction){
                 var found=ManualChainPlacements.Find(cells,5,groups[^1].Cells,sizes[depth],direction,cancellation,opening);
                 if(opening)found.RemoveAll(p=>{bool expandable=ManualChainPlacements.CanExpandOpening(cells,5,groups[^1].Cells,p);if(expandable)rejectedExpandableOpenings++;return expandable;});
                 return found;
             }
-            int wanted=(used?2:0)+preferredAxis[depth];var axis=candidates.Where(p=>Direction(p.Cells)==wanted).ToList();
-            return axis.Count>0?axis:candidates;
+            var ordered=new List<ManualChainPlacements.Placement>();
+            foreach(bool direction in new[]{used,!used}){
+                var source=direction==used?candidates:alternate;int wanted=(direction?2:0)+preferredAxis[depth];
+                foreach(bool preferredAxisFirst in new[]{true,false}){
+                    var tier=source.Where(p=>(Direction(p.Cells)==wanted)==preferredAxisFirst).ToList();
+                    for(int i=tier.Count-1;i>0;i--){int j=random.Next(i+1);(tier[i],tier[j])=(tier[j],tier[i]);}
+                    ordered.AddRange(tier);
+                }
+            }
+            return ordered;
         }
         void Keep(){if(groups[^1].IsOpening&&groups.Count>=required&&(best==null||groups.Count>best.Count))best=groups.ToList();}
     }

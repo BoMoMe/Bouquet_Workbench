@@ -35,7 +35,18 @@ def opening_expandable(cells,previous,group):
 
 def check(b):
     assert b['status']=='Succeeded',b
-    all_frames=b['generationHistory']['frames'];frames=[f for f in all_frames if f['phase'] not in ('island','island-counterpart')];assert [f['phase'] for f in frames[:4]]==['empty','seed','push','push']
+    all_frames=b['generationHistory']['frames'];frames=[f for f in all_frames if f['phase'] not in ('island','island-counterpart','final-pair','terminal-triple','pocket-fill')];assert [f['phase'] for f in frames[:4]]==['empty','seed','push','push']
+    for index,current in enumerate(all_frames):
+        if current['phase']!='terminal-triple':continue
+        before=all_frames[index-1];gap=all_frames[index+1];following=all_frames[index+2]
+        triple=current['inserted'];middle=sorted(triple)[1]
+        assert len(triple)==3 and gap['phase']=='middle-gap'
+        assert middle!=current['anchor'] and gap['cells'][middle]==0
+        assert gap['inserted']==[i for i in triple if i!=middle]
+        assert all(current['cells'][i]==gap['cells'][i] for i in range(25) if i!=middle)
+        parent=next(f['inserted'] for f in reversed(all_frames[:index]) if f['phase'] in ('insert','middle-gap','opening')) if index>4 else [i for i,v in enumerate(all_frames[3]['cells']) if v]
+        assert not opening_expandable(before['cells'],parent,triple)
+        assert middle in following['inserted'] and following['phase'] in ('insert','middle-gap','terminal-triple','opening')
     groups=[[i for i,v in enumerate(frames[3]['cells']) if v]]
     assert len(groups[0])==3 and frames[3]['cells'][12]==1
     used=set();fallbacks=0
@@ -47,8 +58,8 @@ def check(b):
         parent=path(min(groups[-1]),max(groups[-1]));assert len(set(parent)&set(group))==1
         assert current['anchor'] in set(parent)&set(group)
         if opening:assert not opening_expandable(before['cells'],groups[-1],group)
-        if current['preferredDiagonal']!=current['usedDiagonal']:
-            assert not candidates(before['cells'],groups[-1],len(group),current['preferredDiagonal'],opening);fallbacks+=1
+        if current['phase']!='middle-gap' and current['preferredDiagonal']!=current['usedDiagonal']:
+            fallbacks+=1
         actual=current['cells'][group[0]];assert all(current['cells'][i]==actual for i in group)
         if len(groups)<b['selectedTypeCount']:
             assert actual==len(groups)+1

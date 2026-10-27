@@ -39,14 +39,14 @@ internal static class ManualIslandFillers
         }
         return new Result(cells,cuts.ToArray(),pairs.Select(p=>p with{CutIndex=cuts.FindIndex(c=>c.Start==p.Island&&c.End==p.Counterpart)}).ToList(),Enumerable.Range(0,25).Where(Island).ToArray());
     }
-    static IEnumerable<int> Neighbors(int cell)
+    internal static IEnumerable<int> Neighbors(int cell)
     {
         for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){
             int x=cell%5+dx,y=cell/5+dy;
             if((dx!=0||dy!=0)&&x>=0&&x<5&&y>=0&&y<5)yield return y*5+x;
         }
     }
-    static List<int[]> Removals(int[] cells,IReadOnlyList<BoardCut> cuts)
+    internal static List<int[]> Removals(int[] cells,IReadOnlyList<BoardCut> cuts)
     {
         var state=(int[])cells.Clone();var result=new List<int[]>();
         foreach(var cut in cuts){
