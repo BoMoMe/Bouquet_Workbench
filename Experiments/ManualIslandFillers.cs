@@ -7,20 +7,20 @@ internal static class ManualIslandFillers
     internal sealed record Result(int[] Cells,BoardCut[] Solution,List<Pair> Pairs,int[] Unfilled);
     internal static Result Fill(int[] original,BoardCut[] solution,int seed,int node,CancellationToken cancellation)
     {
-        var cells=(int[])original.Clone();var cuts=solution.ToList();var pairs=new List<Pair>();
+        int size=(int)Math.Sqrt(original.Length);var cells=(int[])original.Clone();var cuts=solution.ToList();var pairs=new List<Pair>();
         var random=new Random(unchecked(seed*397^node*104729^29173));
-        bool Island(int i)=>cells[i]==0&&Neighbors(i).All(n=>cells[n]!=0);
+        bool Island(int i)=>cells[i]==0&&Neighbors(i,size).All(n=>cells[n]!=0);
         var attempted=new HashSet<int>();
         while(true){
-            int island=Enumerable.Range(0,25).FirstOrDefault(i=>Island(i)&&!attempted.Contains(i),-1);
+            int island=Enumerable.Range(0,cells.Length).FirstOrDefault(i=>Island(i)&&!attempted.Contains(i),-1);
             if(island<0)break;attempted.Add(island);
             cancellation.ThrowIfCancellationRequested();if(cells[island]!=0)continue;
             var expected=Removals(cells,cuts);if(expected==null)throw new InvalidOperationException("Invalid chain before island fill.");
             var candidates=new List<(int Other,int Type,int Score,int Tie)>();
             var types=cells.Where(t=>t>0).Distinct().OrderBy(t=>t).ToArray();
-            for(int other=0;other<25;other++)if(other!=island&&cells[other]==0&&LabGeometry.Trace(5,island,other).Length>0)
+            for(int other=0;other<cells.Length;other++)if(other!=island&&cells[other]==0&&LabGeometry.Trace(size,island,other).Length>0)
                 foreach(int type in types){
-                    int score=Neighbors(island).Concat(Neighbors(other)).Distinct().Count(i=>cells[i]==type);
+                    int score=Neighbors(island,size).Concat(Neighbors(other,size)).Distinct().Count(i=>cells[i]==type);
                     candidates.Add((other,type,score,random.Next()));
                 }
             bool placed=false;
@@ -37,20 +37,20 @@ internal static class ManualIslandFillers
                 if(placed)break;
             }
         }
-        return new Result(cells,cuts.ToArray(),pairs.Select(p=>p with{CutIndex=cuts.FindIndex(c=>c.Start==p.Island&&c.End==p.Counterpart)}).ToList(),Enumerable.Range(0,25).Where(Island).ToArray());
+        return new Result(cells,cuts.ToArray(),pairs.Select(p=>p with{CutIndex=cuts.FindIndex(c=>c.Start==p.Island&&c.End==p.Counterpart)}).ToList(),Enumerable.Range(0,cells.Length).Where(Island).ToArray());
     }
-    internal static IEnumerable<int> Neighbors(int cell)
+    internal static IEnumerable<int> Neighbors(int cell,int size=5)
     {
         for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){
-            int x=cell%5+dx,y=cell/5+dy;
-            if((dx!=0||dy!=0)&&x>=0&&x<5&&y>=0&&y<5)yield return y*5+x;
+            int x=cell%size+dx,y=cell/size+dy;
+            if((dx!=0||dy!=0)&&x>=0&&x<size&&y>=0&&y<size)yield return y*size+x;
         }
     }
     internal static List<int[]> Removals(int[] cells,IReadOnlyList<BoardCut> cuts)
     {
-        var state=(int[])cells.Clone();var result=new List<int[]>();
+        int size=(int)Math.Sqrt(cells.Length);var state=(int[])cells.Clone();var result=new List<int[]>();
         foreach(var cut in cuts){
-            var span=LabGeometry.Trace(5,cut.Start,cut.End);int type=state[cut.Start];
+            var span=LabGeometry.Trace(size,cut.Start,cut.End);int type=state[cut.Start];
             if(type==0||state[cut.End]!=type||span.Length==0||span.Any(i=>state[i]!=0&&state[i]!=type))return null;
             var removed=span.Where(i=>state[i]==type).ToArray();if(removed.Length<2)return null;
             result.Add(removed);foreach(int i in removed)state[i]=0;

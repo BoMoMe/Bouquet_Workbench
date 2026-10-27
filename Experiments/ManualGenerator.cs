@@ -11,30 +11,32 @@ internal static class ManualGenerator
     internal static JsonObject Generate(int seed,int node,GenerationTuning tuning,ManualOptions options,CancellationToken cancellation)
     {
         cancellation.ThrowIfCancellationRequested();
-        if(tuning==null||tuning.BoardSize!=5)throw new ArgumentException("MG currently supports 5×5 only.");
+        if(tuning==null||tuning.BoardSize is not (5 or 6))throw new ArgumentException("MG supports 5×5 and 6×6.");
         if(options==null)throw new ArgumentException("Set MG tuning values.");
         CheckBias(options.SeedBias,"Seed bias");CheckBias(options.ChainOrientationBias,"Chain orientation bias");CheckBias(options.ChainGroupCountBias,"Chain group count bias");
         if(options.MinimumGroups<2||options.MinimumGroups>12)throw new ArgumentException("Minimum groups must be 2–12, including the seed.");
         if(options.MinimumTypes<2||options.MaximumTypes>12||options.MinimumTypes>options.MaximumTypes)throw new ArgumentException("Flower type range must be ordered and between 2 and 12.");
         if(tuning.ConstructionNodes<1||tuning.TimeBudgetMilliseconds<1||tuning.TimeBudgetMilliseconds>60000)throw new ArgumentException("Invalid construction/time budget.");
-        const int size=5;var watch=Stopwatch.StartNew();var random=new Random(unchecked(seed+node*104729));
+        int size=tuning.BoardSize;var watch=Stopwatch.StartNew();var random=new Random(unchecked(seed+node*104729));
         bool seedDiagonal=random.NextDouble()<options.SeedBias.Value;int dx,dy;
         if(seedDiagonal){dx=1;dy=random.Next(2)==0?1:-1;}else if(random.Next(2)==0){dx=1;dy=0;}else{dx=0;dy=1;}
-        int center=12,step=dy*size+dx,first=center-step,last=center+step;
+        int center=size==5?12:(2+random.Next(2))*size+2+random.Next(2);
+        int[] core=size==5?new[]{12}:new[]{14,15,20,21};
+        int step=dy*size+dx,first=center-step,last=center+step;
         int typeCount=random.Next(options.MinimumTypes,options.MaximumTypes+1);
         int required=Math.Max(options.MinimumGroups,options.MinimumTypes);
-        var sizes=new int[13];var preferred=new bool[13];var preferredAxis=new int[13];
+        var sizes=new int[size*size/2+1];var preferred=new bool[size*size/2+1];var preferredAxis=new int[size*size/2+1];
         for(int i=1;i<sizes.Length;i++){sizes[i]=random.NextDouble()<options.ChainGroupCountBias.Value?3:2;preferred[i]=random.NextDouble()<options.ChainOrientationBias.Value;preferredAxis[i]=random.Next(2);}
-        var cells=new int[25];var seedCells=new[]{center-2*step,center,center+2*step};foreach(int i in seedCells)cells[i]=1;
+        var cells=new int[size*size];var seedCells=new[]{center-2*step,center,center+2*step};foreach(int i in seedCells)cells[i]=1;
         var groups=new List<Group>{new(seedCells,Enumerable.Range(0,5).Select(i=>center-2*step+i*step).ToArray(),-1,seedDiagonal,seedDiagonal)};
         List<Group> best=null;int nodes=0,backtracks=0,rejectedExpandableOpenings=0;bool limited=false;
         Search();
         if(best!=null)typeCount=Math.Min(typeCount,best.Count);
-        var payload=new JsonObject{["method"]="Manual",["methodRevision"]="manual-chain-v16-neighbor-aware-fill",["profile"]="Manual",["effectiveProfile"]="Manual chain",["seed"]=seed,["node"]=node,["size"]=5,["width"]=5,["height"]=5,
+        var payload=new JsonObject{["method"]="Manual",["methodRevision"]="manual-chain-v17-core-6x6",["profile"]="Manual",["effectiveProfile"]="Manual chain",["seed"]=seed,["node"]=node,["size"]=size,["width"]=size,["height"]=size,["core"]=JsonSerializer.SerializeToNode(core),["seedCenter"]=center,
             ["manual"]=JsonSerializer.SerializeToNode(options,BoardStore.Json),["tuning"]=JsonSerializer.SerializeToNode(tuning,BoardStore.Json),["searchNodes"]=nodes,["backtracks"]=backtracks,["rejectedExpandableOpenings"]=rejectedExpandableOpenings,["searchLimited"]=limited,["maximumProven"]=!limited,["maximumScope"]="For the sampled group sizes, orientation preferences and specified fallback policy; not all possible bias draws.",["selectedTypeCount"]=typeCount,["elapsedMilliseconds"]=watch.Elapsed.TotalMilliseconds};
         if(best==null){payload["status"]=limited?"BudgetExceeded":"NoCandidate";payload["diagnostic"]="No chain with a touching opening met the minimum groups and selected flower-type count. Earlier placements were retried; constraints were not relaxed.";return payload;}
         var repeatRandom=new Random(unchecked(seed+node*104729+RepeatTypeSeedSalt));
-        var finalCells=new int[25];var owners=new int[25];var frames=new List<object>();
+        var finalCells=new int[size*size];var owners=new int[size*size];var frames=new List<object>();
         void Frame(string phase,string label,int group,int? from=null,int? to=null,int[] inserted=null,int? anchor=null,bool? preferredDiagonal=null,bool? usedDiagonal=null){frames.Add(new{cells=(int[])finalCells.Clone(),owners=(int[])owners.Clone(),phase,label,group,parent=group-1,from,to,inserted=inserted??Array.Empty<int>(),anchor,preferredDiagonal,usedDiagonal});}
         Frame("empty","Empty board",0);
         foreach(int i in new[]{first,center,last}){finalCells[i]=1;owners[i]=1;}
@@ -80,14 +82,14 @@ internal static class ManualGenerator
         payload["islandFillers"]=JsonSerializer.SerializeToNode(new{version="islands-v1",pairs=fillers.Pairs.Select(p=>p with{CutIndex=Array.FindIndex(cuts,c=>c.Start==p.Island&&c.End==p.Counterpart)}),unfilled=fillers.Unfilled,interpretation="Existing cut removal sets preserved; not a proof that alternative player cuts are absent."},BoardStore.Json);
         int finalTypeCount=finalCells.Max();
         payload["finalTypeCount"]=finalCells.Where(t=>t>0).Distinct().Count();
-        var definition=new BoardDefinition("manual",1,5,Enumerable.Range(1,finalTypeCount).Select(i=>"flower."+i).ToArray(),finalCells,cuts);
+        var definition=new BoardDefinition("manual",1,size,Enumerable.Range(1,finalTypeCount).Select(i=>"flower."+i).ToArray(),finalCells,cuts);
         if(!definition.HasValidCertificate())throw new InvalidOperationException("MG chain lost its reverse clearing certificate.");
         payload["middleGapConversions"]=best.Count(g=>g.RemovedMiddle>=0);
         payload["openingGroupIndex"]=best.Count-1;
         payload["status"]="Succeeded";payload["stage"]="chain";payload["groupCount"]=best.Count;payload["cells"]=JsonSerializer.SerializeToNode(finalCells);payload["solution"]=JsonSerializer.SerializeToNode(cuts,BoardStore.Json);payload["certified"]=true;
         payload["diagnostic"]="Longest completed chain found within the work budget. Gapped groups end with one touching opening that blocks the previous group. Island pairs preserve the existing cut removal sets.";
         payload["generationHistory"]=JsonSerializer.SerializeToNode(new{version="manual-chain-history-v2",kind="actual-manual-construction",scope="Accepted seed and chain placements. Types first use the palette in order, then use randomized minimum-neighbor repetition. Island fillers and their counterparts follow the chain. Failed branches are not timeline steps.",frames},BoardStore.Json);
-        payload["analysis"]=JsonSerializer.SerializeToNode(LabGeometry.Analyze(finalCells,5,cuts),BoardStore.Json);return payload;
+        payload["analysis"]=JsonSerializer.SerializeToNode(LabGeometry.Analyze(finalCells,size,cuts),BoardStore.Json);return payload;
 
         void Search(){
             cancellation.ThrowIfCancellationRequested();
@@ -98,7 +100,7 @@ internal static class ManualGenerator
             var openings=Choices(true,out bool openingUsed);
             if(openings.Count>0){
                 var opening=openings[0];
-                groups.Add(new Group(opening.Cells,opening.Span,opening.Anchor,preferred[depth],Direction(opening.Cells)>=2,true));
+                groups.Add(new Group(opening.Cells,opening.Span,opening.Anchor,preferred[depth],Direction(opening.Cells,size)>=2,true));
                 Keep();groups.RemoveAt(groups.Count-1);
             }
             // A blocked triple may become a gapped pair by removing its non-anchor middle.
@@ -107,7 +109,7 @@ internal static class ManualGenerator
                 if(middle==opening.Anchor)continue;
                 var ends=opening.Cells.Where(i=>i!=middle).ToArray();int type=depth%typeCount+1;
                 foreach(int cell in ends)cells[cell]=type;
-                groups.Add(new Group(ends,opening.Span,opening.Anchor,preferred[depth],Direction(opening.Cells)>=2,false,middle));
+                groups.Add(new Group(ends,opening.Span,opening.Anchor,preferred[depth],Direction(opening.Cells,size)>=2,false,middle));
                 Search();groups.RemoveAt(groups.Count-1);foreach(int cell in ends)cells[cell]=0;backtracks++;
                 if(limited)return;
             }
@@ -119,7 +121,7 @@ internal static class ManualGenerator
             // Choices are shuffled within each orientation tier, preferred first.
             foreach(var placement in choices){
                 int type=depth%typeCount+1;foreach(int i in placement.Cells)cells[i]=type;
-                groups.Add(new Group(placement.Cells,placement.Span,placement.Anchor,preferred[depth],Direction(placement.Cells)>=2));
+                groups.Add(new Group(placement.Cells,placement.Span,placement.Anchor,preferred[depth],Direction(placement.Cells,size)>=2));
                 Search();groups.RemoveAt(groups.Count-1);foreach(int i in placement.Cells)cells[i]=0;backtracks++;
                 if(limited)return;
             }
@@ -128,15 +130,15 @@ internal static class ManualGenerator
             int depth=groups.Count;used=preferred[depth];
             var candidates=FindFor(used);var alternate=FindFor(!used);
             List<ManualChainPlacements.Placement> FindFor(bool direction){
-                var found=ManualChainPlacements.Find(cells,5,groups[^1].Cells,sizes[depth],direction,cancellation,opening);
-                if(opening)found.RemoveAll(p=>{bool expandable=ManualChainPlacements.CanExpandOpening(cells,5,groups[^1].Cells,p);if(expandable)rejectedExpandableOpenings++;return expandable;});
+                var found=ManualChainPlacements.Find(cells,size,groups[^1].Cells,sizes[depth],direction,cancellation,opening);
+                if(opening)found.RemoveAll(p=>{bool expandable=ManualChainPlacements.CanExpandOpening(cells,size,groups[^1].Cells,p);if(expandable)rejectedExpandableOpenings++;return expandable;});
                 return found;
             }
             var ordered=new List<ManualChainPlacements.Placement>();
             foreach(bool direction in new[]{used,!used}){
                 var source=direction==used?candidates:alternate;int wanted=(direction?2:0)+preferredAxis[depth];
                 foreach(bool preferredAxisFirst in new[]{true,false}){
-                    var tier=source.Where(p=>(Direction(p.Cells)==wanted)==preferredAxisFirst).ToList();
+                    var tier=source.Where(p=>(Direction(p.Cells,size)==wanted)==preferredAxisFirst).ToList();
                     for(int i=tier.Count-1;i>0;i--){int j=random.Next(i+1);(tier[i],tier[j])=(tier[j],tier[i]);}
                     ordered.AddRange(tier);
                 }
@@ -148,11 +150,11 @@ internal static class ManualGenerator
     const int RepeatTypeSeedSalt=18941;
     static int PickRepeatedType(int[] cells,int[] group,int typeCount,int parentType,Random random)
     {
-        var seen=new bool[25];var counts=new int[typeCount+1];
+        int size=(int)Math.Sqrt(cells.Length);var seen=new bool[cells.Length];var counts=new int[typeCount+1];
         foreach(int cell in group)for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){
             if(dx==0&&dy==0)continue;
-            int x=cell%5+dx,y=cell/5+dy;if(x<0||x>=5||y<0||y>=5)continue;
-            int neighbor=y*5+x;if(seen[neighbor])continue;seen[neighbor]=true;
+            int x=cell%size+dx,y=cell/size+dy;if(x<0||x>=size||y<0||y>=size)continue;
+            int neighbor=y*size+x;if(seen[neighbor])continue;seen[neighbor]=true;
             int type=cells[neighbor];if(type>0)counts[type]++;
         }
         // Parent type cannot block its own cut. Among other types, minimize
@@ -161,6 +163,6 @@ internal static class ManualGenerator
         int minimum=eligible.Min(t=>counts[t]);var tied=eligible.Where(t=>counts[t]==minimum).ToArray();
         return tied[random.Next(tied.Length)];
     }
-    static int Direction(int[] group){int a=group.Min(),b=group.Max(),dx=b%5-a%5,dy=b/5-a/5;return dy==0?0:dx==0?1:dx*dy>0?2:3;}
+    static int Direction(int[] group,int size){int a=group.Min(),b=group.Max(),dx=b%size-a%size,dy=b/size-a/size;return dy==0?0:dx==0?1:dx*dy>0?2:3;}
     static void CheckBias(double? value,string name){if(value==null||!double.IsFinite(value.Value)||value<0||value>1)throw new ArgumentException($"Set {name} from 0 to 1.");}
 }
