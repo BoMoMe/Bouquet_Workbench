@@ -1,0 +1,149 @@
+{
+  "cases": [
+    {
+      "size": 5,
+      "seed": 0,
+      "totalMilliseconds": 22.2777,
+      "allocatedBytes": 18110184,
+      "chainMilliseconds": 3.6022,
+      "searchNodes": 823,
+      "groups": 7,
+      "certified": true,
+      "searchLimited": false,
+      "outputFingerprint": "7ba6feafa7d22e28fe2eb9e3415bcbbc10ff3cde8c23168c39f6aaf2fae3538d"
+    },
+    {
+      "size": 5,
+      "seed": 1,
+      "totalMilliseconds": 4.9162,
+      "allocatedBytes": 4729080,
+      "chainMilliseconds": 1.8683,
+      "searchNodes": 429,
+      "groups": 8,
+      "certified": true,
+      "searchLimited": false,
+      "outputFingerprint": "0cc1eeef5b285ab3da30f4415a249e5ccbdc5697a5b28718c33d40bd1cdca9fb"
+    },
+    {
+      "size": 5,
+      "seed": 2,
+      "totalMilliseconds": 4.5609,
+      "allocatedBytes": 4054360,
+      "chainMilliseconds": 1.9999,
+      "searchNodes": 433,
+      "groups": 7,
+      "certified": true,
+      "searchLimited": false,
+      "outputFingerprint": "840606fb8b41b91f3a0fb0a64af181e811b4e5fb96ac46936dae5a9a32ec5b27"
+    },
+    {
+      "size": 5,
+      "seed": 3,
+      "totalMilliseconds": 8.6643,
+      "allocatedBytes": 9305448,
+      "chainMilliseconds": 2.1235,
+      "searchNodes": 453,
+      "groups": 8,
+      "certified": true,
+      "searchLimited": false,
+      "outputFingerprint": "79423521b956511c4e72e94a5b39accc7f2808696bcf7f5dec94dd9058143728"
+    },
+    {
+      "size": 5,
+      "seed": 4,
+      "totalMilliseconds": 47.2563,
+      "allocatedBytes": 54854776,
+      "chainMilliseconds": 3.6602,
+      "searchNodes": 835,
+      "groups": 7,
+      "certified": true,
+      "searchLimited": false,
+      "outputFingerprint": "c9f9d5809aaf763554e636fa4f337cfb78b735454d02d199c89c277bf83ec3a2"
+    },
+    {
+      "size": 5,
+      "seed": 5,
+      "totalMilliseconds": 3.3982,
+      "allocatedBytes": 2356232,
+      "chainMilliseconds": 2.5952,
+      "searchNodes": 549,
+      "groups": 8,
+      "certified": true,
+      "searchLimited": false,
+      "outputFingerprint": "9f845ccdfd0e8d880175f50a7807bdef3c045adef14911dd47851e24dd32d2b2"
+    },
+    {
+      "size": 6,
+      "seed": 0,
+      "totalMilliseconds": 335.9739,
+      "allocatedBytes": 279972192,
+      "chainMilliseconds": 334.4882,
+      "searchNodes": 83771,
+      "groups": 12,
+      "certified": true,
+      "searchLimited": false,
+      "outputFingerprint": "7b9022abc6eee41d4c0d527b25037fcecf39757db0a5da8a93009ad6115c9c63"
+    },
+    {
+      "size": 6,
+      "seed": 1,
+      "totalMilliseconds": 511.5935,
+      "allocatedBytes": 651786288,
+      "chainMilliseconds": 508.7407,
+      "searchNodes": 200001,
+      "groups": 13,
+      "certified": true,
+      "searchLimited": true,
+      "outputFingerprint": "a0e422f6ccb56aa0597f871fc1b2792974569f3d6e8f1372daefc31fa4d82d31"
+    },
+    {
+      "size": 6,
+      "seed": 2,
+      "totalMilliseconds": 252.4723,
+      "allocatedBytes": 312052824,
+      "chainMilliseconds": 206.1095,
+      "searchNodes": 77200,
+      "groups": 12,
+      "certified": true,
+      "searchLimited": false,
+      "outputFingerprint": "7e21e503f0b4254b72e57bef53aa7308b5023d43eba29a2f56c1eacec4b087df"
+    },
+    {
+      "size": 6,
+      "seed": 3,
+      "totalMilliseconds": 581.6703,
+      "allocatedBytes": 665613456,
+      "chainMilliseconds": 581.1634,
+      "searchNodes": 200001,
+      "groups": 14,
+      "certified": true,
+      "searchLimited": true,
+      "outputFingerprint": "6c54afd2f34a90f3a9c30ea7a8fb6892d1fc2dfbc6fee9cd0c3b7a597a7f535e"
+    },
+    {
+      "size": 6,
+      "seed": 4,
+      "totalMilliseconds": 551.512,
+      "allocatedBytes": 672259272,
+      "chainMilliseconds": 549.971,
+      "searchNodes": 200001,
+      "groups": 12,
+      "certified": true,
+      "searchLimited": true,
+      "outputFingerprint": "1977baa8f838eb5851fe4edb17dd24b9333e7b263296867a448a88eddb42bfa1"
+    },
+    {
+      "size": 6,
+      "seed": 5,
+      "totalMilliseconds": 558.1261,
+      "allocatedBytes": 663680224,
+      "chainMilliseconds": 557.3434,
+      "searchNodes": 200001,
+      "groups": 13,
+      "certified": true,
+      "searchLimited": true,
+      "outputFingerprint": "bb2cad51a44f83f3f93a12f834f6764317b52495ee1a629165d0eef9e6f5139c"
+    }
+  ],
+  "conditions": "Debug build; one warm-up; 200000 construction nodes; 60-second chain limit; direct generator, excludes HTTP and saving."
+}
