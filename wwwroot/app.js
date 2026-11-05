@@ -284,7 +284,7 @@ $('method').onchange=()=>{methodTunings[activeMethod]=tuning();choiceSettings=ch
 $('profile').onchange=()=>{preferredProfile=$('profile').value;profileHint();saveSettings();};
 $('resetTuning').onclick=()=>{methodTunings[activeMethod]={...defaults};if(activeMethod==='ChoiceWeave')choiceSettings={...config.choiceDefaults};if(activeMethod==='Manual')manualSettings={seedBias:null,chainOrientationBias:null,chainGroupCountBias:null,...config.manualDefaults};renderTuning();saveSettings();};
 $('theme').onchange=()=>{render();saveSettings();};
-async function refreshThemes(){const previous=$('theme').value;themes=await api('themes');$('theme').innerHTML='<option value="primitives">Lavender primitives</option><option value="night">Midnight primitives</option>'+themes.map(t=>`<option value="${escape(t.name)}">${escape(t.name)} · ${t.images.length} images</option>`).join('');if([...$('theme').options].some(o=>o.value===previous))$('theme').value=previous;render();}
+async function refreshThemes(){const previous=$('theme').value;themes=(await api('themes')).map(t=>t.name==='flowerHeads'?{...t,images:t.images.filter(src=>!src.endsWith('/flower_04.png'))}:t);$('theme').innerHTML='<option value="primitives">Lavender primitives</option><option value="night">Midnight primitives</option>'+themes.map(t=>`<option value="${escape(t.name)}">${escape(t.name)} · ${t.images.length} images</option>`).join('');if([...$('theme').options].some(o=>o.value===previous))$('theme').value=previous;render();}
 $('refreshThemes').onclick=async()=>{try{await refreshThemes();$('status').textContent=`Found ${themes.length} image themes. Drop image folders into Themes, then refresh.`;}catch(e){$('status').textContent=e.message;}};
 $('import').onchange=async e=>{
     try{

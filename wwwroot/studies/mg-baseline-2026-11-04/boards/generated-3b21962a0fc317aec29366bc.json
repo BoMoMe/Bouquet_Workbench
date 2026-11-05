@@ -1,0 +1,5775 @@
+{
+  "id": "generated-3b21962a0fc317aec29366bc",
+  "size": 6,
+  "cells": [
+    4,
+    1,
+    4,
+    1,
+    2,
+    1,
+    3,
+    4,
+    2,
+    3,
+    3,
+    4,
+    4,
+    1,
+    5,
+    1,
+    2,
+    1,
+    2,
+    3,
+    2,
+    5,
+    2,
+    5,
+    5,
+    1,
+    4,
+    3,
+    4,
+    3,
+    2,
+    4,
+    2,
+    3,
+    2,
+    0
+  ],
+  "results": {
+    "boardId": "generated-3b21962a0fc317aec29366bc",
+    "snapshotHash": "7a632306598be9789e685a73a939fb0440a438a31bbe9e6582de88f1eb6d9d31",
+    "botVersion": "policy-bots-v1",
+    "trials": 16,
+    "beamWidth": 5,
+    "boosters": false,
+    "oracleAccess": false,
+    "elapsedSeconds": 0.209,
+    "policies": {
+      "random": [
+        {
+          "cleared": false,
+          "remaining": 11,
+          "cuts": 12,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 16,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 8,
+              "end": 22,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 7,
+              "end": 11,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 0,
+              "end": 2,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 26,
+              "end": 28,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "removed": 2,
+              "choices": 3
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 6,
+          "cuts": 14,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 13,
+              "end": 17,
+              "removed": 3,
+              "choices": 16
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 16
+            },
+            {
+              "start": 11,
+              "end": 26,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 20,
+              "end": 32,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 7,
+              "end": 28,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 8,
+          "cuts": 13,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 3,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 20,
+              "end": 32,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 15,
+              "end": 25,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 13,
+              "end": 17,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 7,
+          "cuts": 13,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 20,
+              "end": 22,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 15,
+              "end": 25,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 7,
+              "end": 28,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 7,
+          "cuts": 13,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 26,
+              "end": 28,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 20,
+              "end": 32,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 6,
+          "cuts": 14,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 7,
+              "end": 12,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 26,
+              "end": 28,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 20,
+              "end": 32,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 15,
+              "end": 25,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 0,
+              "end": 2,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "removed": 2,
+              "choices": 3
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 10,
+          "cuts": 12,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 7,
+              "end": 28,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 14
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 6,
+              "end": 9,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 3
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 11,
+          "cuts": 12,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 7,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 20,
+              "end": 34,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 6,
+              "end": 9,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 0,
+              "end": 12,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 2
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 5,
+          "cuts": 15,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 8,
+              "end": 22,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 0,
+              "end": 7,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 4,
+              "end": 16,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 18,
+              "end": 20,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 6,
+          "cuts": 14,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 26,
+              "end": 28,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 9,
+              "end": 19,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 18,
+              "end": 20,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 15,
+              "end": 25,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 2,
+              "choices": 2
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 4,
+          "cuts": 15,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 7,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 9,
+              "end": 19,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 12,
+              "end": 26,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 20,
+              "end": 32,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 22,
+              "end": 34,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 4,
+              "end": 16,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 6,
+          "cuts": 13,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 7,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 3,
+              "choices": 10
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 15,
+              "end": 25,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 10
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 7,
+          "cuts": 14,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 26,
+              "end": 28,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 7,
+              "end": 12,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 20,
+              "end": 32,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 15,
+              "end": 25,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 0,
+              "end": 2,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 11,
+          "cuts": 12,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 7,
+              "end": 12,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 6,
+              "end": 9,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 11,
+              "end": 26,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 0,
+              "end": 2,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 20,
+              "end": 32,
+              "removed": 2,
+              "choices": 2
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 6,
+          "cuts": 14,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 26,
+              "end": 28,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 17
+            },
+            {
+              "start": 22,
+              "end": 32,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 9,
+              "end": 19,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 1,
+              "end": 3,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 20,
+              "end": 34,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 4,
+              "end": 16,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 3
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 10,
+          "cuts": 12,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 2,
+              "end": 7,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 11,
+              "end": 26,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 3,
+              "choices": 10
+            },
+            {
+              "start": 0,
+              "end": 12,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 20,
+              "end": 32,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 5,
+              "end": 25,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        }
+      ],
+      "rare_type": [
+        {
+          "cleared": false,
+          "remaining": 7,
+          "cuts": 12,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 19,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 13,
+              "end": 15,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 3,
+              "choices": 19
+            },
+            {
+              "start": 12,
+              "end": 26,
+              "removed": 2,
+              "choices": 16
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 16
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 4,
+              "choices": 7
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 8,
+          "cuts": 11,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 13,
+              "end": 15,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 9,
+              "end": 33,
+              "removed": 3,
+              "choices": 17
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 16
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 1,
+              "end": 3,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 14
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 5,
+              "end": 25,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 4,
+              "choices": 7
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 9,
+          "cuts": 11,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 5,
+              "end": 15,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 18
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 3,
+              "choices": 17
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 4,
+              "choices": 17
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 5
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 8,
+          "cuts": 12,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 9,
+              "end": 19,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 13,
+              "end": 15,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 3,
+              "choices": 19
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 16
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 1,
+              "end": 3,
+              "removed": 2,
+              "choices": 18
+            },
+            {
+              "start": 16,
+              "end": 34,
+              "removed": 3,
+              "choices": 16
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 6
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 5,
+              "end": 25,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 12,
+          "cuts": 10,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 9,
+              "end": 19,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 13,
+              "end": 15,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 3,
+              "choices": 19
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 2,
+              "choices": 16
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 19
+            },
+            {
+              "start": 18,
+              "end": 22,
+              "removed": 3,
+              "choices": 18
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 5
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 9,
+          "cuts": 11,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 5,
+              "end": 15,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 18
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 17
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 4,
+              "choices": 17
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 5
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 10,
+          "cuts": 11,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 9,
+              "end": 19,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 19
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 3,
+              "choices": 22
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 16,
+              "end": 34,
+              "removed": 3,
+              "choices": 18
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 9,
+          "cuts": 11,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 5,
+              "end": 15,
+              "removed": 2,
+              "choices": 18
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 3,
+              "choices": 17
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 4,
+              "choices": 17
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 5
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 12,
+          "cuts": 10,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 19,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 19
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 3,
+              "choices": 22
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 19
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 18
+            },
+            {
+              "start": 18,
+              "end": 22,
+              "removed": 3,
+              "choices": 7
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 9,
+          "cuts": 11,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 13,
+              "end": 15,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 19
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 18
+            },
+            {
+              "start": 26,
+              "end": 28,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 4,
+              "choices": 15
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 5
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 12,
+          "cuts": 10,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 19,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 13,
+              "end": 15,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 3,
+              "choices": 19
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 16
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 18
+            },
+            {
+              "start": 1,
+              "end": 3,
+              "removed": 2,
+              "choices": 18
+            },
+            {
+              "start": 18,
+              "end": 22,
+              "removed": 3,
+              "choices": 16
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 5
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 9,
+          "cuts": 11,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 5,
+              "end": 15,
+              "removed": 2,
+              "choices": 18
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 3,
+              "choices": 17
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 18
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 4,
+              "choices": 17
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 5
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 12,
+          "cuts": 10,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 19,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 22
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 3,
+              "choices": 22
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 18
+            },
+            {
+              "start": 18,
+              "end": 22,
+              "removed": 3,
+              "choices": 7
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 9,
+          "cuts": 11,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 17
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 26,
+              "end": 28,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 4,
+              "choices": 15
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 5
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 9,
+          "cuts": 11,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 5,
+              "end": 15,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 18
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 17
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 4,
+              "choices": 17
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 5
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 7,
+          "cuts": 12,
+          "expanded": 0,
+          "trace": [
+            {
+              "start": 14,
+              "end": 21,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 19,
+              "removed": 2,
+              "choices": 14
+            },
+            {
+              "start": 27,
+              "end": 33,
+              "removed": 2,
+              "choices": 17
+            },
+            {
+              "start": 13,
+              "end": 15,
+              "removed": 2,
+              "choices": 20
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 3,
+              "choices": 19
+            },
+            {
+              "start": 12,
+              "end": 26,
+              "removed": 2,
+              "choices": 16
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 16
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 4,
+              "choices": 7
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        }
+      ],
+      "lookahead_2": [
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 14,
+          "expanded": 412,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 485,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 20,
+              "end": 34,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 14,
+          "expanded": 389,
+          "trace": [
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 7
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 18,
+              "end": 20,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 473,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 20,
+              "end": 30,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 15,
+          "expanded": 435,
+          "trace": [
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 5,
+              "end": 15,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 18,
+              "end": 20,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 3,
+              "choices": 7
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 2,
+              "choices": 2
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 479,
+          "trace": [
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 3,
+              "choices": 6
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 20,
+              "end": 34,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 15,
+          "expanded": 469,
+          "trace": [
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 10
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 5,
+              "end": 15,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 20,
+              "end": 34,
+              "removed": 2,
+              "choices": 2
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 14,
+          "expanded": 394,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 10
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 18,
+              "end": 20,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 14,
+          "expanded": 386,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 3,
+          "cuts": 15,
+          "expanded": 357,
+          "trace": [
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 20,
+              "end": 32,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 5,
+              "end": 25,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 2
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 14,
+          "expanded": 396,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 10
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 18,
+              "end": 30,
+              "removed": 2,
+              "choices": 2
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 14,
+          "expanded": 373,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 8,
+              "end": 20,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 510,
+          "trace": [
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 10
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 6
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 18,
+              "end": 30,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 6
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 15,
+          "expanded": 539,
+          "trace": [
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 10
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "removed": 2,
+              "choices": 15
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 18,
+              "end": 20,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 3,
+              "choices": 7
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "removed": 2,
+              "choices": 2
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 14,
+          "expanded": 400,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 8,
+              "end": 20,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 2
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": true,
+          "remaining": 0,
+          "cuts": 15,
+          "expanded": 529,
+          "trace": [
+            {
+              "start": 16,
+              "end": 22,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 10
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 8
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 11
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 3,
+              "choices": 15
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 3,
+              "choices": 14
+            },
+            {
+              "start": 18,
+              "end": 30,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 4,
+              "end": 34,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "Cleared"
+        }
+      ],
+      "lookahead_4": [
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 3298,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 18,
+              "end": 32,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 8,
+              "end": 20,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 14,
+          "expanded": 4710,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 2881,
+          "trace": [
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 3,
+              "choices": 7
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 6
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 20,
+              "end": 32,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 4551,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 14
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 18,
+              "end": 20,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 8,
+              "end": 32,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 3041,
+          "trace": [
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 20,
+              "end": 30,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": true,
+          "remaining": 0,
+          "cuts": 15,
+          "expanded": 3284,
+          "trace": [
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 3,
+              "choices": 7
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 20,
+              "end": 32,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 5,
+              "end": 25,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "Cleared"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 3790,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 20,
+              "end": 30,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 2
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 14,
+          "expanded": 3096,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 7
+            },
+            {
+              "start": 18,
+              "end": 20,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 14,
+          "expanded": 3267,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 2977,
+          "trace": [
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 8,
+              "end": 20,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 18,
+              "end": 30,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 3427,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 10
+            },
+            {
+              "start": 20,
+              "end": 30,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 3199,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 18,
+              "end": 32,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 8,
+              "end": 20,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 2,
+          "cuts": 14,
+          "expanded": 3869,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 11
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 12
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 13
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 18,
+              "end": 20,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 1,
+              "end": 25,
+              "removed": 3,
+              "choices": 3
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": true,
+          "remaining": 0,
+          "cuts": 15,
+          "expanded": 3088,
+          "trace": [
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 3,
+              "choices": 7
+            },
+            {
+              "start": 3,
+              "end": 17,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 7
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 5
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 20,
+              "end": 34,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 5,
+              "end": 25,
+              "removed": 3,
+              "choices": 3
+            }
+          ],
+          "outcome": "Cleared"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 3495,
+          "trace": [
+            {
+              "start": 9,
+              "end": 10,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 13
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "removed": 2,
+              "choices": 12
+            },
+            {
+              "start": 1,
+              "end": 5,
+              "removed": 3,
+              "choices": 8
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 13,
+              "end": 25,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 20,
+              "end": 30,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 6,
+              "end": 27,
+              "removed": 2,
+              "choices": 2
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        },
+        {
+          "cleared": false,
+          "remaining": 1,
+          "cuts": 15,
+          "expanded": 2853,
+          "trace": [
+            {
+              "start": 2,
+              "end": 12,
+              "removed": 3,
+              "choices": 9
+            },
+            {
+              "start": 1,
+              "end": 13,
+              "removed": 2,
+              "choices": 7
+            },
+            {
+              "start": 8,
+              "end": 18,
+              "removed": 2,
+              "choices": 6
+            },
+            {
+              "start": 6,
+              "end": 10,
+              "removed": 3,
+              "choices": 7
+            },
+            {
+              "start": 3,
+              "end": 15,
+              "removed": 2,
+              "choices": 9
+            },
+            {
+              "start": 4,
+              "end": 22,
+              "removed": 3,
+              "choices": 6
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "removed": 2,
+              "choices": 4
+            },
+            {
+              "start": 11,
+              "end": 31,
+              "removed": 3,
+              "choices": 4
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "removed": 2,
+              "choices": 5
+            },
+            {
+              "start": 19,
+              "end": 33,
+              "removed": 2,
+              "choices": 3
+            },
+            {
+              "start": 14,
+              "end": 24,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 5,
+              "end": 17,
+              "removed": 2,
+              "choices": 2
+            },
+            {
+              "start": 0,
+              "end": 28,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "removed": 2,
+              "choices": 1
+            },
+            {
+              "start": 20,
+              "end": 34,
+              "removed": 2,
+              "choices": 1
+            }
+          ],
+          "outcome": "NoLegalCuts"
+        }
+      ]
+    },
+    "botSourceHash": "3a7bbebe30a08f7d43a5a7bbedb01903e50653ff6169dd9cd5f8842cf352613c"
+  }
+}
