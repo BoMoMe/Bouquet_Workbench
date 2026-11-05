@@ -1,0 +1,4778 @@
+{
+  "version": 1,
+  "size": 6,
+  "boardsPerSample": 20,
+  "diagonalInterpretation": "Both seedBias and chainOrientationBias; group count bias stays 0.5",
+  "samples": [
+    {
+      "name": "diag-25-types-5-min-3",
+      "diagonalBias": 0.25,
+      "flowerTypes": 5,
+      "minimumGroups": 3,
+      "boards": [
+        {
+          "id": "generated-05dc46ecadb2941f7e417e48",
+          "seed": 20000,
+          "cellHash": "1a4c65f0c0a8e76a06c301342c81926d50198c1531f32435007c0c43471c9c78",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-a76662a898fcceee3a50060c",
+          "seed": 20001,
+          "cellHash": "23a8284eb7b873b5ddd16e75c7eed47f3260f661c720a235e00a7dffba0fdc86",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-13ed524cffbc8fdae4c2d71f",
+          "seed": 20002,
+          "cellHash": "a8c58c32ed5432becdfcaff0110f54585975d5b1896cc0a78c1171510529e51a",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-b476fa9fb43d8a8793361c73",
+          "seed": 20003,
+          "cellHash": "a553d0cc448f2fadc15af54fa65e8995415ab95e36449bbaeb5499e14f906e82",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-df0f3fcd18be3c072f337bee",
+          "seed": 20004,
+          "cellHash": "a4a28f40af909f4305524c51d466c80b40943ae7181344f644132fc153c5b2e5",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-dd086e818d5e5cc840045a28",
+          "seed": 20005,
+          "cellHash": "bcda205598593b4428f3c6bb39ef918cfb9ebecfbf1b0cb5b7a4c2f10bd50409",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-5ec2dedc90bfe2aac349d5b0",
+          "seed": 20006,
+          "cellHash": "fc0e633b533ae31ebbd52178ed64862b41d6cfe1fd8d3c469445404d9c19ec47",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-f3df73c68c806086cf0ea53b",
+          "seed": 20007,
+          "cellHash": "674b041e7759f3f500c581ba6e6bd8f386886383fe4702021df9907496ef5453",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-791f7fcc357edf2ef11ebe5d",
+          "seed": 20008,
+          "cellHash": "cd2cdd314f0063fcd0a377dad2ac04ba1191863e6debb34813df2dbbbce68f7d",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-44cfcb7139ff29c1062491dd",
+          "seed": 20009,
+          "cellHash": "a847b41bcec2a28818eaf32c0848fcd533937cd2789ac80b42d52b6a9d9c95c0",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-db595999156c7967fda25677",
+          "seed": 20010,
+          "cellHash": "db8f36274c3c321e6b4616821ae57dfcb47cf161c17e826d89d1550446f9a73d",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-991368840f8be4bdd5461aa6",
+          "seed": 20011,
+          "cellHash": "f61181310eb014943d276c029ddb5915bb3e45c42973864cdb54b219fa8886db",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-a8cfd39051af337abdcf896d",
+          "seed": 20012,
+          "cellHash": "ce1e4e8708e45162b8f3fc1fe099e717a567205d6f29f7a810909c7b20b149a5",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-f6bed46e7ccbf86c3a502a8e",
+          "seed": 20013,
+          "cellHash": "517b681a68b0d918077097daa7743ffc6f4a2538eb53e9d1ecd4d1fe87e48c03",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-8885895ac35fe1777dd1101a",
+          "seed": 20014,
+          "cellHash": "0ab6aa489cab4220c2e3792880945a952de42cd04ca6058b8a7296672c519f00",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-bddb1d8e5c1026f9aff1f98a",
+          "seed": 20015,
+          "cellHash": "792e2003688bdc5213dd2f428e2eac119d08e4dc0b0f7aea0c003767fe76754e",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-c95f99009a896c8bba2a2975",
+          "seed": 20016,
+          "cellHash": "2bcb19d6cdf80952dc24d010b9c23faac16dfbe40a68ace6d56ce8ea637808ff",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-e5af24a0193f39cc4605ced7",
+          "seed": 20017,
+          "cellHash": "21bf4433390f60b5800cd89a24c2165618d9dddcf193191ec4296ef727f80829",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-1e135c184860a7180b6b4329",
+          "seed": 20018,
+          "cellHash": "736cf7e9d8b94c6a5980b4ac9b4625a8e73f2ceebaece1a5eece7640c0933096",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-1de6c3185d51358842ff619c",
+          "seed": 20019,
+          "cellHash": "b1932cfba2b8301e05f1d148a9cbf7d37f053fce632146f9157ea1aa1a09b363",
+          "actualTypes": 5,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-5-min-4",
+      "diagonalBias": 0.25,
+      "flowerTypes": 5,
+      "minimumGroups": 4,
+      "boards": [
+        {
+          "id": "generated-8bfa05f9d67c622bd82efda6",
+          "seed": 20000,
+          "cellHash": "1a4c65f0c0a8e76a06c301342c81926d50198c1531f32435007c0c43471c9c78",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-b24ff57cefaf8b602054cdb1",
+          "seed": 20001,
+          "cellHash": "23a8284eb7b873b5ddd16e75c7eed47f3260f661c720a235e00a7dffba0fdc86",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-bc1932361382c0f813b95ba5",
+          "seed": 20002,
+          "cellHash": "a8c58c32ed5432becdfcaff0110f54585975d5b1896cc0a78c1171510529e51a",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-27a5de3fce86df20ea686682",
+          "seed": 20003,
+          "cellHash": "a553d0cc448f2fadc15af54fa65e8995415ab95e36449bbaeb5499e14f906e82",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-e75a24974269edd55118cac6",
+          "seed": 20004,
+          "cellHash": "a4a28f40af909f4305524c51d466c80b40943ae7181344f644132fc153c5b2e5",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-2e3bb85a26d95713c435c41d",
+          "seed": 20005,
+          "cellHash": "bcda205598593b4428f3c6bb39ef918cfb9ebecfbf1b0cb5b7a4c2f10bd50409",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-7c3d992924c37d69e2077d87",
+          "seed": 20006,
+          "cellHash": "fc0e633b533ae31ebbd52178ed64862b41d6cfe1fd8d3c469445404d9c19ec47",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-40150c49c504f6afce73ca70",
+          "seed": 20007,
+          "cellHash": "674b041e7759f3f500c581ba6e6bd8f386886383fe4702021df9907496ef5453",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-661f73a9523c863c3aeb0e81",
+          "seed": 20008,
+          "cellHash": "cd2cdd314f0063fcd0a377dad2ac04ba1191863e6debb34813df2dbbbce68f7d",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-1104d09910276bcef708e3ca",
+          "seed": 20009,
+          "cellHash": "a847b41bcec2a28818eaf32c0848fcd533937cd2789ac80b42d52b6a9d9c95c0",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-5149eb6b12f4d95e5d1771b6",
+          "seed": 20010,
+          "cellHash": "db8f36274c3c321e6b4616821ae57dfcb47cf161c17e826d89d1550446f9a73d",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-a4974448af63e1c3c97de318",
+          "seed": 20011,
+          "cellHash": "f61181310eb014943d276c029ddb5915bb3e45c42973864cdb54b219fa8886db",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-22e1515037eec746be84e751",
+          "seed": 20012,
+          "cellHash": "ce1e4e8708e45162b8f3fc1fe099e717a567205d6f29f7a810909c7b20b149a5",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-1b9413a1dabe9a9cb7c17441",
+          "seed": 20013,
+          "cellHash": "517b681a68b0d918077097daa7743ffc6f4a2538eb53e9d1ecd4d1fe87e48c03",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-7a772d9f0a658cf0abf157f5",
+          "seed": 20014,
+          "cellHash": "0ab6aa489cab4220c2e3792880945a952de42cd04ca6058b8a7296672c519f00",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-c2ef82d0fa457edf794d52a5",
+          "seed": 20015,
+          "cellHash": "792e2003688bdc5213dd2f428e2eac119d08e4dc0b0f7aea0c003767fe76754e",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-f511acef242dbfcc164bfec8",
+          "seed": 20016,
+          "cellHash": "2bcb19d6cdf80952dc24d010b9c23faac16dfbe40a68ace6d56ce8ea637808ff",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-a680d46b0dd4685c93d54175",
+          "seed": 20017,
+          "cellHash": "21bf4433390f60b5800cd89a24c2165618d9dddcf193191ec4296ef727f80829",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-938c63cbda6436bb75aa1004",
+          "seed": 20018,
+          "cellHash": "736cf7e9d8b94c6a5980b4ac9b4625a8e73f2ceebaece1a5eece7640c0933096",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-96fa70eb71ed34d9a3aa9326",
+          "seed": 20019,
+          "cellHash": "b1932cfba2b8301e05f1d148a9cbf7d37f053fce632146f9157ea1aa1a09b363",
+          "actualTypes": 5,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-5-min-5",
+      "diagonalBias": 0.25,
+      "flowerTypes": 5,
+      "minimumGroups": 5,
+      "boards": [
+        {
+          "id": "generated-c6f7c3fa7a8f7ef659f8d4b1",
+          "seed": 20000,
+          "cellHash": "1a4c65f0c0a8e76a06c301342c81926d50198c1531f32435007c0c43471c9c78",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-4c710f912a339fc6b58e3f57",
+          "seed": 20001,
+          "cellHash": "23a8284eb7b873b5ddd16e75c7eed47f3260f661c720a235e00a7dffba0fdc86",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-fa1559c3f4848794a93859e7",
+          "seed": 20002,
+          "cellHash": "a8c58c32ed5432becdfcaff0110f54585975d5b1896cc0a78c1171510529e51a",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-1527ed8d1c1dcbfd7989290e",
+          "seed": 20003,
+          "cellHash": "a553d0cc448f2fadc15af54fa65e8995415ab95e36449bbaeb5499e14f906e82",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-5752bafd63569181eee29c6b",
+          "seed": 20004,
+          "cellHash": "a4a28f40af909f4305524c51d466c80b40943ae7181344f644132fc153c5b2e5",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-457345a0a7d3ff8aa874da6f",
+          "seed": 20005,
+          "cellHash": "bcda205598593b4428f3c6bb39ef918cfb9ebecfbf1b0cb5b7a4c2f10bd50409",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-745dedfc9f3e91b5c38ad461",
+          "seed": 20006,
+          "cellHash": "fc0e633b533ae31ebbd52178ed64862b41d6cfe1fd8d3c469445404d9c19ec47",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-f7215602abde364904c5cfca",
+          "seed": 20007,
+          "cellHash": "674b041e7759f3f500c581ba6e6bd8f386886383fe4702021df9907496ef5453",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-f3de8c300f016a722b4dc144",
+          "seed": 20008,
+          "cellHash": "cd2cdd314f0063fcd0a377dad2ac04ba1191863e6debb34813df2dbbbce68f7d",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-d78a3bfb7b26fd803ed6d9ed",
+          "seed": 20009,
+          "cellHash": "a847b41bcec2a28818eaf32c0848fcd533937cd2789ac80b42d52b6a9d9c95c0",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-a8621d65c1e72f0250b81f40",
+          "seed": 20010,
+          "cellHash": "db8f36274c3c321e6b4616821ae57dfcb47cf161c17e826d89d1550446f9a73d",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-11c95998369fcf2e79ac8b35",
+          "seed": 20011,
+          "cellHash": "f61181310eb014943d276c029ddb5915bb3e45c42973864cdb54b219fa8886db",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-809ab87efb224a92a225097e",
+          "seed": 20012,
+          "cellHash": "ce1e4e8708e45162b8f3fc1fe099e717a567205d6f29f7a810909c7b20b149a5",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-bc5844767326e604e3958037",
+          "seed": 20013,
+          "cellHash": "517b681a68b0d918077097daa7743ffc6f4a2538eb53e9d1ecd4d1fe87e48c03",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-227de024a59ee3636f00ed18",
+          "seed": 20014,
+          "cellHash": "0ab6aa489cab4220c2e3792880945a952de42cd04ca6058b8a7296672c519f00",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-93f71fa4936999f25bcbb887",
+          "seed": 20015,
+          "cellHash": "792e2003688bdc5213dd2f428e2eac119d08e4dc0b0f7aea0c003767fe76754e",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-86633a1b23ad961cc6ba6512",
+          "seed": 20016,
+          "cellHash": "2bcb19d6cdf80952dc24d010b9c23faac16dfbe40a68ace6d56ce8ea637808ff",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-521f1abb7a340154ebe1cc60",
+          "seed": 20017,
+          "cellHash": "21bf4433390f60b5800cd89a24c2165618d9dddcf193191ec4296ef727f80829",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-622c0ae06242458295585764",
+          "seed": 20018,
+          "cellHash": "736cf7e9d8b94c6a5980b4ac9b4625a8e73f2ceebaece1a5eece7640c0933096",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-cc86a9babb56a4a9626ab39a",
+          "seed": 20019,
+          "cellHash": "b1932cfba2b8301e05f1d148a9cbf7d37f053fce632146f9157ea1aa1a09b363",
+          "actualTypes": 5,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-5-min-6",
+      "diagonalBias": 0.25,
+      "flowerTypes": 5,
+      "minimumGroups": 6,
+      "boards": [
+        {
+          "id": "generated-e2120e5b372b0d2e6d441048",
+          "seed": 20000,
+          "cellHash": "1a4c65f0c0a8e76a06c301342c81926d50198c1531f32435007c0c43471c9c78",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-1fa1a2da972b469e677dfa7e",
+          "seed": 20001,
+          "cellHash": "23a8284eb7b873b5ddd16e75c7eed47f3260f661c720a235e00a7dffba0fdc86",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-d4ff6a3c2b5e10c272931a35",
+          "seed": 20002,
+          "cellHash": "a8c58c32ed5432becdfcaff0110f54585975d5b1896cc0a78c1171510529e51a",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-fdfb475378ee32c146418710",
+          "seed": 20003,
+          "cellHash": "a553d0cc448f2fadc15af54fa65e8995415ab95e36449bbaeb5499e14f906e82",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-588296afee1fe6af8a9b7c88",
+          "seed": 20004,
+          "cellHash": "a4a28f40af909f4305524c51d466c80b40943ae7181344f644132fc153c5b2e5",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-782561352870ab8499ba0fc7",
+          "seed": 20005,
+          "cellHash": "bcda205598593b4428f3c6bb39ef918cfb9ebecfbf1b0cb5b7a4c2f10bd50409",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-24d80239080fcabb61e90ab5",
+          "seed": 20006,
+          "cellHash": "fc0e633b533ae31ebbd52178ed64862b41d6cfe1fd8d3c469445404d9c19ec47",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-d2a3d871ef454de88fffb1f9",
+          "seed": 20007,
+          "cellHash": "674b041e7759f3f500c581ba6e6bd8f386886383fe4702021df9907496ef5453",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-9a01361082475267091a6bd2",
+          "seed": 20008,
+          "cellHash": "cd2cdd314f0063fcd0a377dad2ac04ba1191863e6debb34813df2dbbbce68f7d",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-97f277f2033fd4023b39e515",
+          "seed": 20009,
+          "cellHash": "a847b41bcec2a28818eaf32c0848fcd533937cd2789ac80b42d52b6a9d9c95c0",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-82cfb435d94449e1eb05b83a",
+          "seed": 20010,
+          "cellHash": "db8f36274c3c321e6b4616821ae57dfcb47cf161c17e826d89d1550446f9a73d",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-4ac7e252488342bf836e0699",
+          "seed": 20011,
+          "cellHash": "f61181310eb014943d276c029ddb5915bb3e45c42973864cdb54b219fa8886db",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-3b7d8df4c0e72aa2fe48317f",
+          "seed": 20012,
+          "cellHash": "ce1e4e8708e45162b8f3fc1fe099e717a567205d6f29f7a810909c7b20b149a5",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-3df3ea932599a7c534be7a75",
+          "seed": 20013,
+          "cellHash": "517b681a68b0d918077097daa7743ffc6f4a2538eb53e9d1ecd4d1fe87e48c03",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-c3da26e63ef2297385aa3d6e",
+          "seed": 20014,
+          "cellHash": "0ab6aa489cab4220c2e3792880945a952de42cd04ca6058b8a7296672c519f00",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-11ffcdd3a152969f978240a0",
+          "seed": 20015,
+          "cellHash": "792e2003688bdc5213dd2f428e2eac119d08e4dc0b0f7aea0c003767fe76754e",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-84b09a6aa064926ad8acb965",
+          "seed": 20016,
+          "cellHash": "2bcb19d6cdf80952dc24d010b9c23faac16dfbe40a68ace6d56ce8ea637808ff",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-27e9455576b4644140bdea63",
+          "seed": 20017,
+          "cellHash": "21bf4433390f60b5800cd89a24c2165618d9dddcf193191ec4296ef727f80829",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-3bc843648145cf858be9cbad",
+          "seed": 20018,
+          "cellHash": "736cf7e9d8b94c6a5980b4ac9b4625a8e73f2ceebaece1a5eece7640c0933096",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-7df6f0dc42a8c1e87adc63e3",
+          "seed": 20019,
+          "cellHash": "b1932cfba2b8301e05f1d148a9cbf7d37f053fce632146f9157ea1aa1a09b363",
+          "actualTypes": 5,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-6-min-3",
+      "diagonalBias": 0.25,
+      "flowerTypes": 6,
+      "minimumGroups": 3,
+      "boards": [
+        {
+          "id": "generated-b86799f2bdefa1c0bba4dc01",
+          "seed": 20000,
+          "cellHash": "113badb871e6b760cf8723c6b0ce029bf1e2b9306fb31818f2d0b52664b7925f",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-6fe0b57f4f93dc25f29c4590",
+          "seed": 20001,
+          "cellHash": "537d0360d4a8763fbe22ffa2753928bad7a6ea956e04fcee1cfbfe5da3b1adab",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-1a13fa24393943afbdf9fb8f",
+          "seed": 20002,
+          "cellHash": "c41d8bb473cabfc4a4176c02cf3b75b0d7ef642d6a930dd3c7df1e4896d26d8c",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-b0de13d72c0f22098f2cdb10",
+          "seed": 20003,
+          "cellHash": "772ec495301776869cef22cc2f6402a2d2a6dc8ce25dee34305b0d8ddcae754f",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-f5f70f7d3c7cda34a3045176",
+          "seed": 20004,
+          "cellHash": "f48a19241d8c9b0ec3a2785be8943701bf74426f25bf2e9dc46a92a677dde6c8",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-066f24f19ec619df7bd20eed",
+          "seed": 20005,
+          "cellHash": "4f3f21d0dfbb3edee36d5c9b51a144bd89497ade3f361d6c368757f871efa0b9",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-d9937725b9fd0288c67e1c84",
+          "seed": 20006,
+          "cellHash": "8d02877abd18b939657de3ea4a92e15d0e2a7de2f189f705cd48985d2cc243fd",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-43edd53aecd2a9f10fdb594c",
+          "seed": 20007,
+          "cellHash": "3ca12a0ede11b5d526be35a00154b2d87030e7cb451855b26d9f13e658f25dbf",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-923fbc47f290018645e06d57",
+          "seed": 20008,
+          "cellHash": "a9ab401ffd33af78dd779f1c7e6040f23e4d24bb595d3c62e1e14731097eed54",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-24a9df4f30aefaf674af3a19",
+          "seed": 20009,
+          "cellHash": "48523352586cd9dece3b502300866ca860f1d6d8bb1dc830d4423eeffc725d53",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-0571f5b160f02afee20f2a23",
+          "seed": 20010,
+          "cellHash": "e8c0524ce51e2252fdae175122dd6db7f5b4cd6ad909f31d2ab78730d26ebcc2",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-82e02b73791e9f3acf2a6bf8",
+          "seed": 20011,
+          "cellHash": "6e7d49f9913d1b649e5bc95f6bae134d32ee225ef08954da8f6096fc69a74124",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-75e7f3a3723d1cfa9d46a149",
+          "seed": 20012,
+          "cellHash": "bc20bebfa6cde29c70ca1acf7ed73ceeaf93584bd535fcd51c707a68f973fb9b",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-3401ce4ebe1a32ea82aaa59b",
+          "seed": 20013,
+          "cellHash": "32baf9140848e4e524d62fc5e283331c94a242d1b9b488c5e0a588178157c017",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-6817a147c06f40858a2ff7a9",
+          "seed": 20014,
+          "cellHash": "34e7c387932808e6dd3d2c7cc233ddaeb84ec9dae08f9bb4601413a30d6de02b",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-ee3449b8b675b69524ec87ff",
+          "seed": 20015,
+          "cellHash": "13873dac026a28cd7d9b509b2ba1f9e0dec0e7abac1b43671d161def7ad9a161",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-b3f31d954cadaea69becad73",
+          "seed": 20016,
+          "cellHash": "3a70f601d64dd58096c92880fbd425982113312393f2a455e1f5b451ac78e4fd",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-4fee9ca9f48db7d66a39cd88",
+          "seed": 20017,
+          "cellHash": "b41a5b29e4a219bd2a88c898311d079700b8847ee273b86a1b7523e99575faad",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-f7cc7c7164b24b3e65719525",
+          "seed": 20018,
+          "cellHash": "4a23d584a89241ad93033db7b4bcdc3152da81fd5ef8bd889141e7c2cc77787b",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-2bba31d8f69efac8e901ffcb",
+          "seed": 20019,
+          "cellHash": "2817693f09bcc452cab7ec237766a7aafaa891d904a3ca27d8b171d75520336e",
+          "actualTypes": 6,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-6-min-4",
+      "diagonalBias": 0.25,
+      "flowerTypes": 6,
+      "minimumGroups": 4,
+      "boards": [
+        {
+          "id": "generated-71a64995fa8755d9d549a083",
+          "seed": 20000,
+          "cellHash": "113badb871e6b760cf8723c6b0ce029bf1e2b9306fb31818f2d0b52664b7925f",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-34ec2049101d0e25387d0055",
+          "seed": 20001,
+          "cellHash": "537d0360d4a8763fbe22ffa2753928bad7a6ea956e04fcee1cfbfe5da3b1adab",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-b608e8a4d789eb19a88835f8",
+          "seed": 20002,
+          "cellHash": "c41d8bb473cabfc4a4176c02cf3b75b0d7ef642d6a930dd3c7df1e4896d26d8c",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-d71a49c27833cd64ca41894e",
+          "seed": 20003,
+          "cellHash": "772ec495301776869cef22cc2f6402a2d2a6dc8ce25dee34305b0d8ddcae754f",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-22dddb6624f6fe4574c0242c",
+          "seed": 20004,
+          "cellHash": "f48a19241d8c9b0ec3a2785be8943701bf74426f25bf2e9dc46a92a677dde6c8",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-e2f7b9223c5836d429c6f221",
+          "seed": 20005,
+          "cellHash": "4f3f21d0dfbb3edee36d5c9b51a144bd89497ade3f361d6c368757f871efa0b9",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-f05104791fc7e9c2c076296c",
+          "seed": 20006,
+          "cellHash": "8d02877abd18b939657de3ea4a92e15d0e2a7de2f189f705cd48985d2cc243fd",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-69f2e29510bdc07037b099eb",
+          "seed": 20007,
+          "cellHash": "3ca12a0ede11b5d526be35a00154b2d87030e7cb451855b26d9f13e658f25dbf",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-f08b64f270c22e4bc677948a",
+          "seed": 20008,
+          "cellHash": "a9ab401ffd33af78dd779f1c7e6040f23e4d24bb595d3c62e1e14731097eed54",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-8ba683cc5fcf66a3c7bd69f5",
+          "seed": 20009,
+          "cellHash": "48523352586cd9dece3b502300866ca860f1d6d8bb1dc830d4423eeffc725d53",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-121d030ee4310361a55a3091",
+          "seed": 20010,
+          "cellHash": "e8c0524ce51e2252fdae175122dd6db7f5b4cd6ad909f31d2ab78730d26ebcc2",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-4c6af3405f08dabbe30d3ab3",
+          "seed": 20011,
+          "cellHash": "6e7d49f9913d1b649e5bc95f6bae134d32ee225ef08954da8f6096fc69a74124",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-cadc83c31cee61e5d7539201",
+          "seed": 20012,
+          "cellHash": "bc20bebfa6cde29c70ca1acf7ed73ceeaf93584bd535fcd51c707a68f973fb9b",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-aed4512373bbe56ff9120f51",
+          "seed": 20013,
+          "cellHash": "32baf9140848e4e524d62fc5e283331c94a242d1b9b488c5e0a588178157c017",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-2c3289a866a07646e5e053cb",
+          "seed": 20014,
+          "cellHash": "34e7c387932808e6dd3d2c7cc233ddaeb84ec9dae08f9bb4601413a30d6de02b",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-104956c4c78d274459c7db5f",
+          "seed": 20015,
+          "cellHash": "13873dac026a28cd7d9b509b2ba1f9e0dec0e7abac1b43671d161def7ad9a161",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-ec384c454a648408be9537ef",
+          "seed": 20016,
+          "cellHash": "3a70f601d64dd58096c92880fbd425982113312393f2a455e1f5b451ac78e4fd",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-5620a2332e634af593667d92",
+          "seed": 20017,
+          "cellHash": "b41a5b29e4a219bd2a88c898311d079700b8847ee273b86a1b7523e99575faad",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-b9dae41301c9e4466f5c6b2f",
+          "seed": 20018,
+          "cellHash": "4a23d584a89241ad93033db7b4bcdc3152da81fd5ef8bd889141e7c2cc77787b",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-556433f00167d459585bb2b9",
+          "seed": 20019,
+          "cellHash": "2817693f09bcc452cab7ec237766a7aafaa891d904a3ca27d8b171d75520336e",
+          "actualTypes": 6,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-6-min-5",
+      "diagonalBias": 0.25,
+      "flowerTypes": 6,
+      "minimumGroups": 5,
+      "boards": [
+        {
+          "id": "generated-ada567ce90841ecac818b954",
+          "seed": 20000,
+          "cellHash": "113badb871e6b760cf8723c6b0ce029bf1e2b9306fb31818f2d0b52664b7925f",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-7cb4fe376b3f11f59fb2b9a3",
+          "seed": 20001,
+          "cellHash": "537d0360d4a8763fbe22ffa2753928bad7a6ea956e04fcee1cfbfe5da3b1adab",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-f843a4c015fda95934f4152d",
+          "seed": 20002,
+          "cellHash": "c41d8bb473cabfc4a4176c02cf3b75b0d7ef642d6a930dd3c7df1e4896d26d8c",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-11c5923f9e87f923bd12744f",
+          "seed": 20003,
+          "cellHash": "772ec495301776869cef22cc2f6402a2d2a6dc8ce25dee34305b0d8ddcae754f",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-8f7278c4896fa057edb36867",
+          "seed": 20004,
+          "cellHash": "f48a19241d8c9b0ec3a2785be8943701bf74426f25bf2e9dc46a92a677dde6c8",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-790af4459745e0b25664d241",
+          "seed": 20005,
+          "cellHash": "4f3f21d0dfbb3edee36d5c9b51a144bd89497ade3f361d6c368757f871efa0b9",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-ef059dc9e181cd37de41de5d",
+          "seed": 20006,
+          "cellHash": "8d02877abd18b939657de3ea4a92e15d0e2a7de2f189f705cd48985d2cc243fd",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-1da72b4b658b00518d23425b",
+          "seed": 20007,
+          "cellHash": "3ca12a0ede11b5d526be35a00154b2d87030e7cb451855b26d9f13e658f25dbf",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-e69ed7389ecc43c180cc0399",
+          "seed": 20008,
+          "cellHash": "a9ab401ffd33af78dd779f1c7e6040f23e4d24bb595d3c62e1e14731097eed54",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-70b1ed8e79878344f1cd5a3c",
+          "seed": 20009,
+          "cellHash": "48523352586cd9dece3b502300866ca860f1d6d8bb1dc830d4423eeffc725d53",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-49a5f7a7f6cf159aa17695fe",
+          "seed": 20010,
+          "cellHash": "e8c0524ce51e2252fdae175122dd6db7f5b4cd6ad909f31d2ab78730d26ebcc2",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-84d4579a2b7ff47d160019e1",
+          "seed": 20011,
+          "cellHash": "6e7d49f9913d1b649e5bc95f6bae134d32ee225ef08954da8f6096fc69a74124",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-fe3c6d9a3290d2130634226b",
+          "seed": 20012,
+          "cellHash": "bc20bebfa6cde29c70ca1acf7ed73ceeaf93584bd535fcd51c707a68f973fb9b",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-ae72875017f296fdf1d96fb0",
+          "seed": 20013,
+          "cellHash": "32baf9140848e4e524d62fc5e283331c94a242d1b9b488c5e0a588178157c017",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-e77565fd26f811d3d6432715",
+          "seed": 20014,
+          "cellHash": "34e7c387932808e6dd3d2c7cc233ddaeb84ec9dae08f9bb4601413a30d6de02b",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-56e5e6df29145b2cb36751a7",
+          "seed": 20015,
+          "cellHash": "13873dac026a28cd7d9b509b2ba1f9e0dec0e7abac1b43671d161def7ad9a161",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-ebb509c7beb99733c91c2db4",
+          "seed": 20016,
+          "cellHash": "3a70f601d64dd58096c92880fbd425982113312393f2a455e1f5b451ac78e4fd",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-d559133e03c7a5e0fdc1254f",
+          "seed": 20017,
+          "cellHash": "b41a5b29e4a219bd2a88c898311d079700b8847ee273b86a1b7523e99575faad",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-91c710793b6468a0d852e8fb",
+          "seed": 20018,
+          "cellHash": "4a23d584a89241ad93033db7b4bcdc3152da81fd5ef8bd889141e7c2cc77787b",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-a2eb790a847fa48908f5e09a",
+          "seed": 20019,
+          "cellHash": "2817693f09bcc452cab7ec237766a7aafaa891d904a3ca27d8b171d75520336e",
+          "actualTypes": 6,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-6-min-6",
+      "diagonalBias": 0.25,
+      "flowerTypes": 6,
+      "minimumGroups": 6,
+      "boards": [
+        {
+          "id": "generated-9fde7469aab14287d7c12e40",
+          "seed": 20000,
+          "cellHash": "113badb871e6b760cf8723c6b0ce029bf1e2b9306fb31818f2d0b52664b7925f",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-627830921b0455f40bd4ee53",
+          "seed": 20001,
+          "cellHash": "537d0360d4a8763fbe22ffa2753928bad7a6ea956e04fcee1cfbfe5da3b1adab",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-1a61870aa4c76e9b1a4ce0c6",
+          "seed": 20002,
+          "cellHash": "c41d8bb473cabfc4a4176c02cf3b75b0d7ef642d6a930dd3c7df1e4896d26d8c",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-9a4e1766cc8906ce00be59a8",
+          "seed": 20003,
+          "cellHash": "772ec495301776869cef22cc2f6402a2d2a6dc8ce25dee34305b0d8ddcae754f",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-32ed319b0623cb5787f03483",
+          "seed": 20004,
+          "cellHash": "f48a19241d8c9b0ec3a2785be8943701bf74426f25bf2e9dc46a92a677dde6c8",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-4c053d9976d36c3109c07d97",
+          "seed": 20005,
+          "cellHash": "4f3f21d0dfbb3edee36d5c9b51a144bd89497ade3f361d6c368757f871efa0b9",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-98bb17c36f50f374a9b2cc63",
+          "seed": 20006,
+          "cellHash": "8d02877abd18b939657de3ea4a92e15d0e2a7de2f189f705cd48985d2cc243fd",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-0c17c27dd0f1b4982aa15aee",
+          "seed": 20007,
+          "cellHash": "3ca12a0ede11b5d526be35a00154b2d87030e7cb451855b26d9f13e658f25dbf",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-c26b6637dbfba3d53b00f666",
+          "seed": 20008,
+          "cellHash": "a9ab401ffd33af78dd779f1c7e6040f23e4d24bb595d3c62e1e14731097eed54",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-687d901c1dfe3d95cc6a46f8",
+          "seed": 20009,
+          "cellHash": "48523352586cd9dece3b502300866ca860f1d6d8bb1dc830d4423eeffc725d53",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-6cc58466c2cd05b798b6a57c",
+          "seed": 20010,
+          "cellHash": "e8c0524ce51e2252fdae175122dd6db7f5b4cd6ad909f31d2ab78730d26ebcc2",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-547c26547fa553356da6dba0",
+          "seed": 20011,
+          "cellHash": "6e7d49f9913d1b649e5bc95f6bae134d32ee225ef08954da8f6096fc69a74124",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-1332e66b3bbfcf63ba848dea",
+          "seed": 20012,
+          "cellHash": "bc20bebfa6cde29c70ca1acf7ed73ceeaf93584bd535fcd51c707a68f973fb9b",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-c613ff0e7d876957a91f7212",
+          "seed": 20013,
+          "cellHash": "32baf9140848e4e524d62fc5e283331c94a242d1b9b488c5e0a588178157c017",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-c8c156d2e7df167654ff07e0",
+          "seed": 20014,
+          "cellHash": "34e7c387932808e6dd3d2c7cc233ddaeb84ec9dae08f9bb4601413a30d6de02b",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-e62c6e5c90b71349717d6c89",
+          "seed": 20015,
+          "cellHash": "13873dac026a28cd7d9b509b2ba1f9e0dec0e7abac1b43671d161def7ad9a161",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-397fa8de822d69d697f8719f",
+          "seed": 20016,
+          "cellHash": "3a70f601d64dd58096c92880fbd425982113312393f2a455e1f5b451ac78e4fd",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-38dcb68767b7e22d2511cace",
+          "seed": 20017,
+          "cellHash": "b41a5b29e4a219bd2a88c898311d079700b8847ee273b86a1b7523e99575faad",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-53ec679809e97fec92158f68",
+          "seed": 20018,
+          "cellHash": "4a23d584a89241ad93033db7b4bcdc3152da81fd5ef8bd889141e7c2cc77787b",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-008ec2cd0b3b235470af6fa0",
+          "seed": 20019,
+          "cellHash": "2817693f09bcc452cab7ec237766a7aafaa891d904a3ca27d8b171d75520336e",
+          "actualTypes": 6,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-7-min-3",
+      "diagonalBias": 0.25,
+      "flowerTypes": 7,
+      "minimumGroups": 3,
+      "boards": [
+        {
+          "id": "generated-61f5734f1da53309d47ad3e3",
+          "seed": 20000,
+          "cellHash": "2bb2a27730d1f5f78de3ce65d88f5879a25b7e02d2135f91a3af12166ad077f6",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-90cb87e3a6ea3c26d2ee983f",
+          "seed": 20001,
+          "cellHash": "6ceefa8e6a090a3ad87c8bfcf62533d421161bacaef064fb47194fd38b3efcf2",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-79299de92d3f70e4911d7d80",
+          "seed": 20002,
+          "cellHash": "169465115fe8c48e8386525c1e9b411a111b700fda8de55d70fc1d1809d01c63",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-8164ee2359cc898fd99ed1ad",
+          "seed": 20003,
+          "cellHash": "fb8bb7984e95ad0d25d4954535fbf995f6834bee19cbb674b2eb3602d21d9c39",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-ca5b30675634233412981acf",
+          "seed": 20004,
+          "cellHash": "5fe286b1d1daff5f4e9834cfbf1bf2aa30305b9815cac791019074bd3d15bf51",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-a8db81010f370d4fb7f9b357",
+          "seed": 20005,
+          "cellHash": "1537b369f3dd24842127ef84bb0d412c4ae2a19d9ccce4cbe3b836e6d731dfd7",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-18dd1013dde52de500978014",
+          "seed": 20006,
+          "cellHash": "2bfd76416f996efa8d3c72399a63f0d598785fabc0fcaf3b9060558367e1ede1",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-05c79025112a06ec13dae38d",
+          "seed": 20007,
+          "cellHash": "8190372c31ce1e66c388b1785e5382b14a3b237bdb109c857b3aecfc29e1d314",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-36991bea0aed6ac993f72d8a",
+          "seed": 20008,
+          "cellHash": "9ac74daaa1f974fe61a51dadbbc3b85a208ffe9393fd5fda3544f74e54448329",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-96d17be5c76de5455479d114",
+          "seed": 20009,
+          "cellHash": "f81a542de809bdaa860cc9cccbc9da0d3ff012a672848e56050a5c701dabd85f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-fc0badc6e77472dc2f2af9ce",
+          "seed": 20010,
+          "cellHash": "d2b256af03c00ef32fad913c1d15a940065579729f427c300f23920cc969edca",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-392d74db00f5898371015b05",
+          "seed": 20011,
+          "cellHash": "213aba8f6734121412add17a886d90b432bd4a2a559ad584095352fb1f049455",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-0cb0541a0b769a3a13ec3b09",
+          "seed": 20012,
+          "cellHash": "40f5db7cd7e5fdcefd253696a602eab8fb2bb8c40209221286465fdafce89d78",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-c9246c745a42b7b3690175f6",
+          "seed": 20013,
+          "cellHash": "7e8024e5abec88aece3cc796c8ee0f39a228586855cf2f521cab9b8d9c92cbe0",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-aee462fd3dcd21c7a265a385",
+          "seed": 20014,
+          "cellHash": "d8298cabc361617a039907c37d6de1d4e5dfb55d734b2a6c8b981996d30c8fb4",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-73fe42a2d1c01098e3ddafff",
+          "seed": 20015,
+          "cellHash": "4e363636a8327cbc54bfa27e06834932c8c73fca97efd085a438de5ce78e728a",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-9ae3d09549637c15658e4fc9",
+          "seed": 20016,
+          "cellHash": "6aa7b449c1ce7122b93095023083cdce3606b4057c32923686b65b41cf009024",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-a36d1a53776179c0c58cb965",
+          "seed": 20017,
+          "cellHash": "58487681558c48b937601a0d4aa16d3e63b0bfc020b701988bed00ac4e439c63",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-bbaa2eb3e7305dc3115e2575",
+          "seed": 20018,
+          "cellHash": "2211a9f5d6910cd58a88543b113a6bfad1cb2a8ac03d3a7cfe0857ff99ff3a96",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-7cd71fc6d9feb852df3a1e2c",
+          "seed": 20019,
+          "cellHash": "d8433f034ab6ff36cbe48d18410c7586a3e5fede7e9a289708588a4209f3f1bb",
+          "actualTypes": 7,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-7-min-4",
+      "diagonalBias": 0.25,
+      "flowerTypes": 7,
+      "minimumGroups": 4,
+      "boards": [
+        {
+          "id": "generated-1f848416457a7d6c55b334a1",
+          "seed": 20000,
+          "cellHash": "2bb2a27730d1f5f78de3ce65d88f5879a25b7e02d2135f91a3af12166ad077f6",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-a2e397fd7527bca5a3458344",
+          "seed": 20001,
+          "cellHash": "6ceefa8e6a090a3ad87c8bfcf62533d421161bacaef064fb47194fd38b3efcf2",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-e50670d4c51ad887eb4b7974",
+          "seed": 20002,
+          "cellHash": "169465115fe8c48e8386525c1e9b411a111b700fda8de55d70fc1d1809d01c63",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-2de3d67383b8cffe6b47264d",
+          "seed": 20003,
+          "cellHash": "fb8bb7984e95ad0d25d4954535fbf995f6834bee19cbb674b2eb3602d21d9c39",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-01f945aa3a6c0b07c3ae67b8",
+          "seed": 20004,
+          "cellHash": "5fe286b1d1daff5f4e9834cfbf1bf2aa30305b9815cac791019074bd3d15bf51",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-88f0c39b9ac309430e159d9e",
+          "seed": 20005,
+          "cellHash": "1537b369f3dd24842127ef84bb0d412c4ae2a19d9ccce4cbe3b836e6d731dfd7",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-44d32d348c113c8257b5b1fa",
+          "seed": 20006,
+          "cellHash": "2bfd76416f996efa8d3c72399a63f0d598785fabc0fcaf3b9060558367e1ede1",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-5030f0760ce10d4812c28826",
+          "seed": 20007,
+          "cellHash": "8190372c31ce1e66c388b1785e5382b14a3b237bdb109c857b3aecfc29e1d314",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-70bdcf0b1ede1fad253a9d45",
+          "seed": 20008,
+          "cellHash": "9ac74daaa1f974fe61a51dadbbc3b85a208ffe9393fd5fda3544f74e54448329",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-9e3d918294a89ecfda346d0d",
+          "seed": 20009,
+          "cellHash": "f81a542de809bdaa860cc9cccbc9da0d3ff012a672848e56050a5c701dabd85f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-30a9f63510c304c1464dedf7",
+          "seed": 20010,
+          "cellHash": "d2b256af03c00ef32fad913c1d15a940065579729f427c300f23920cc969edca",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-bc3f8eccf79e20eddcc88fe3",
+          "seed": 20011,
+          "cellHash": "213aba8f6734121412add17a886d90b432bd4a2a559ad584095352fb1f049455",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-92c0f51416837b561c9f89f3",
+          "seed": 20012,
+          "cellHash": "40f5db7cd7e5fdcefd253696a602eab8fb2bb8c40209221286465fdafce89d78",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-3b802b2fdbb8bfa95db2dd91",
+          "seed": 20013,
+          "cellHash": "7e8024e5abec88aece3cc796c8ee0f39a228586855cf2f521cab9b8d9c92cbe0",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-e0470154c7fb921b37e67b3f",
+          "seed": 20014,
+          "cellHash": "d8298cabc361617a039907c37d6de1d4e5dfb55d734b2a6c8b981996d30c8fb4",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-6c32843f8c49fcea6da58f17",
+          "seed": 20015,
+          "cellHash": "4e363636a8327cbc54bfa27e06834932c8c73fca97efd085a438de5ce78e728a",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-5383614a7d0d1789b0e8f921",
+          "seed": 20016,
+          "cellHash": "6aa7b449c1ce7122b93095023083cdce3606b4057c32923686b65b41cf009024",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-f66f9fb41d6c9823582e5deb",
+          "seed": 20017,
+          "cellHash": "58487681558c48b937601a0d4aa16d3e63b0bfc020b701988bed00ac4e439c63",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-4fa1ea5355ab9a7551db8d91",
+          "seed": 20018,
+          "cellHash": "2211a9f5d6910cd58a88543b113a6bfad1cb2a8ac03d3a7cfe0857ff99ff3a96",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-d834f2afd5723a63a18371ef",
+          "seed": 20019,
+          "cellHash": "d8433f034ab6ff36cbe48d18410c7586a3e5fede7e9a289708588a4209f3f1bb",
+          "actualTypes": 7,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-7-min-5",
+      "diagonalBias": 0.25,
+      "flowerTypes": 7,
+      "minimumGroups": 5,
+      "boards": [
+        {
+          "id": "generated-a133e5baee23fddae3198342",
+          "seed": 20000,
+          "cellHash": "2bb2a27730d1f5f78de3ce65d88f5879a25b7e02d2135f91a3af12166ad077f6",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-767128e307b51d49bf821854",
+          "seed": 20001,
+          "cellHash": "6ceefa8e6a090a3ad87c8bfcf62533d421161bacaef064fb47194fd38b3efcf2",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-877b57c415e420f5fc1821f9",
+          "seed": 20002,
+          "cellHash": "169465115fe8c48e8386525c1e9b411a111b700fda8de55d70fc1d1809d01c63",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-febba9b36d41d4d85c955726",
+          "seed": 20003,
+          "cellHash": "fb8bb7984e95ad0d25d4954535fbf995f6834bee19cbb674b2eb3602d21d9c39",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-4adb162bc2cadaf9fcff2ff3",
+          "seed": 20004,
+          "cellHash": "5fe286b1d1daff5f4e9834cfbf1bf2aa30305b9815cac791019074bd3d15bf51",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-542008239668abb0bccb1f9c",
+          "seed": 20005,
+          "cellHash": "1537b369f3dd24842127ef84bb0d412c4ae2a19d9ccce4cbe3b836e6d731dfd7",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-9277b39fc5693168060f1cf7",
+          "seed": 20006,
+          "cellHash": "2bfd76416f996efa8d3c72399a63f0d598785fabc0fcaf3b9060558367e1ede1",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-6ac8368f7f026504377173a8",
+          "seed": 20007,
+          "cellHash": "8190372c31ce1e66c388b1785e5382b14a3b237bdb109c857b3aecfc29e1d314",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-7a189941eb2c3ae5d95efa8a",
+          "seed": 20008,
+          "cellHash": "9ac74daaa1f974fe61a51dadbbc3b85a208ffe9393fd5fda3544f74e54448329",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-130a9f143d6ef0076dc8d022",
+          "seed": 20009,
+          "cellHash": "f81a542de809bdaa860cc9cccbc9da0d3ff012a672848e56050a5c701dabd85f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-ca37114ab32543b76bf7ac89",
+          "seed": 20010,
+          "cellHash": "d2b256af03c00ef32fad913c1d15a940065579729f427c300f23920cc969edca",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-adb5f7bf89eb47f27b7e12da",
+          "seed": 20011,
+          "cellHash": "213aba8f6734121412add17a886d90b432bd4a2a559ad584095352fb1f049455",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-99da8fe82d517d37e7ae68f1",
+          "seed": 20012,
+          "cellHash": "40f5db7cd7e5fdcefd253696a602eab8fb2bb8c40209221286465fdafce89d78",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-8068fcabd94d6fbdc3a048e3",
+          "seed": 20013,
+          "cellHash": "7e8024e5abec88aece3cc796c8ee0f39a228586855cf2f521cab9b8d9c92cbe0",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-c025eb202cb46cd92e275f3d",
+          "seed": 20014,
+          "cellHash": "d8298cabc361617a039907c37d6de1d4e5dfb55d734b2a6c8b981996d30c8fb4",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-799ce138c3c2ba348bd6be5e",
+          "seed": 20015,
+          "cellHash": "4e363636a8327cbc54bfa27e06834932c8c73fca97efd085a438de5ce78e728a",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-f96c712a62a3abd7d9908120",
+          "seed": 20016,
+          "cellHash": "6aa7b449c1ce7122b93095023083cdce3606b4057c32923686b65b41cf009024",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-478cf8364d698b55e04a2e03",
+          "seed": 20017,
+          "cellHash": "58487681558c48b937601a0d4aa16d3e63b0bfc020b701988bed00ac4e439c63",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-62632c6f42b2f3e729aa2be2",
+          "seed": 20018,
+          "cellHash": "2211a9f5d6910cd58a88543b113a6bfad1cb2a8ac03d3a7cfe0857ff99ff3a96",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-a4dd52a7573bfead3fce5296",
+          "seed": 20019,
+          "cellHash": "d8433f034ab6ff36cbe48d18410c7586a3e5fede7e9a289708588a4209f3f1bb",
+          "actualTypes": 7,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-7-min-6",
+      "diagonalBias": 0.25,
+      "flowerTypes": 7,
+      "minimumGroups": 6,
+      "boards": [
+        {
+          "id": "generated-31d757e1a1290f9f726ddfa2",
+          "seed": 20000,
+          "cellHash": "2bb2a27730d1f5f78de3ce65d88f5879a25b7e02d2135f91a3af12166ad077f6",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-ef37b2456c6b485fac94c2b0",
+          "seed": 20001,
+          "cellHash": "6ceefa8e6a090a3ad87c8bfcf62533d421161bacaef064fb47194fd38b3efcf2",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-be691676732580b31699652f",
+          "seed": 20002,
+          "cellHash": "169465115fe8c48e8386525c1e9b411a111b700fda8de55d70fc1d1809d01c63",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-0a0a8fd43d81c3fd0eb4aed1",
+          "seed": 20003,
+          "cellHash": "fb8bb7984e95ad0d25d4954535fbf995f6834bee19cbb674b2eb3602d21d9c39",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-38ffd23941a8940954857947",
+          "seed": 20004,
+          "cellHash": "5fe286b1d1daff5f4e9834cfbf1bf2aa30305b9815cac791019074bd3d15bf51",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-4341c3f4cd7ad9688f6585de",
+          "seed": 20005,
+          "cellHash": "1537b369f3dd24842127ef84bb0d412c4ae2a19d9ccce4cbe3b836e6d731dfd7",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-faf9c913734d00ae22e080c1",
+          "seed": 20006,
+          "cellHash": "2bfd76416f996efa8d3c72399a63f0d598785fabc0fcaf3b9060558367e1ede1",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-0328904f3628ed7cfdb82bb7",
+          "seed": 20007,
+          "cellHash": "8190372c31ce1e66c388b1785e5382b14a3b237bdb109c857b3aecfc29e1d314",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-1311e39b627f566521b3df1f",
+          "seed": 20008,
+          "cellHash": "9ac74daaa1f974fe61a51dadbbc3b85a208ffe9393fd5fda3544f74e54448329",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-f028b13190b5910f4d622ad0",
+          "seed": 20009,
+          "cellHash": "f81a542de809bdaa860cc9cccbc9da0d3ff012a672848e56050a5c701dabd85f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-1714418649f7862c1d044e86",
+          "seed": 20010,
+          "cellHash": "d2b256af03c00ef32fad913c1d15a940065579729f427c300f23920cc969edca",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-5b10aa41e9ff2ab23af7da12",
+          "seed": 20011,
+          "cellHash": "213aba8f6734121412add17a886d90b432bd4a2a559ad584095352fb1f049455",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-65ae69c53566d2be9027bffd",
+          "seed": 20012,
+          "cellHash": "40f5db7cd7e5fdcefd253696a602eab8fb2bb8c40209221286465fdafce89d78",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-4a3afa18a853bd102f448f9f",
+          "seed": 20013,
+          "cellHash": "7e8024e5abec88aece3cc796c8ee0f39a228586855cf2f521cab9b8d9c92cbe0",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-131cdeee3e552141d012bf93",
+          "seed": 20014,
+          "cellHash": "d8298cabc361617a039907c37d6de1d4e5dfb55d734b2a6c8b981996d30c8fb4",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-722a9551732dc3909f6d0e83",
+          "seed": 20015,
+          "cellHash": "4e363636a8327cbc54bfa27e06834932c8c73fca97efd085a438de5ce78e728a",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-1ecac66adbb62ddf9d6e0fe8",
+          "seed": 20016,
+          "cellHash": "6aa7b449c1ce7122b93095023083cdce3606b4057c32923686b65b41cf009024",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-57955e443acc60a9a7907e4b",
+          "seed": 20017,
+          "cellHash": "58487681558c48b937601a0d4aa16d3e63b0bfc020b701988bed00ac4e439c63",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-f1e4c901aaf2aac350756aae",
+          "seed": 20018,
+          "cellHash": "2211a9f5d6910cd58a88543b113a6bfad1cb2a8ac03d3a7cfe0857ff99ff3a96",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-0164df8b5027a73709b877cb",
+          "seed": 20019,
+          "cellHash": "d8433f034ab6ff36cbe48d18410c7586a3e5fede7e9a289708588a4209f3f1bb",
+          "actualTypes": 7,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-8-min-3",
+      "diagonalBias": 0.25,
+      "flowerTypes": 8,
+      "minimumGroups": 3,
+      "boards": [
+        {
+          "id": "generated-a72cbc65aedb6e7a584837ec",
+          "seed": 20000,
+          "cellHash": "bb9156ed819759435b0f7d4093eedac594a6215baa71f22d38aae63b58cd6322",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-b526e12c4c4b16023c1cc303",
+          "seed": 20001,
+          "cellHash": "7a1a2bd367a01c664085514ed95407b52020ee2bc856b8361d0e3cdc14c1865f",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-1a1697a94d3bf6ccd0bb4d6e",
+          "seed": 20002,
+          "cellHash": "81c8e3064ae15e887137f7543897867d0b621c167166694b23b0adc99505913e",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-a8098b0cb149ff6cc7d41dad",
+          "seed": 20003,
+          "cellHash": "bf648cf5fb1f84021e51d5b9231d16383a3572cd1d2c0fc95ab84c4a43f33c5d",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-5dd50a1e1528c4e0779ef56b",
+          "seed": 20004,
+          "cellHash": "7020cbe95a6d377b61138ed31099af79aa60a82ec2baef423b1f31e0730732e8",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-c59cb256055220db7e2600a7",
+          "seed": 20005,
+          "cellHash": "d9c488c66b46b49ff86bb932fd52938b143e0743171035f68a10bddcc5c09755",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-487d78b38d66e024e96baf30",
+          "seed": 20006,
+          "cellHash": "aca5da17bc106c239ddebfa018891874388c746bb33982fb4771575f17623436",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-6541a37ebfa0f154e763fb39",
+          "seed": 20007,
+          "cellHash": "8c0514318ed0a60afbe0d8b63cd035c8da6b4bcd47aac66b2e98c37f047f1645",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-cabb8e90283cd8e41a92609b",
+          "seed": 20008,
+          "cellHash": "21d0b191ef0769d550b6cd8b5d711d58e2a4aadd38cecbedbf9dae5ac2bef006",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-d3a27ac8777a5703745bad57",
+          "seed": 20009,
+          "cellHash": "5dc1e87ca92e7a511918d60375741789390dac3336e63c7ddf5f21993b22391d",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-f14835f741fd0409b66de3bf",
+          "seed": 20010,
+          "cellHash": "1b051edbc29a43955fa55ca3078849cd42a171c5ed70bbf081df40508bf03c14",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-f5f6015415e5c8bfabe58f75",
+          "seed": 20011,
+          "cellHash": "a471e02cc0969eda9dc435ac8eb28bbe038a9ab11bda93502cd7c2f5379d4d4d",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-8b17c86e36618ca77161dea2",
+          "seed": 20012,
+          "cellHash": "f357e71c7fe9fc606a60bc0c4cb57ef8aa866afddca038018adcd4457c1736ef",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-aa16c3a5388a2f18bd3a2499",
+          "seed": 20013,
+          "cellHash": "389653af2137f523532eee51101062f9134a210166bff11b60446335f9f65dfe",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-8cda53ff9557b663323d1b4c",
+          "seed": 20014,
+          "cellHash": "8bfd590926c7940e27e3f96e4cb08afce44a0161adbcbabe56c60d7201db9017",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-aadb26fa5101260b0a4aec1f",
+          "seed": 20015,
+          "cellHash": "91fb55f5af6077a97c2b152ab1af40cccc4a2f25b7f388394763e0aca337ed5c",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-82a6f62131a9babedf65416f",
+          "seed": 20016,
+          "cellHash": "3376e449dc4a50abdbbc49e1aca6a6b9e5c2cacf4ded70a9157946d72ad4c63b",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-8ccbd98f17e38f0fde3aa091",
+          "seed": 20017,
+          "cellHash": "689552c068234729f794bd2e2d27bd34a83b3ac5095faa605c4a943ee61a06b8",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-fc0bf1767a1e417c7fb2b03e",
+          "seed": 20018,
+          "cellHash": "ee23d713ef5f773248c6a5c0257c65ef353355d8237bca815754e413e943094b",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-e93ba257967c86cae630b911",
+          "seed": 20019,
+          "cellHash": "904fa2d79ead433e83f3d3c609420b7decb17815e30cae61a5d98125d49dc9ed",
+          "actualTypes": 8,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-8-min-4",
+      "diagonalBias": 0.25,
+      "flowerTypes": 8,
+      "minimumGroups": 4,
+      "boards": [
+        {
+          "id": "generated-830ffb77ef51bc68e54fbba6",
+          "seed": 20000,
+          "cellHash": "bb9156ed819759435b0f7d4093eedac594a6215baa71f22d38aae63b58cd6322",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-309e681221dc6cbbad7dc4fb",
+          "seed": 20001,
+          "cellHash": "7a1a2bd367a01c664085514ed95407b52020ee2bc856b8361d0e3cdc14c1865f",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-6a5b89eae15dcaeec722fa58",
+          "seed": 20002,
+          "cellHash": "81c8e3064ae15e887137f7543897867d0b621c167166694b23b0adc99505913e",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-b3187c6ec40ea3e2d5085424",
+          "seed": 20003,
+          "cellHash": "bf648cf5fb1f84021e51d5b9231d16383a3572cd1d2c0fc95ab84c4a43f33c5d",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-1e9ebf79db3fae93b907b03f",
+          "seed": 20004,
+          "cellHash": "7020cbe95a6d377b61138ed31099af79aa60a82ec2baef423b1f31e0730732e8",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-cc33448ded1c484b3de2eebc",
+          "seed": 20005,
+          "cellHash": "d9c488c66b46b49ff86bb932fd52938b143e0743171035f68a10bddcc5c09755",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-81c4fc3c5a436eb7801b711a",
+          "seed": 20006,
+          "cellHash": "aca5da17bc106c239ddebfa018891874388c746bb33982fb4771575f17623436",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-a4ec2e377fd01b7ab7467fee",
+          "seed": 20007,
+          "cellHash": "8c0514318ed0a60afbe0d8b63cd035c8da6b4bcd47aac66b2e98c37f047f1645",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-53a62409f764f79ed5e117fe",
+          "seed": 20008,
+          "cellHash": "21d0b191ef0769d550b6cd8b5d711d58e2a4aadd38cecbedbf9dae5ac2bef006",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-06422fc9e3392e352d2f923c",
+          "seed": 20009,
+          "cellHash": "5dc1e87ca92e7a511918d60375741789390dac3336e63c7ddf5f21993b22391d",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-21b6de1d08e1809ce6c0c2cf",
+          "seed": 20010,
+          "cellHash": "1b051edbc29a43955fa55ca3078849cd42a171c5ed70bbf081df40508bf03c14",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-d6c5dbb5c360d662c810d639",
+          "seed": 20011,
+          "cellHash": "a471e02cc0969eda9dc435ac8eb28bbe038a9ab11bda93502cd7c2f5379d4d4d",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-2495202e21df30bc0e4aec48",
+          "seed": 20012,
+          "cellHash": "f357e71c7fe9fc606a60bc0c4cb57ef8aa866afddca038018adcd4457c1736ef",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-ca77b6b6c8af019ca3febd92",
+          "seed": 20013,
+          "cellHash": "389653af2137f523532eee51101062f9134a210166bff11b60446335f9f65dfe",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-74ee3f2629b86cdab1822eb5",
+          "seed": 20014,
+          "cellHash": "8bfd590926c7940e27e3f96e4cb08afce44a0161adbcbabe56c60d7201db9017",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-fa9c33f898d63cd389064b83",
+          "seed": 20015,
+          "cellHash": "91fb55f5af6077a97c2b152ab1af40cccc4a2f25b7f388394763e0aca337ed5c",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-c093b81ae79721a002a55b48",
+          "seed": 20016,
+          "cellHash": "3376e449dc4a50abdbbc49e1aca6a6b9e5c2cacf4ded70a9157946d72ad4c63b",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-48852ca43ac18258cff71a53",
+          "seed": 20017,
+          "cellHash": "689552c068234729f794bd2e2d27bd34a83b3ac5095faa605c4a943ee61a06b8",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-b1c691b5ffdb504286dc0c8b",
+          "seed": 20018,
+          "cellHash": "ee23d713ef5f773248c6a5c0257c65ef353355d8237bca815754e413e943094b",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-93afe5f9cdb1e471062fe68d",
+          "seed": 20019,
+          "cellHash": "904fa2d79ead433e83f3d3c609420b7decb17815e30cae61a5d98125d49dc9ed",
+          "actualTypes": 8,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-8-min-5",
+      "diagonalBias": 0.25,
+      "flowerTypes": 8,
+      "minimumGroups": 5,
+      "boards": [
+        {
+          "id": "generated-4ade53d79dafdeaf364d50a7",
+          "seed": 20000,
+          "cellHash": "bb9156ed819759435b0f7d4093eedac594a6215baa71f22d38aae63b58cd6322",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-ed6ea86d5d7b35c9996109ef",
+          "seed": 20001,
+          "cellHash": "7a1a2bd367a01c664085514ed95407b52020ee2bc856b8361d0e3cdc14c1865f",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-7407e6ca5a8e527a9e4cf49e",
+          "seed": 20002,
+          "cellHash": "81c8e3064ae15e887137f7543897867d0b621c167166694b23b0adc99505913e",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-c5883d31beccac7ceacfda0e",
+          "seed": 20003,
+          "cellHash": "bf648cf5fb1f84021e51d5b9231d16383a3572cd1d2c0fc95ab84c4a43f33c5d",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-fea582704c0b5af6d6c79f8b",
+          "seed": 20004,
+          "cellHash": "7020cbe95a6d377b61138ed31099af79aa60a82ec2baef423b1f31e0730732e8",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-f4ec0a830f155dad39732b1b",
+          "seed": 20005,
+          "cellHash": "d9c488c66b46b49ff86bb932fd52938b143e0743171035f68a10bddcc5c09755",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-e87067d7c5748728140145e7",
+          "seed": 20006,
+          "cellHash": "aca5da17bc106c239ddebfa018891874388c746bb33982fb4771575f17623436",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-5a0aca5a413e54b004c9c1c3",
+          "seed": 20007,
+          "cellHash": "8c0514318ed0a60afbe0d8b63cd035c8da6b4bcd47aac66b2e98c37f047f1645",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-a4a695458dede835918a7194",
+          "seed": 20008,
+          "cellHash": "21d0b191ef0769d550b6cd8b5d711d58e2a4aadd38cecbedbf9dae5ac2bef006",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-79b7f61813452b706eab3897",
+          "seed": 20009,
+          "cellHash": "5dc1e87ca92e7a511918d60375741789390dac3336e63c7ddf5f21993b22391d",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-41237324f4c93ec0a9900d37",
+          "seed": 20010,
+          "cellHash": "1b051edbc29a43955fa55ca3078849cd42a171c5ed70bbf081df40508bf03c14",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-180e0296b20f93fbd19440b9",
+          "seed": 20011,
+          "cellHash": "a471e02cc0969eda9dc435ac8eb28bbe038a9ab11bda93502cd7c2f5379d4d4d",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-1106b91d7b274ecc46f2e6e5",
+          "seed": 20012,
+          "cellHash": "f357e71c7fe9fc606a60bc0c4cb57ef8aa866afddca038018adcd4457c1736ef",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-713033713305ef79bece6836",
+          "seed": 20013,
+          "cellHash": "389653af2137f523532eee51101062f9134a210166bff11b60446335f9f65dfe",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-839232ad5b77bcb54ec13755",
+          "seed": 20014,
+          "cellHash": "8bfd590926c7940e27e3f96e4cb08afce44a0161adbcbabe56c60d7201db9017",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-d33dd05fd2734fd207de200f",
+          "seed": 20015,
+          "cellHash": "91fb55f5af6077a97c2b152ab1af40cccc4a2f25b7f388394763e0aca337ed5c",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-d2deda6ad9e3ba0f6339307e",
+          "seed": 20016,
+          "cellHash": "3376e449dc4a50abdbbc49e1aca6a6b9e5c2cacf4ded70a9157946d72ad4c63b",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-145c57feb79e79df8c249ffb",
+          "seed": 20017,
+          "cellHash": "689552c068234729f794bd2e2d27bd34a83b3ac5095faa605c4a943ee61a06b8",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-b275d96dfae6a984b4f6225a",
+          "seed": 20018,
+          "cellHash": "ee23d713ef5f773248c6a5c0257c65ef353355d8237bca815754e413e943094b",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-67bd29133615b679891c94a5",
+          "seed": 20019,
+          "cellHash": "904fa2d79ead433e83f3d3c609420b7decb17815e30cae61a5d98125d49dc9ed",
+          "actualTypes": 8,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-25-types-8-min-6",
+      "diagonalBias": 0.25,
+      "flowerTypes": 8,
+      "minimumGroups": 6,
+      "boards": [
+        {
+          "id": "generated-8cc2154e1d8e105fc0ccd9b8",
+          "seed": 20000,
+          "cellHash": "bb9156ed819759435b0f7d4093eedac594a6215baa71f22d38aae63b58cd6322",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-8f53be093e86a7f47f2f5bb0",
+          "seed": 20001,
+          "cellHash": "7a1a2bd367a01c664085514ed95407b52020ee2bc856b8361d0e3cdc14c1865f",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-5c35d4cf0f5f27b82d50fa4b",
+          "seed": 20002,
+          "cellHash": "81c8e3064ae15e887137f7543897867d0b621c167166694b23b0adc99505913e",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-cb18cdaba0355368b2dde510",
+          "seed": 20003,
+          "cellHash": "bf648cf5fb1f84021e51d5b9231d16383a3572cd1d2c0fc95ab84c4a43f33c5d",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-1620fad9ce30c927d097858a",
+          "seed": 20004,
+          "cellHash": "7020cbe95a6d377b61138ed31099af79aa60a82ec2baef423b1f31e0730732e8",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-c823c1df16cc139336f05e78",
+          "seed": 20005,
+          "cellHash": "d9c488c66b46b49ff86bb932fd52938b143e0743171035f68a10bddcc5c09755",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-8884ebe5028cdccaf24467c7",
+          "seed": 20006,
+          "cellHash": "aca5da17bc106c239ddebfa018891874388c746bb33982fb4771575f17623436",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-b2e098b63841e5e780e2635a",
+          "seed": 20007,
+          "cellHash": "8c0514318ed0a60afbe0d8b63cd035c8da6b4bcd47aac66b2e98c37f047f1645",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-152d68f016a649999cb202a7",
+          "seed": 20008,
+          "cellHash": "21d0b191ef0769d550b6cd8b5d711d58e2a4aadd38cecbedbf9dae5ac2bef006",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-adf8f98ec1437c776eefe572",
+          "seed": 20009,
+          "cellHash": "5dc1e87ca92e7a511918d60375741789390dac3336e63c7ddf5f21993b22391d",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-71f232e416db5f62fe1b26cf",
+          "seed": 20010,
+          "cellHash": "1b051edbc29a43955fa55ca3078849cd42a171c5ed70bbf081df40508bf03c14",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-2003d876e522cf70fca734f0",
+          "seed": 20011,
+          "cellHash": "a471e02cc0969eda9dc435ac8eb28bbe038a9ab11bda93502cd7c2f5379d4d4d",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-f8c39c3d0b686198108861da",
+          "seed": 20012,
+          "cellHash": "f357e71c7fe9fc606a60bc0c4cb57ef8aa866afddca038018adcd4457c1736ef",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-d5944f2cd7fc45993b3fe28a",
+          "seed": 20013,
+          "cellHash": "389653af2137f523532eee51101062f9134a210166bff11b60446335f9f65dfe",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-1d1cfedae78d67711065d008",
+          "seed": 20014,
+          "cellHash": "8bfd590926c7940e27e3f96e4cb08afce44a0161adbcbabe56c60d7201db9017",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-08411fa351da8f94a5e503f6",
+          "seed": 20015,
+          "cellHash": "91fb55f5af6077a97c2b152ab1af40cccc4a2f25b7f388394763e0aca337ed5c",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-00654a0099260b52b12ae426",
+          "seed": 20016,
+          "cellHash": "3376e449dc4a50abdbbc49e1aca6a6b9e5c2cacf4ded70a9157946d72ad4c63b",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-e68945811f5f0cd9332fd394",
+          "seed": 20017,
+          "cellHash": "689552c068234729f794bd2e2d27bd34a83b3ac5095faa605c4a943ee61a06b8",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-a9c08322d200ec125c57ecab",
+          "seed": 20018,
+          "cellHash": "ee23d713ef5f773248c6a5c0257c65ef353355d8237bca815754e413e943094b",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-0e442408f7b908ea473d2aba",
+          "seed": 20019,
+          "cellHash": "904fa2d79ead433e83f3d3c609420b7decb17815e30cae61a5d98125d49dc9ed",
+          "actualTypes": 8,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-5-min-3",
+      "diagonalBias": 0.75,
+      "flowerTypes": 5,
+      "minimumGroups": 3,
+      "boards": [
+        {
+          "id": "generated-2f4b7f832dabb3253a680e83",
+          "seed": 20000,
+          "cellHash": "96c35b34f2255854d171142811e8ba67163739991c2852d32ea4a0d06ad7f7ec",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-84bd1b7bb1046e5499f4fb09",
+          "seed": 20001,
+          "cellHash": "894cdde4008e014c46f4bb7678df63d5127a79fbb79d263d5dcda5cf470678a9",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-1870e2b4c5b9dbdc2f700885",
+          "seed": 20002,
+          "cellHash": "cc02a82f4e950e9175061ab2a3a3741d2f045380a7a60ca78575f65fc22c4b73",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-75c53e61373adcd1a7d54837",
+          "seed": 20003,
+          "cellHash": "11da20729a39e90d83f98ad213521d5b759dc561069deb82079f17e4f36bf8e1",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-081eac235c30c7f753a8f579",
+          "seed": 20004,
+          "cellHash": "3580ef6b3174258eaaf8a16001a266c104d38bf7fd8d3445504d6b2478486350",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-3eb41cc1e6ff84f2249e2ecf",
+          "seed": 20005,
+          "cellHash": "bcda205598593b4428f3c6bb39ef918cfb9ebecfbf1b0cb5b7a4c2f10bd50409",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-72cc0e2ba882ff5ae8ff5ae2",
+          "seed": 20006,
+          "cellHash": "bed0d4f2f0e27b302c00ec71d8792846a9cbb28af4c84d316db23ed3f0b405f8",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-60b4e51fefa0e9dbb709c0ca",
+          "seed": 20007,
+          "cellHash": "60a8463eaf8212bef17028040a715488618ac9d8747fd33e054bd961965fe3e2",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-fe6cdcff64eda4229d709d10",
+          "seed": 20008,
+          "cellHash": "561b5eabe9cb112cbfdb39401b046f6658301b4f50d9550eee06f81c55d8da47",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-646e9f06f3d924795ea21f4c",
+          "seed": 20009,
+          "cellHash": "efc764c472f9fc15f03d22ee464a00b287b113647e6acbd99ca7f033068aaf2e",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-b70d6e2d63a2290a3781778d",
+          "seed": 20010,
+          "cellHash": "34c7d4d8f946d62778b1c836cf2cad13b4e0b73cdbd1fac49afed63f6ea20097",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-72c456cdb13bead384702c57",
+          "seed": 20011,
+          "cellHash": "3f152a41f90b4425849b8d2aa94e647f609ac22749a6b1fc174ac4595d196997",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-7ff3ea0e00e0e84c5c5f9fb3",
+          "seed": 20012,
+          "cellHash": "d91db24d127581ab248d94372635eb5329703c07bbed39d6e987b951563e0263",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-f6cb62b354ae81d9e8148d12",
+          "seed": 20013,
+          "cellHash": "e10968c01b5ecdd1489dd04d383ac7d27701c29b0637a485a231d0b9198791d3",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-7af1b0e49f2eeb404dab6eba",
+          "seed": 20014,
+          "cellHash": "56827089ca365ed73e88fd215d82e0f2a756b6d8a9f136cc242e1fa655aed34d",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-13adc856fc4289a37aba0a35",
+          "seed": 20015,
+          "cellHash": "792e2003688bdc5213dd2f428e2eac119d08e4dc0b0f7aea0c003767fe76754e",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-19edf2d832a5d3de45864f09",
+          "seed": 20016,
+          "cellHash": "7d863889b61332b376b3c8a7a89fa53b037c2ca7d4a667c52370db7829bbffbd",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-e8004377f3b08e8078248246",
+          "seed": 20017,
+          "cellHash": "a21fea3fc26fcc673f1971974b684dd0346a17e788ae957b256a56fd4b9072db",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-63bc1eff0e6427e497d1ad85",
+          "seed": 20018,
+          "cellHash": "073a6790b2ca1fd3c0da60ac7fe6c0c45f9122ee5c6a5c0d81e917eef1d494ce",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-8402f686b5c1e7234f47b1ad",
+          "seed": 20019,
+          "cellHash": "b1932cfba2b8301e05f1d148a9cbf7d37f053fce632146f9157ea1aa1a09b363",
+          "actualTypes": 5,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-5-min-4",
+      "diagonalBias": 0.75,
+      "flowerTypes": 5,
+      "minimumGroups": 4,
+      "boards": [
+        {
+          "id": "generated-94bd221444b46fa557f7a535",
+          "seed": 20000,
+          "cellHash": "96c35b34f2255854d171142811e8ba67163739991c2852d32ea4a0d06ad7f7ec",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-4769e35aa62953c23f2ac987",
+          "seed": 20001,
+          "cellHash": "894cdde4008e014c46f4bb7678df63d5127a79fbb79d263d5dcda5cf470678a9",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-16e63c5de61a1aa15d115aca",
+          "seed": 20002,
+          "cellHash": "cc02a82f4e950e9175061ab2a3a3741d2f045380a7a60ca78575f65fc22c4b73",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-9ef49cc4a7d22a76d1f5e16b",
+          "seed": 20003,
+          "cellHash": "11da20729a39e90d83f98ad213521d5b759dc561069deb82079f17e4f36bf8e1",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-046ff79891e6e113faba87a9",
+          "seed": 20004,
+          "cellHash": "3580ef6b3174258eaaf8a16001a266c104d38bf7fd8d3445504d6b2478486350",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-947716b84e8d9ea1e332cd2c",
+          "seed": 20005,
+          "cellHash": "bcda205598593b4428f3c6bb39ef918cfb9ebecfbf1b0cb5b7a4c2f10bd50409",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-9a569963d8d3e02f7450bc9e",
+          "seed": 20006,
+          "cellHash": "bed0d4f2f0e27b302c00ec71d8792846a9cbb28af4c84d316db23ed3f0b405f8",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-024d582ac203f53b1458daf5",
+          "seed": 20007,
+          "cellHash": "60a8463eaf8212bef17028040a715488618ac9d8747fd33e054bd961965fe3e2",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-0112c2c45baba64dba5c36c5",
+          "seed": 20008,
+          "cellHash": "561b5eabe9cb112cbfdb39401b046f6658301b4f50d9550eee06f81c55d8da47",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-70967f72ad32bc8e6149a36f",
+          "seed": 20009,
+          "cellHash": "efc764c472f9fc15f03d22ee464a00b287b113647e6acbd99ca7f033068aaf2e",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-986a6e16c4a95e37f7ad9eef",
+          "seed": 20010,
+          "cellHash": "34c7d4d8f946d62778b1c836cf2cad13b4e0b73cdbd1fac49afed63f6ea20097",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-7a64a7563f901e20e1deb3f5",
+          "seed": 20011,
+          "cellHash": "3f152a41f90b4425849b8d2aa94e647f609ac22749a6b1fc174ac4595d196997",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-e27321586410b302f1a87d45",
+          "seed": 20012,
+          "cellHash": "d91db24d127581ab248d94372635eb5329703c07bbed39d6e987b951563e0263",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-ddfdc5d7d5d8b20947685df9",
+          "seed": 20013,
+          "cellHash": "e10968c01b5ecdd1489dd04d383ac7d27701c29b0637a485a231d0b9198791d3",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-ba8e098d894fcf977da58d78",
+          "seed": 20014,
+          "cellHash": "56827089ca365ed73e88fd215d82e0f2a756b6d8a9f136cc242e1fa655aed34d",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-f112ac1d64b23038475f67b6",
+          "seed": 20015,
+          "cellHash": "792e2003688bdc5213dd2f428e2eac119d08e4dc0b0f7aea0c003767fe76754e",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-a8e67a9cb000d3838e8baac1",
+          "seed": 20016,
+          "cellHash": "7d863889b61332b376b3c8a7a89fa53b037c2ca7d4a667c52370db7829bbffbd",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-3f2f89387ebdad76032c6e9d",
+          "seed": 20017,
+          "cellHash": "a21fea3fc26fcc673f1971974b684dd0346a17e788ae957b256a56fd4b9072db",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-777ed87721cff8d5fba35c23",
+          "seed": 20018,
+          "cellHash": "073a6790b2ca1fd3c0da60ac7fe6c0c45f9122ee5c6a5c0d81e917eef1d494ce",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-8782942cdb99c430b660afe0",
+          "seed": 20019,
+          "cellHash": "b1932cfba2b8301e05f1d148a9cbf7d37f053fce632146f9157ea1aa1a09b363",
+          "actualTypes": 5,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-5-min-5",
+      "diagonalBias": 0.75,
+      "flowerTypes": 5,
+      "minimumGroups": 5,
+      "boards": [
+        {
+          "id": "generated-e7a89463e19581983c810ef8",
+          "seed": 20000,
+          "cellHash": "96c35b34f2255854d171142811e8ba67163739991c2852d32ea4a0d06ad7f7ec",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-bd2a13e2c125b91d87fddb79",
+          "seed": 20001,
+          "cellHash": "894cdde4008e014c46f4bb7678df63d5127a79fbb79d263d5dcda5cf470678a9",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-f143e2e292482c884579ff68",
+          "seed": 20002,
+          "cellHash": "cc02a82f4e950e9175061ab2a3a3741d2f045380a7a60ca78575f65fc22c4b73",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-6a82cc1472b7073c3865d3f5",
+          "seed": 20003,
+          "cellHash": "11da20729a39e90d83f98ad213521d5b759dc561069deb82079f17e4f36bf8e1",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-9b4722a667f4c1be4714c5bc",
+          "seed": 20004,
+          "cellHash": "3580ef6b3174258eaaf8a16001a266c104d38bf7fd8d3445504d6b2478486350",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-00c34570476e75b938d378a5",
+          "seed": 20005,
+          "cellHash": "bcda205598593b4428f3c6bb39ef918cfb9ebecfbf1b0cb5b7a4c2f10bd50409",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-60c0d4815e36e00d504155d0",
+          "seed": 20006,
+          "cellHash": "bed0d4f2f0e27b302c00ec71d8792846a9cbb28af4c84d316db23ed3f0b405f8",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-2ee5eb110115e3b3e9fe62d1",
+          "seed": 20007,
+          "cellHash": "60a8463eaf8212bef17028040a715488618ac9d8747fd33e054bd961965fe3e2",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-b9eaceb93612624fde3e5ef5",
+          "seed": 20008,
+          "cellHash": "561b5eabe9cb112cbfdb39401b046f6658301b4f50d9550eee06f81c55d8da47",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-0ee0e1121438626b55fbab9b",
+          "seed": 20009,
+          "cellHash": "efc764c472f9fc15f03d22ee464a00b287b113647e6acbd99ca7f033068aaf2e",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-faa4a0f7c7b8faf1073f6d14",
+          "seed": 20010,
+          "cellHash": "34c7d4d8f946d62778b1c836cf2cad13b4e0b73cdbd1fac49afed63f6ea20097",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-cd33a4170b983260d3d06933",
+          "seed": 20011,
+          "cellHash": "3f152a41f90b4425849b8d2aa94e647f609ac22749a6b1fc174ac4595d196997",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-e1c7e0785a8328dbfcf25118",
+          "seed": 20012,
+          "cellHash": "d91db24d127581ab248d94372635eb5329703c07bbed39d6e987b951563e0263",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-9afc0078f717a57a9bcfa7ff",
+          "seed": 20013,
+          "cellHash": "e10968c01b5ecdd1489dd04d383ac7d27701c29b0637a485a231d0b9198791d3",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-a41fe6bad20af5f7b7be15f9",
+          "seed": 20014,
+          "cellHash": "56827089ca365ed73e88fd215d82e0f2a756b6d8a9f136cc242e1fa655aed34d",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-379a2b1fba742f9641b6387d",
+          "seed": 20015,
+          "cellHash": "792e2003688bdc5213dd2f428e2eac119d08e4dc0b0f7aea0c003767fe76754e",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-13da8a17fcc63518c78598b2",
+          "seed": 20016,
+          "cellHash": "7d863889b61332b376b3c8a7a89fa53b037c2ca7d4a667c52370db7829bbffbd",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-d4a8736c9ebc385d8e17d601",
+          "seed": 20017,
+          "cellHash": "a21fea3fc26fcc673f1971974b684dd0346a17e788ae957b256a56fd4b9072db",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-b136dabdc8623fbc59cac8f9",
+          "seed": 20018,
+          "cellHash": "073a6790b2ca1fd3c0da60ac7fe6c0c45f9122ee5c6a5c0d81e917eef1d494ce",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-a071563ceaf371551cd75395",
+          "seed": 20019,
+          "cellHash": "b1932cfba2b8301e05f1d148a9cbf7d37f053fce632146f9157ea1aa1a09b363",
+          "actualTypes": 5,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-5-min-6",
+      "diagonalBias": 0.75,
+      "flowerTypes": 5,
+      "minimumGroups": 6,
+      "boards": [
+        {
+          "id": "generated-e1f59f4c6b439aa319a353af",
+          "seed": 20000,
+          "cellHash": "96c35b34f2255854d171142811e8ba67163739991c2852d32ea4a0d06ad7f7ec",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-230ae345dfd94e63a5b6147d",
+          "seed": 20001,
+          "cellHash": "894cdde4008e014c46f4bb7678df63d5127a79fbb79d263d5dcda5cf470678a9",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-e224309bd333bb86f4eb2ee2",
+          "seed": 20002,
+          "cellHash": "cc02a82f4e950e9175061ab2a3a3741d2f045380a7a60ca78575f65fc22c4b73",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-e24561812b30d4cbb4b0b809",
+          "seed": 20003,
+          "cellHash": "11da20729a39e90d83f98ad213521d5b759dc561069deb82079f17e4f36bf8e1",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-45726cdb54252aad2135a0de",
+          "seed": 20004,
+          "cellHash": "3580ef6b3174258eaaf8a16001a266c104d38bf7fd8d3445504d6b2478486350",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-16cf4084f615995fdb647896",
+          "seed": 20005,
+          "cellHash": "bcda205598593b4428f3c6bb39ef918cfb9ebecfbf1b0cb5b7a4c2f10bd50409",
+          "actualTypes": 5,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-a42619836527e6aa903f7068",
+          "seed": 20006,
+          "cellHash": "bed0d4f2f0e27b302c00ec71d8792846a9cbb28af4c84d316db23ed3f0b405f8",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-507f39205d1be6139757c11d",
+          "seed": 20007,
+          "cellHash": "60a8463eaf8212bef17028040a715488618ac9d8747fd33e054bd961965fe3e2",
+          "actualTypes": 5,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-558c4e522e9fb7779f091ba2",
+          "seed": 20008,
+          "cellHash": "561b5eabe9cb112cbfdb39401b046f6658301b4f50d9550eee06f81c55d8da47",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-2d5ae9f30457c18c058d839a",
+          "seed": 20009,
+          "cellHash": "efc764c472f9fc15f03d22ee464a00b287b113647e6acbd99ca7f033068aaf2e",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-623872b8dd6bc53ccc25225e",
+          "seed": 20010,
+          "cellHash": "34c7d4d8f946d62778b1c836cf2cad13b4e0b73cdbd1fac49afed63f6ea20097",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-661c7cba589fc8815f1c6eb3",
+          "seed": 20011,
+          "cellHash": "3f152a41f90b4425849b8d2aa94e647f609ac22749a6b1fc174ac4595d196997",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-4f699d5a0ebf562d5c5544fa",
+          "seed": 20012,
+          "cellHash": "d91db24d127581ab248d94372635eb5329703c07bbed39d6e987b951563e0263",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-b42ceba6d5d564bff17b1bac",
+          "seed": 20013,
+          "cellHash": "e10968c01b5ecdd1489dd04d383ac7d27701c29b0637a485a231d0b9198791d3",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-a8e7f7b39e9eea892c738251",
+          "seed": 20014,
+          "cellHash": "56827089ca365ed73e88fd215d82e0f2a756b6d8a9f136cc242e1fa655aed34d",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-3b42be6e9014f5b4cf060f61",
+          "seed": 20015,
+          "cellHash": "792e2003688bdc5213dd2f428e2eac119d08e4dc0b0f7aea0c003767fe76754e",
+          "actualTypes": 5,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-fbbd9ce5ae33a4d695db0386",
+          "seed": 20016,
+          "cellHash": "7d863889b61332b376b3c8a7a89fa53b037c2ca7d4a667c52370db7829bbffbd",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-be53f40577c11fe8e2be77fa",
+          "seed": 20017,
+          "cellHash": "a21fea3fc26fcc673f1971974b684dd0346a17e788ae957b256a56fd4b9072db",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-68890eab7297157389aefac9",
+          "seed": 20018,
+          "cellHash": "073a6790b2ca1fd3c0da60ac7fe6c0c45f9122ee5c6a5c0d81e917eef1d494ce",
+          "actualTypes": 5,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-12e641896e4cde8feef30dd9",
+          "seed": 20019,
+          "cellHash": "b1932cfba2b8301e05f1d148a9cbf7d37f053fce632146f9157ea1aa1a09b363",
+          "actualTypes": 5,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-6-min-3",
+      "diagonalBias": 0.75,
+      "flowerTypes": 6,
+      "minimumGroups": 3,
+      "boards": [
+        {
+          "id": "generated-d4925b000ee1ae618a5d9123",
+          "seed": 20000,
+          "cellHash": "2f1d584aa7521728b80babe1e95fc8a11781f5c1e9b8ffce444fd36985eb8f93",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-c8cd9ebfd8fff1fa0c8b2d1c",
+          "seed": 20001,
+          "cellHash": "7fbab6aa93917bf55958af683aa818591b0092987bb79a2804f0d4d7a1c3d4c9",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-e57d18a25eef4cf783b5846f",
+          "seed": 20002,
+          "cellHash": "c9179d74830f5155834fdbfa2dcae47f720ad26aac38066acf4cd1f2bd7c8000",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-c533818ee2c653386eb278db",
+          "seed": 20003,
+          "cellHash": "46d2a22e29a2354b2174a396ed90a8151aaa92336b88ce244a4ed70f68ab6e44",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-d26880a065deb1e524cd8af4",
+          "seed": 20004,
+          "cellHash": "6bb81b2e86aa7b7c805d0eb30e8145aa0b977ada019306dbd0dcf58fd13df55e",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-4d7b61d0c7c44f6612cb7bc6",
+          "seed": 20005,
+          "cellHash": "4f3f21d0dfbb3edee36d5c9b51a144bd89497ade3f361d6c368757f871efa0b9",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-5c234e3a39159c2e835eb9c1",
+          "seed": 20006,
+          "cellHash": "619a28a1ae31736223c6527b9c478c74d98467326f2180bf066a62c1f67bf8e8",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-93bd846abbcb46a676cc17d6",
+          "seed": 20007,
+          "cellHash": "b723dcd7ae9584ea99dbd0dbbaa5068d5c215c001b153569812f7c81c9e264b9",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-d7f4bfe5a81ec8faa0fa1aaf",
+          "seed": 20008,
+          "cellHash": "53b9da28a4365779ac36161dc805216dbccce679dce53cf52e5d61026915be61",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-77eae2db5aa0ecabdca95c79",
+          "seed": 20009,
+          "cellHash": "cec8e57b0d8a50848992a1b582326dff1090b0c52185ab3aec29b963cf0c849d",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-f7dd4333e88717e4eb1cfe3f",
+          "seed": 20010,
+          "cellHash": "77458c53acebc2e3bff23dc1d2d586b6a9c7c5bfd2933550b852f33052e6b6df",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-29f300150fe8457a065f442f",
+          "seed": 20011,
+          "cellHash": "761f52491075f6ae8b4ad54d749e28322074fb5d4e813ba7cd4d14fdb511c088",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-914d5f016ec5e2dd431bf563",
+          "seed": 20012,
+          "cellHash": "e2f93ffeccaf749318f1444c7d4e06cef4e7122c361ed742d750f33b2ecc73d9",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-0048de13f3f43e5c2e16c4ce",
+          "seed": 20013,
+          "cellHash": "f36e688055cd41f86f995a9a7d7ad761951a7781db743e595268a45ebc61199c",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-4597205b4c6631f4643a2561",
+          "seed": 20014,
+          "cellHash": "e680c0e3c16a256afe4fac68496ddfe1141c945d02f0b9f73cad33e716edf5af",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-68607cc1d1b0a054dc5f6e14",
+          "seed": 20015,
+          "cellHash": "13873dac026a28cd7d9b509b2ba1f9e0dec0e7abac1b43671d161def7ad9a161",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-551cf0dda8e5bda8295ad355",
+          "seed": 20016,
+          "cellHash": "3d77272160f496035f23b01d010c60c74a94a98c1dfbdc685ff2cf9d57556361",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-0d7d5b1cc96dbc0e7319395f",
+          "seed": 20017,
+          "cellHash": "c8e7846ed8a6260034194877836d986a3b71d7b25f0cee078a946e60e18bbd4f",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-a6228f25399b1e151d8e1c3d",
+          "seed": 20018,
+          "cellHash": "8fdafbdd8f600fdc59219f415b3b9cfcf3292815bab1558d0b097fc687c44504",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-124d37711955c54b8b814ea1",
+          "seed": 20019,
+          "cellHash": "2817693f09bcc452cab7ec237766a7aafaa891d904a3ca27d8b171d75520336e",
+          "actualTypes": 6,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-6-min-4",
+      "diagonalBias": 0.75,
+      "flowerTypes": 6,
+      "minimumGroups": 4,
+      "boards": [
+        {
+          "id": "generated-6b8a58bd5d96d4788cdd2af5",
+          "seed": 20000,
+          "cellHash": "2f1d584aa7521728b80babe1e95fc8a11781f5c1e9b8ffce444fd36985eb8f93",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-4b6cc60fcffd4e204b0ed259",
+          "seed": 20001,
+          "cellHash": "7fbab6aa93917bf55958af683aa818591b0092987bb79a2804f0d4d7a1c3d4c9",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-a166d7f0e76fce2a21e3c44a",
+          "seed": 20002,
+          "cellHash": "c9179d74830f5155834fdbfa2dcae47f720ad26aac38066acf4cd1f2bd7c8000",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-243f35787a6a521d22500abf",
+          "seed": 20003,
+          "cellHash": "46d2a22e29a2354b2174a396ed90a8151aaa92336b88ce244a4ed70f68ab6e44",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-be97530e7f22b5c1c67fb163",
+          "seed": 20004,
+          "cellHash": "6bb81b2e86aa7b7c805d0eb30e8145aa0b977ada019306dbd0dcf58fd13df55e",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-8b73f6a7ae1e2fb669d21ea3",
+          "seed": 20005,
+          "cellHash": "4f3f21d0dfbb3edee36d5c9b51a144bd89497ade3f361d6c368757f871efa0b9",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-bb59a078a1e210571e30cb7b",
+          "seed": 20006,
+          "cellHash": "619a28a1ae31736223c6527b9c478c74d98467326f2180bf066a62c1f67bf8e8",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-faa01c70916bd2ee4c31d18c",
+          "seed": 20007,
+          "cellHash": "b723dcd7ae9584ea99dbd0dbbaa5068d5c215c001b153569812f7c81c9e264b9",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-1aefbb9ed1ca3ee2c34d4bde",
+          "seed": 20008,
+          "cellHash": "53b9da28a4365779ac36161dc805216dbccce679dce53cf52e5d61026915be61",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-87c644b79b052b799d371048",
+          "seed": 20009,
+          "cellHash": "cec8e57b0d8a50848992a1b582326dff1090b0c52185ab3aec29b963cf0c849d",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-d9a479a961b80f066081224e",
+          "seed": 20010,
+          "cellHash": "77458c53acebc2e3bff23dc1d2d586b6a9c7c5bfd2933550b852f33052e6b6df",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-8db028b327d01382dc65e603",
+          "seed": 20011,
+          "cellHash": "761f52491075f6ae8b4ad54d749e28322074fb5d4e813ba7cd4d14fdb511c088",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-3889418a2166f3b1b326ad08",
+          "seed": 20012,
+          "cellHash": "e2f93ffeccaf749318f1444c7d4e06cef4e7122c361ed742d750f33b2ecc73d9",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-e8b362e44298396d22247217",
+          "seed": 20013,
+          "cellHash": "f36e688055cd41f86f995a9a7d7ad761951a7781db743e595268a45ebc61199c",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-791a983d532f91bed853ac6d",
+          "seed": 20014,
+          "cellHash": "e680c0e3c16a256afe4fac68496ddfe1141c945d02f0b9f73cad33e716edf5af",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-8b53ebab84661ac0a7553038",
+          "seed": 20015,
+          "cellHash": "13873dac026a28cd7d9b509b2ba1f9e0dec0e7abac1b43671d161def7ad9a161",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-3ec7f9a1e37d00238cb462e1",
+          "seed": 20016,
+          "cellHash": "3d77272160f496035f23b01d010c60c74a94a98c1dfbdc685ff2cf9d57556361",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-c5d390022de97b762637779c",
+          "seed": 20017,
+          "cellHash": "c8e7846ed8a6260034194877836d986a3b71d7b25f0cee078a946e60e18bbd4f",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-74669846317a3e01eefd04b1",
+          "seed": 20018,
+          "cellHash": "8fdafbdd8f600fdc59219f415b3b9cfcf3292815bab1558d0b097fc687c44504",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-c42624e1ad0ec589b1813fd4",
+          "seed": 20019,
+          "cellHash": "2817693f09bcc452cab7ec237766a7aafaa891d904a3ca27d8b171d75520336e",
+          "actualTypes": 6,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-6-min-5",
+      "diagonalBias": 0.75,
+      "flowerTypes": 6,
+      "minimumGroups": 5,
+      "boards": [
+        {
+          "id": "generated-db71f5c1638212719e4453b4",
+          "seed": 20000,
+          "cellHash": "2f1d584aa7521728b80babe1e95fc8a11781f5c1e9b8ffce444fd36985eb8f93",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-1c2f8ce09d803b57bf5befbc",
+          "seed": 20001,
+          "cellHash": "7fbab6aa93917bf55958af683aa818591b0092987bb79a2804f0d4d7a1c3d4c9",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-ec2350a068a581cc83ec27fa",
+          "seed": 20002,
+          "cellHash": "c9179d74830f5155834fdbfa2dcae47f720ad26aac38066acf4cd1f2bd7c8000",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-9c0c5f7a8a62b5a903dd6888",
+          "seed": 20003,
+          "cellHash": "46d2a22e29a2354b2174a396ed90a8151aaa92336b88ce244a4ed70f68ab6e44",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-f3d67bb1d2609af0173670c1",
+          "seed": 20004,
+          "cellHash": "6bb81b2e86aa7b7c805d0eb30e8145aa0b977ada019306dbd0dcf58fd13df55e",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-32c553ce59e839211bc23f52",
+          "seed": 20005,
+          "cellHash": "4f3f21d0dfbb3edee36d5c9b51a144bd89497ade3f361d6c368757f871efa0b9",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-ae1df98dfada972e04d6249e",
+          "seed": 20006,
+          "cellHash": "619a28a1ae31736223c6527b9c478c74d98467326f2180bf066a62c1f67bf8e8",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-43c9c2f7482612182f253a89",
+          "seed": 20007,
+          "cellHash": "b723dcd7ae9584ea99dbd0dbbaa5068d5c215c001b153569812f7c81c9e264b9",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-d0e6388b4e3092f55f0ef485",
+          "seed": 20008,
+          "cellHash": "53b9da28a4365779ac36161dc805216dbccce679dce53cf52e5d61026915be61",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-e6d7081d287fe6a1162a74ef",
+          "seed": 20009,
+          "cellHash": "cec8e57b0d8a50848992a1b582326dff1090b0c52185ab3aec29b963cf0c849d",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-017b0688c1ef0abe9fcc9fe9",
+          "seed": 20010,
+          "cellHash": "77458c53acebc2e3bff23dc1d2d586b6a9c7c5bfd2933550b852f33052e6b6df",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-6939fb3ad4e4850f22e3cd36",
+          "seed": 20011,
+          "cellHash": "761f52491075f6ae8b4ad54d749e28322074fb5d4e813ba7cd4d14fdb511c088",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-33c5ab1e331795de63913d8f",
+          "seed": 20012,
+          "cellHash": "e2f93ffeccaf749318f1444c7d4e06cef4e7122c361ed742d750f33b2ecc73d9",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-3aca5999c3f5b8dd11c2619e",
+          "seed": 20013,
+          "cellHash": "f36e688055cd41f86f995a9a7d7ad761951a7781db743e595268a45ebc61199c",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-508de533f510d4ea65ede895",
+          "seed": 20014,
+          "cellHash": "e680c0e3c16a256afe4fac68496ddfe1141c945d02f0b9f73cad33e716edf5af",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-1195826a9dd3fc2dfe44b312",
+          "seed": 20015,
+          "cellHash": "13873dac026a28cd7d9b509b2ba1f9e0dec0e7abac1b43671d161def7ad9a161",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-61b2da3c0a7d9cdcc58f0fd2",
+          "seed": 20016,
+          "cellHash": "3d77272160f496035f23b01d010c60c74a94a98c1dfbdc685ff2cf9d57556361",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-fe69c33c3117d1bd662a58a4",
+          "seed": 20017,
+          "cellHash": "c8e7846ed8a6260034194877836d986a3b71d7b25f0cee078a946e60e18bbd4f",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-f184a016ff17cd1027cd40ac",
+          "seed": 20018,
+          "cellHash": "8fdafbdd8f600fdc59219f415b3b9cfcf3292815bab1558d0b097fc687c44504",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-8c61508e37f9a9e777bbbcf9",
+          "seed": 20019,
+          "cellHash": "2817693f09bcc452cab7ec237766a7aafaa891d904a3ca27d8b171d75520336e",
+          "actualTypes": 6,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-6-min-6",
+      "diagonalBias": 0.75,
+      "flowerTypes": 6,
+      "minimumGroups": 6,
+      "boards": [
+        {
+          "id": "generated-dc9db7fa4dca8d3105783743",
+          "seed": 20000,
+          "cellHash": "2f1d584aa7521728b80babe1e95fc8a11781f5c1e9b8ffce444fd36985eb8f93",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-c7d1d4bf738186cf3b14ef04",
+          "seed": 20001,
+          "cellHash": "7fbab6aa93917bf55958af683aa818591b0092987bb79a2804f0d4d7a1c3d4c9",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-f3a82223d6db66803063ef8b",
+          "seed": 20002,
+          "cellHash": "c9179d74830f5155834fdbfa2dcae47f720ad26aac38066acf4cd1f2bd7c8000",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-3f61ba342d8d2de0f35176f9",
+          "seed": 20003,
+          "cellHash": "46d2a22e29a2354b2174a396ed90a8151aaa92336b88ce244a4ed70f68ab6e44",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-bc2ff7ab3501172d06b6409c",
+          "seed": 20004,
+          "cellHash": "6bb81b2e86aa7b7c805d0eb30e8145aa0b977ada019306dbd0dcf58fd13df55e",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-68b5a8d993189b535ed18e92",
+          "seed": 20005,
+          "cellHash": "4f3f21d0dfbb3edee36d5c9b51a144bd89497ade3f361d6c368757f871efa0b9",
+          "actualTypes": 6,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-26210afc75cecc1c47476c78",
+          "seed": 20006,
+          "cellHash": "619a28a1ae31736223c6527b9c478c74d98467326f2180bf066a62c1f67bf8e8",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-a80888374c143840ec61901d",
+          "seed": 20007,
+          "cellHash": "b723dcd7ae9584ea99dbd0dbbaa5068d5c215c001b153569812f7c81c9e264b9",
+          "actualTypes": 6,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-b82a5d66a69ace2d62749c49",
+          "seed": 20008,
+          "cellHash": "53b9da28a4365779ac36161dc805216dbccce679dce53cf52e5d61026915be61",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-ec3e438f8dc30cd8eb2148ee",
+          "seed": 20009,
+          "cellHash": "cec8e57b0d8a50848992a1b582326dff1090b0c52185ab3aec29b963cf0c849d",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-0f70b2902f6e230c50d9d97e",
+          "seed": 20010,
+          "cellHash": "77458c53acebc2e3bff23dc1d2d586b6a9c7c5bfd2933550b852f33052e6b6df",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-4e32b506d38bac01c80a5218",
+          "seed": 20011,
+          "cellHash": "761f52491075f6ae8b4ad54d749e28322074fb5d4e813ba7cd4d14fdb511c088",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-970b859a2d3ce2a46b5f0362",
+          "seed": 20012,
+          "cellHash": "e2f93ffeccaf749318f1444c7d4e06cef4e7122c361ed742d750f33b2ecc73d9",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-14bc88201f56559dd2bf1b33",
+          "seed": 20013,
+          "cellHash": "f36e688055cd41f86f995a9a7d7ad761951a7781db743e595268a45ebc61199c",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-7c35d87fafa09cdfaa370454",
+          "seed": 20014,
+          "cellHash": "e680c0e3c16a256afe4fac68496ddfe1141c945d02f0b9f73cad33e716edf5af",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-249bf80e32e8625ea589b591",
+          "seed": 20015,
+          "cellHash": "13873dac026a28cd7d9b509b2ba1f9e0dec0e7abac1b43671d161def7ad9a161",
+          "actualTypes": 6,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-329d0927b4a0c79ada3f8c5d",
+          "seed": 20016,
+          "cellHash": "3d77272160f496035f23b01d010c60c74a94a98c1dfbdc685ff2cf9d57556361",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-57ae849e0a8c196d6c8fefa7",
+          "seed": 20017,
+          "cellHash": "c8e7846ed8a6260034194877836d986a3b71d7b25f0cee078a946e60e18bbd4f",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-4f89997fa4bf90356ea6b688",
+          "seed": 20018,
+          "cellHash": "8fdafbdd8f600fdc59219f415b3b9cfcf3292815bab1558d0b097fc687c44504",
+          "actualTypes": 6,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-9e66a10250b979dda96bb942",
+          "seed": 20019,
+          "cellHash": "2817693f09bcc452cab7ec237766a7aafaa891d904a3ca27d8b171d75520336e",
+          "actualTypes": 6,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-7-min-3",
+      "diagonalBias": 0.75,
+      "flowerTypes": 7,
+      "minimumGroups": 3,
+      "boards": [
+        {
+          "id": "generated-f29f5b43de3b0024fabfefca",
+          "seed": 20000,
+          "cellHash": "fb8aa1e9c24c2cdd2848fad1670a4a29900933a0ee867ddcb9b21ff09a43dd7f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-df516cd9fa3f188ebebc5e18",
+          "seed": 20001,
+          "cellHash": "73ebcf29a8553461fb65654ebe44a3d837b4b1d737fccdd2df626a51a0bc3c1e",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-568bab5a1195420dacdd4666",
+          "seed": 20002,
+          "cellHash": "c144920c3578d63e0c99eed4a3ea007afc6f34833fce6cbb6a1080fddafcee13",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-a9a2fe63b75a891f3f4d5808",
+          "seed": 20003,
+          "cellHash": "30f34b6b6f6e0c9a347083d3038e45ac409c8b628657f881e517cd3dc9fafb9b",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-7128fe24103ed90951fd99ac",
+          "seed": 20004,
+          "cellHash": "26209f7147e52aa05b7163a288b74a14606fd412f7fd92268b770739f7af1dc1",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-8fb1193834e115a72ad67a9a",
+          "seed": 20005,
+          "cellHash": "1537b369f3dd24842127ef84bb0d412c4ae2a19d9ccce4cbe3b836e6d731dfd7",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-d63d4bbd8f8e41c666e393e8",
+          "seed": 20006,
+          "cellHash": "f7cd0ccc9a71e131273afa248f624daffb5b9826a46db0aaf57d42023961fad0",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-6ad34b37822da19a06bdcf63",
+          "seed": 20007,
+          "cellHash": "88dcb92a7e3d82ea5ffbc08a4feee54e540f9eca81b17330e8575093a71f59f0",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-7a0cafe32158d0ea713e732e",
+          "seed": 20008,
+          "cellHash": "c1a1648dffb17aff1c093e08ec304d21301b956dcfd6064becdde6d1ff5de7b1",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-4221ce140e9d4aa68c276906",
+          "seed": 20009,
+          "cellHash": "8c85229c2001db8abc67af4ec2733b5781560d8b8c8575476d3d9771839e2ec6",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-dba252eb9f42bf5a2f54a8f4",
+          "seed": 20010,
+          "cellHash": "905ddd707b6fefac75e6ce9614a8bd4e07abf25b5ce7ba4e682ef67d58f3eb7e",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-4d9971ac5c44ac281d7b06b5",
+          "seed": 20011,
+          "cellHash": "16932de9d1098aed1a27b78941859bc3e9aed824e08faf454d9b0eb97968c3af",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-9f630978720f91507757355e",
+          "seed": 20012,
+          "cellHash": "aa70cc3adfae4267a7b7bb5f8f396d8570a858e7c2b82abf195a36b62efb0cef",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-fb03bb852c89554586c229a7",
+          "seed": 20013,
+          "cellHash": "17196e72eb142e7f338884556890fd42320ab33e41a33f22650daf12e639915b",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-050e8a793a7dab2549036a70",
+          "seed": 20014,
+          "cellHash": "aa16b95c2227ac2820ff925e228facfd644e28bb2518d6dc35265124f1dc5f6f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-d3f88def18f6e0260d761d3a",
+          "seed": 20015,
+          "cellHash": "4e363636a8327cbc54bfa27e06834932c8c73fca97efd085a438de5ce78e728a",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-a68d2bd4ed03f23429631934",
+          "seed": 20016,
+          "cellHash": "2c4c5562e8154819876ea0b272d668932e200ad30cac69dc3285d56fd073238f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-a5ad4017218558ecce7769ba",
+          "seed": 20017,
+          "cellHash": "b90cef31e18667e11620dacfa7cc8058bc31aabd646c5bfc409d04fe33909550",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-d691066012cd7c3012879898",
+          "seed": 20018,
+          "cellHash": "106efb204f4354233cbb7d13511532f0faf24ac87e2ff770ab161001a5702114",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-ad257c5c7ebe10e023df5091",
+          "seed": 20019,
+          "cellHash": "d8433f034ab6ff36cbe48d18410c7586a3e5fede7e9a289708588a4209f3f1bb",
+          "actualTypes": 7,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-7-min-4",
+      "diagonalBias": 0.75,
+      "flowerTypes": 7,
+      "minimumGroups": 4,
+      "boards": [
+        {
+          "id": "generated-53b46b962069d3dd6de02c53",
+          "seed": 20000,
+          "cellHash": "fb8aa1e9c24c2cdd2848fad1670a4a29900933a0ee867ddcb9b21ff09a43dd7f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-f69be4216123c5bb25cb422e",
+          "seed": 20001,
+          "cellHash": "73ebcf29a8553461fb65654ebe44a3d837b4b1d737fccdd2df626a51a0bc3c1e",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-d788622059a97baad517b49f",
+          "seed": 20002,
+          "cellHash": "c144920c3578d63e0c99eed4a3ea007afc6f34833fce6cbb6a1080fddafcee13",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-c56698267ae01d8e32b613f4",
+          "seed": 20003,
+          "cellHash": "30f34b6b6f6e0c9a347083d3038e45ac409c8b628657f881e517cd3dc9fafb9b",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-2607a702184373d9efa4edff",
+          "seed": 20004,
+          "cellHash": "26209f7147e52aa05b7163a288b74a14606fd412f7fd92268b770739f7af1dc1",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-17cf240c96cf403a699e1e53",
+          "seed": 20005,
+          "cellHash": "1537b369f3dd24842127ef84bb0d412c4ae2a19d9ccce4cbe3b836e6d731dfd7",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-7fb8783474933693edf29e39",
+          "seed": 20006,
+          "cellHash": "f7cd0ccc9a71e131273afa248f624daffb5b9826a46db0aaf57d42023961fad0",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-1bb809c54bb27544c91760c3",
+          "seed": 20007,
+          "cellHash": "88dcb92a7e3d82ea5ffbc08a4feee54e540f9eca81b17330e8575093a71f59f0",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-c5da86e14cdee27c509cb06c",
+          "seed": 20008,
+          "cellHash": "c1a1648dffb17aff1c093e08ec304d21301b956dcfd6064becdde6d1ff5de7b1",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-cbb722f1f914da9b317d19c6",
+          "seed": 20009,
+          "cellHash": "8c85229c2001db8abc67af4ec2733b5781560d8b8c8575476d3d9771839e2ec6",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-c61f231a373514ea65394d4a",
+          "seed": 20010,
+          "cellHash": "905ddd707b6fefac75e6ce9614a8bd4e07abf25b5ce7ba4e682ef67d58f3eb7e",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-639f51704d2c93c3e0309d4b",
+          "seed": 20011,
+          "cellHash": "16932de9d1098aed1a27b78941859bc3e9aed824e08faf454d9b0eb97968c3af",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-7528422624a8f90b0bd67516",
+          "seed": 20012,
+          "cellHash": "aa70cc3adfae4267a7b7bb5f8f396d8570a858e7c2b82abf195a36b62efb0cef",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-9982728701446092f98ee367",
+          "seed": 20013,
+          "cellHash": "17196e72eb142e7f338884556890fd42320ab33e41a33f22650daf12e639915b",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-7bb0d840abcd51770be4a87d",
+          "seed": 20014,
+          "cellHash": "aa16b95c2227ac2820ff925e228facfd644e28bb2518d6dc35265124f1dc5f6f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-bfe8b74def0523af65e3b036",
+          "seed": 20015,
+          "cellHash": "4e363636a8327cbc54bfa27e06834932c8c73fca97efd085a438de5ce78e728a",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-18aa04ed695aab3032570d1d",
+          "seed": 20016,
+          "cellHash": "2c4c5562e8154819876ea0b272d668932e200ad30cac69dc3285d56fd073238f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-e3b6bb9a93f4c0e1e4ac2087",
+          "seed": 20017,
+          "cellHash": "b90cef31e18667e11620dacfa7cc8058bc31aabd646c5bfc409d04fe33909550",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-0f30056f6a9e3b5a38bd71da",
+          "seed": 20018,
+          "cellHash": "106efb204f4354233cbb7d13511532f0faf24ac87e2ff770ab161001a5702114",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-395d0b206167899ae05db049",
+          "seed": 20019,
+          "cellHash": "d8433f034ab6ff36cbe48d18410c7586a3e5fede7e9a289708588a4209f3f1bb",
+          "actualTypes": 7,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-7-min-5",
+      "diagonalBias": 0.75,
+      "flowerTypes": 7,
+      "minimumGroups": 5,
+      "boards": [
+        {
+          "id": "generated-4eb75869dbc712902689bb12",
+          "seed": 20000,
+          "cellHash": "fb8aa1e9c24c2cdd2848fad1670a4a29900933a0ee867ddcb9b21ff09a43dd7f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-0804f03799e3a92e2b0499f2",
+          "seed": 20001,
+          "cellHash": "73ebcf29a8553461fb65654ebe44a3d837b4b1d737fccdd2df626a51a0bc3c1e",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-7aeb8f3156c48540cd37a144",
+          "seed": 20002,
+          "cellHash": "c144920c3578d63e0c99eed4a3ea007afc6f34833fce6cbb6a1080fddafcee13",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-1fd467fc2391ae597b0656a2",
+          "seed": 20003,
+          "cellHash": "30f34b6b6f6e0c9a347083d3038e45ac409c8b628657f881e517cd3dc9fafb9b",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-555b7067d1090c30ad6be855",
+          "seed": 20004,
+          "cellHash": "26209f7147e52aa05b7163a288b74a14606fd412f7fd92268b770739f7af1dc1",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-d82e1f55995acd72b9573718",
+          "seed": 20005,
+          "cellHash": "1537b369f3dd24842127ef84bb0d412c4ae2a19d9ccce4cbe3b836e6d731dfd7",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-808da0d78d5fb6c54751c4cf",
+          "seed": 20006,
+          "cellHash": "f7cd0ccc9a71e131273afa248f624daffb5b9826a46db0aaf57d42023961fad0",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-62fb6fc40a868c28fc961457",
+          "seed": 20007,
+          "cellHash": "88dcb92a7e3d82ea5ffbc08a4feee54e540f9eca81b17330e8575093a71f59f0",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-3c60b4bbc33675829e8d18a2",
+          "seed": 20008,
+          "cellHash": "c1a1648dffb17aff1c093e08ec304d21301b956dcfd6064becdde6d1ff5de7b1",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-6064238081b1abfe75d17c7b",
+          "seed": 20009,
+          "cellHash": "8c85229c2001db8abc67af4ec2733b5781560d8b8c8575476d3d9771839e2ec6",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-413068df9397fd039ae46372",
+          "seed": 20010,
+          "cellHash": "905ddd707b6fefac75e6ce9614a8bd4e07abf25b5ce7ba4e682ef67d58f3eb7e",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-0aa7ed71ef289db0a35dc6cd",
+          "seed": 20011,
+          "cellHash": "16932de9d1098aed1a27b78941859bc3e9aed824e08faf454d9b0eb97968c3af",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-83c998a20de9eefcc252be6d",
+          "seed": 20012,
+          "cellHash": "aa70cc3adfae4267a7b7bb5f8f396d8570a858e7c2b82abf195a36b62efb0cef",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-fa849114bf370f640664e6dc",
+          "seed": 20013,
+          "cellHash": "17196e72eb142e7f338884556890fd42320ab33e41a33f22650daf12e639915b",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-2de055d09775d11dfacd5ae5",
+          "seed": 20014,
+          "cellHash": "aa16b95c2227ac2820ff925e228facfd644e28bb2518d6dc35265124f1dc5f6f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-1ce62349f4493e1567ded642",
+          "seed": 20015,
+          "cellHash": "4e363636a8327cbc54bfa27e06834932c8c73fca97efd085a438de5ce78e728a",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-f22b7c94f17d4e32ac866223",
+          "seed": 20016,
+          "cellHash": "2c4c5562e8154819876ea0b272d668932e200ad30cac69dc3285d56fd073238f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-725ad07173108eedfd512179",
+          "seed": 20017,
+          "cellHash": "b90cef31e18667e11620dacfa7cc8058bc31aabd646c5bfc409d04fe33909550",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-e82379952a04414da1f79faa",
+          "seed": 20018,
+          "cellHash": "106efb204f4354233cbb7d13511532f0faf24ac87e2ff770ab161001a5702114",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-71e8459eb4f17ea4548eb3d8",
+          "seed": 20019,
+          "cellHash": "d8433f034ab6ff36cbe48d18410c7586a3e5fede7e9a289708588a4209f3f1bb",
+          "actualTypes": 7,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-7-min-6",
+      "diagonalBias": 0.75,
+      "flowerTypes": 7,
+      "minimumGroups": 6,
+      "boards": [
+        {
+          "id": "generated-b1d8b933176e309b17b11c20",
+          "seed": 20000,
+          "cellHash": "fb8aa1e9c24c2cdd2848fad1670a4a29900933a0ee867ddcb9b21ff09a43dd7f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-a484c2cc00c067b342af3379",
+          "seed": 20001,
+          "cellHash": "73ebcf29a8553461fb65654ebe44a3d837b4b1d737fccdd2df626a51a0bc3c1e",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-9759732a62abe4de88338f7b",
+          "seed": 20002,
+          "cellHash": "c144920c3578d63e0c99eed4a3ea007afc6f34833fce6cbb6a1080fddafcee13",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-4b6538c414185ff0945c61f1",
+          "seed": 20003,
+          "cellHash": "30f34b6b6f6e0c9a347083d3038e45ac409c8b628657f881e517cd3dc9fafb9b",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-da1d6d5b870a288569e91a78",
+          "seed": 20004,
+          "cellHash": "26209f7147e52aa05b7163a288b74a14606fd412f7fd92268b770739f7af1dc1",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-8ea78b868d41f6ec62ce22ca",
+          "seed": 20005,
+          "cellHash": "1537b369f3dd24842127ef84bb0d412c4ae2a19d9ccce4cbe3b836e6d731dfd7",
+          "actualTypes": 7,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-7560a6f03eb9ebf173485df6",
+          "seed": 20006,
+          "cellHash": "f7cd0ccc9a71e131273afa248f624daffb5b9826a46db0aaf57d42023961fad0",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-a474bf89ab2c45c365f792af",
+          "seed": 20007,
+          "cellHash": "88dcb92a7e3d82ea5ffbc08a4feee54e540f9eca81b17330e8575093a71f59f0",
+          "actualTypes": 7,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-96a36be2749647287441befc",
+          "seed": 20008,
+          "cellHash": "c1a1648dffb17aff1c093e08ec304d21301b956dcfd6064becdde6d1ff5de7b1",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-873c2499cfc7ecd3a480f7b0",
+          "seed": 20009,
+          "cellHash": "8c85229c2001db8abc67af4ec2733b5781560d8b8c8575476d3d9771839e2ec6",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-7fa0e497f84834110a15ec6f",
+          "seed": 20010,
+          "cellHash": "905ddd707b6fefac75e6ce9614a8bd4e07abf25b5ce7ba4e682ef67d58f3eb7e",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-0f4bc4db90249e0bdbadf9b7",
+          "seed": 20011,
+          "cellHash": "16932de9d1098aed1a27b78941859bc3e9aed824e08faf454d9b0eb97968c3af",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-3246adba779b45eedcd8076f",
+          "seed": 20012,
+          "cellHash": "aa70cc3adfae4267a7b7bb5f8f396d8570a858e7c2b82abf195a36b62efb0cef",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-ff82acc1b6000a2a0fb12d55",
+          "seed": 20013,
+          "cellHash": "17196e72eb142e7f338884556890fd42320ab33e41a33f22650daf12e639915b",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-c05915060033b718480284bc",
+          "seed": 20014,
+          "cellHash": "aa16b95c2227ac2820ff925e228facfd644e28bb2518d6dc35265124f1dc5f6f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-1d06b5748f77ffe57300d427",
+          "seed": 20015,
+          "cellHash": "4e363636a8327cbc54bfa27e06834932c8c73fca97efd085a438de5ce78e728a",
+          "actualTypes": 7,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-395fad9e15ae1ba029b3d14c",
+          "seed": 20016,
+          "cellHash": "2c4c5562e8154819876ea0b272d668932e200ad30cac69dc3285d56fd073238f",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-57d27026a5edb9c2092debf4",
+          "seed": 20017,
+          "cellHash": "b90cef31e18667e11620dacfa7cc8058bc31aabd646c5bfc409d04fe33909550",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-734971b755833bebccd9d721",
+          "seed": 20018,
+          "cellHash": "106efb204f4354233cbb7d13511532f0faf24ac87e2ff770ab161001a5702114",
+          "actualTypes": 7,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-2e2e3705e1c1bfe4dda74268",
+          "seed": 20019,
+          "cellHash": "d8433f034ab6ff36cbe48d18410c7586a3e5fede7e9a289708588a4209f3f1bb",
+          "actualTypes": 7,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-8-min-3",
+      "diagonalBias": 0.75,
+      "flowerTypes": 8,
+      "minimumGroups": 3,
+      "boards": [
+        {
+          "id": "generated-ad87899effc6d31e65aecfbd",
+          "seed": 20000,
+          "cellHash": "da26fde43d619a93ca44d951d76fe597d8016c4efe913b52e328d49cc7def3aa",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-99e107d22b76c945d23abd17",
+          "seed": 20001,
+          "cellHash": "510f5d5a2f46ee5b865b44c15c9d7a7f9d198e92e6e8f88939dabf2c0ee6d2fc",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-266c38881746b7f0b5d08b92",
+          "seed": 20002,
+          "cellHash": "28baa046d9a9dfdcfba3c8a10054aef68f2977bf15e7298e25978b44432604e1",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-64355f7b43c6465d1f8330a5",
+          "seed": 20003,
+          "cellHash": "630dc978bd9519cd32c2d363a52504424ce2ad44bc1d45418cf16e6b3a982dbb",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-7519f3ab7c11498139d850f3",
+          "seed": 20004,
+          "cellHash": "f430c7623d86cd37b253570ec4e40305fe4d97135d08d6e414c2efd4619f2afb",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-c0102ccf1048b735b0921392",
+          "seed": 20005,
+          "cellHash": "d9c488c66b46b49ff86bb932fd52938b143e0743171035f68a10bddcc5c09755",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-c774014dbc43f6aa9f89cf63",
+          "seed": 20006,
+          "cellHash": "39fb60741e329154ba35ce31ca6ad0b0f795603e548b8bf3f7e581eec58a73e7",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-24e82975b0f28356e7925cba",
+          "seed": 20007,
+          "cellHash": "bdd84e3c7fbd7309f59b7b8eab6d64895f6122b4974ca7f6bb12c869d3ddfad6",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-3d68bb536a45786afc0d9925",
+          "seed": 20008,
+          "cellHash": "3e9bf2b3bfb8967efe8da51ec4912d71230cd3d6793e71525723d29833cbbc29",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-dd529d96808e208d7d2e906d",
+          "seed": 20009,
+          "cellHash": "891c2c53e1f77894aefbf9770953fdc7fc6d1a38cb75a5000a2d1f69a4b216ea",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-329c4b6a1c77f0c5c01fa105",
+          "seed": 20010,
+          "cellHash": "d9aa32619f7204e498a032b412777f90f7e9f544508283a459a5ca21e3ba5128",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-ff2d5059500aa1e4a54a6f86",
+          "seed": 20011,
+          "cellHash": "3057510336ef5b7156eab11b5e7b02e09e6d91d5ad43f128e75138eebcaeaadc",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-52b5cea71823357160d62ee7",
+          "seed": 20012,
+          "cellHash": "c1f4d7ebd8260ce057a015135dfc8a5d2b1a1dc3dcffb1c3d34846df19430a57",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-cf675d545ffc915e207ddc91",
+          "seed": 20013,
+          "cellHash": "ecf676fb6a82987f45724bcb6daedca5efe7726c1ad23a6b6846e44dac31f62a",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-c6b992a735461b24b0bd8d03",
+          "seed": 20014,
+          "cellHash": "88558cde218cb8af6b052533ace04c48529a2f711a404c9f165b073150ebe5ca",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-d8903c491965d3809c8ca06f",
+          "seed": 20015,
+          "cellHash": "91fb55f5af6077a97c2b152ab1af40cccc4a2f25b7f388394763e0aca337ed5c",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-7e0f184036f04a15dffe7313",
+          "seed": 20016,
+          "cellHash": "2aedcc57e13d56a2e561ac633d1e36412d5e781d46a6bae2e92a2fdf5d7b71d6",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-fc13d8566e62f042f7ea90e5",
+          "seed": 20017,
+          "cellHash": "8ae0d407cc645a43c909c2c505337eef6aca193d03b72715f755941aea86ac5f",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-508fb94e4e85a61723cd72b3",
+          "seed": 20018,
+          "cellHash": "521af2a627ee582483d21f4298f37555b2a56fc62f0d0fca20eb0094c08eb1bb",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-2cacd80b0b4aa9d83adf1586",
+          "seed": 20019,
+          "cellHash": "904fa2d79ead433e83f3d3c609420b7decb17815e30cae61a5d98125d49dc9ed",
+          "actualTypes": 8,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-8-min-4",
+      "diagonalBias": 0.75,
+      "flowerTypes": 8,
+      "minimumGroups": 4,
+      "boards": [
+        {
+          "id": "generated-da8d295b8d2146be56fc93aa",
+          "seed": 20000,
+          "cellHash": "da26fde43d619a93ca44d951d76fe597d8016c4efe913b52e328d49cc7def3aa",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-f144f13b0a9f2723cee047ca",
+          "seed": 20001,
+          "cellHash": "510f5d5a2f46ee5b865b44c15c9d7a7f9d198e92e6e8f88939dabf2c0ee6d2fc",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-1adece74c759b1e27d44fb3c",
+          "seed": 20002,
+          "cellHash": "28baa046d9a9dfdcfba3c8a10054aef68f2977bf15e7298e25978b44432604e1",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-cc6317282a29fde271e68087",
+          "seed": 20003,
+          "cellHash": "630dc978bd9519cd32c2d363a52504424ce2ad44bc1d45418cf16e6b3a982dbb",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-3d33a792cf61849ef45d278d",
+          "seed": 20004,
+          "cellHash": "f430c7623d86cd37b253570ec4e40305fe4d97135d08d6e414c2efd4619f2afb",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-3f8da6060e0a2b032da9665f",
+          "seed": 20005,
+          "cellHash": "d9c488c66b46b49ff86bb932fd52938b143e0743171035f68a10bddcc5c09755",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-cfcde69c90009612763ef4c0",
+          "seed": 20006,
+          "cellHash": "39fb60741e329154ba35ce31ca6ad0b0f795603e548b8bf3f7e581eec58a73e7",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-05cd30abac3ebe9fd75ca1b4",
+          "seed": 20007,
+          "cellHash": "bdd84e3c7fbd7309f59b7b8eab6d64895f6122b4974ca7f6bb12c869d3ddfad6",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-79d9b1fe8b952828436992fb",
+          "seed": 20008,
+          "cellHash": "3e9bf2b3bfb8967efe8da51ec4912d71230cd3d6793e71525723d29833cbbc29",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-b4870423920d5f0c75fc9438",
+          "seed": 20009,
+          "cellHash": "891c2c53e1f77894aefbf9770953fdc7fc6d1a38cb75a5000a2d1f69a4b216ea",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-5a5560c324c3e327c6de2c0b",
+          "seed": 20010,
+          "cellHash": "d9aa32619f7204e498a032b412777f90f7e9f544508283a459a5ca21e3ba5128",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-faa30cfa8d2ee324f30ead9b",
+          "seed": 20011,
+          "cellHash": "3057510336ef5b7156eab11b5e7b02e09e6d91d5ad43f128e75138eebcaeaadc",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-467d3d4610d60f68010579fe",
+          "seed": 20012,
+          "cellHash": "c1f4d7ebd8260ce057a015135dfc8a5d2b1a1dc3dcffb1c3d34846df19430a57",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-9454cd03ba2cd959c59d9690",
+          "seed": 20013,
+          "cellHash": "ecf676fb6a82987f45724bcb6daedca5efe7726c1ad23a6b6846e44dac31f62a",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-86f6ec7e673cbd990edcb531",
+          "seed": 20014,
+          "cellHash": "88558cde218cb8af6b052533ace04c48529a2f711a404c9f165b073150ebe5ca",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-bd955c8825482139f07216da",
+          "seed": 20015,
+          "cellHash": "91fb55f5af6077a97c2b152ab1af40cccc4a2f25b7f388394763e0aca337ed5c",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-35edd82d62366f58c456e485",
+          "seed": 20016,
+          "cellHash": "2aedcc57e13d56a2e561ac633d1e36412d5e781d46a6bae2e92a2fdf5d7b71d6",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-b5bd2527fdcf80772f69b88d",
+          "seed": 20017,
+          "cellHash": "8ae0d407cc645a43c909c2c505337eef6aca193d03b72715f755941aea86ac5f",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-33f8f4bcd3dca221a9269aee",
+          "seed": 20018,
+          "cellHash": "521af2a627ee582483d21f4298f37555b2a56fc62f0d0fca20eb0094c08eb1bb",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-eed2a3f88031dd13a1cf207f",
+          "seed": 20019,
+          "cellHash": "904fa2d79ead433e83f3d3c609420b7decb17815e30cae61a5d98125d49dc9ed",
+          "actualTypes": 8,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-8-min-5",
+      "diagonalBias": 0.75,
+      "flowerTypes": 8,
+      "minimumGroups": 5,
+      "boards": [
+        {
+          "id": "generated-330e5b27164d22379438e9fa",
+          "seed": 20000,
+          "cellHash": "da26fde43d619a93ca44d951d76fe597d8016c4efe913b52e328d49cc7def3aa",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-0df219252a8d9735a17c3d04",
+          "seed": 20001,
+          "cellHash": "510f5d5a2f46ee5b865b44c15c9d7a7f9d198e92e6e8f88939dabf2c0ee6d2fc",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-c239bb43162723ef59eee279",
+          "seed": 20002,
+          "cellHash": "28baa046d9a9dfdcfba3c8a10054aef68f2977bf15e7298e25978b44432604e1",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-0dbd9c679c82013293660587",
+          "seed": 20003,
+          "cellHash": "630dc978bd9519cd32c2d363a52504424ce2ad44bc1d45418cf16e6b3a982dbb",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-c52b84559021ec03aa2b8692",
+          "seed": 20004,
+          "cellHash": "f430c7623d86cd37b253570ec4e40305fe4d97135d08d6e414c2efd4619f2afb",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-2ab32f9c89708cc2467fcc0f",
+          "seed": 20005,
+          "cellHash": "d9c488c66b46b49ff86bb932fd52938b143e0743171035f68a10bddcc5c09755",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-dc40b64e10d34fe1f0017500",
+          "seed": 20006,
+          "cellHash": "39fb60741e329154ba35ce31ca6ad0b0f795603e548b8bf3f7e581eec58a73e7",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-28229ffd859bc0afe1647435",
+          "seed": 20007,
+          "cellHash": "bdd84e3c7fbd7309f59b7b8eab6d64895f6122b4974ca7f6bb12c869d3ddfad6",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-82cc1792ba62b6af222e48ad",
+          "seed": 20008,
+          "cellHash": "3e9bf2b3bfb8967efe8da51ec4912d71230cd3d6793e71525723d29833cbbc29",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-d62ec4f86bc80051e4e83990",
+          "seed": 20009,
+          "cellHash": "891c2c53e1f77894aefbf9770953fdc7fc6d1a38cb75a5000a2d1f69a4b216ea",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-5b4ff8e493005c660fc88883",
+          "seed": 20010,
+          "cellHash": "d9aa32619f7204e498a032b412777f90f7e9f544508283a459a5ca21e3ba5128",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-ef4c2781b5c80057758e8eb3",
+          "seed": 20011,
+          "cellHash": "3057510336ef5b7156eab11b5e7b02e09e6d91d5ad43f128e75138eebcaeaadc",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-3c0749c8d490171fff083945",
+          "seed": 20012,
+          "cellHash": "c1f4d7ebd8260ce057a015135dfc8a5d2b1a1dc3dcffb1c3d34846df19430a57",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-39820447939813b3cdc4cec8",
+          "seed": 20013,
+          "cellHash": "ecf676fb6a82987f45724bcb6daedca5efe7726c1ad23a6b6846e44dac31f62a",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-4fd3076751aa3a1c472fdeb0",
+          "seed": 20014,
+          "cellHash": "88558cde218cb8af6b052533ace04c48529a2f711a404c9f165b073150ebe5ca",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-bbf07188808c7bbb1367ffff",
+          "seed": 20015,
+          "cellHash": "91fb55f5af6077a97c2b152ab1af40cccc4a2f25b7f388394763e0aca337ed5c",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-4f3c41e1e3029a1cdcd2dae4",
+          "seed": 20016,
+          "cellHash": "2aedcc57e13d56a2e561ac633d1e36412d5e781d46a6bae2e92a2fdf5d7b71d6",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-6832d68e0cc84d9f55d1765d",
+          "seed": 20017,
+          "cellHash": "8ae0d407cc645a43c909c2c505337eef6aca193d03b72715f755941aea86ac5f",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-94ff60ad478a598072d97de4",
+          "seed": 20018,
+          "cellHash": "521af2a627ee582483d21f4298f37555b2a56fc62f0d0fca20eb0094c08eb1bb",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-bbe7a656a77aa0bae73e442d",
+          "seed": 20019,
+          "cellHash": "904fa2d79ead433e83f3d3c609420b7decb17815e30cae61a5d98125d49dc9ed",
+          "actualTypes": 8,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "diag-75-types-8-min-6",
+      "diagonalBias": 0.75,
+      "flowerTypes": 8,
+      "minimumGroups": 6,
+      "boards": [
+        {
+          "id": "generated-5927ddc12441e19d85def716",
+          "seed": 20000,
+          "cellHash": "da26fde43d619a93ca44d951d76fe597d8016c4efe913b52e328d49cc7def3aa",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-cb1554431384b81f972e7aa4",
+          "seed": 20001,
+          "cellHash": "510f5d5a2f46ee5b865b44c15c9d7a7f9d198e92e6e8f88939dabf2c0ee6d2fc",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-426c300d2d4965d8ed66057e",
+          "seed": 20002,
+          "cellHash": "28baa046d9a9dfdcfba3c8a10054aef68f2977bf15e7298e25978b44432604e1",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-9b54ec952c3ec4f1b9ad9be1",
+          "seed": 20003,
+          "cellHash": "630dc978bd9519cd32c2d363a52504424ce2ad44bc1d45418cf16e6b3a982dbb",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-9fa9b0010e4de771156b3fa1",
+          "seed": 20004,
+          "cellHash": "f430c7623d86cd37b253570ec4e40305fe4d97135d08d6e414c2efd4619f2afb",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-d97b52b4b84be48735b319a1",
+          "seed": 20005,
+          "cellHash": "d9c488c66b46b49ff86bb932fd52938b143e0743171035f68a10bddcc5c09755",
+          "actualTypes": 8,
+          "groupCount": 11
+        },
+        {
+          "id": "generated-869c4763c1f32f2cbdd25765",
+          "seed": 20006,
+          "cellHash": "39fb60741e329154ba35ce31ca6ad0b0f795603e548b8bf3f7e581eec58a73e7",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-004c1b042f14f705a407bf36",
+          "seed": 20007,
+          "cellHash": "bdd84e3c7fbd7309f59b7b8eab6d64895f6122b4974ca7f6bb12c869d3ddfad6",
+          "actualTypes": 8,
+          "groupCount": 12
+        },
+        {
+          "id": "generated-cb0a8cf31817bfcea70710ff",
+          "seed": 20008,
+          "cellHash": "3e9bf2b3bfb8967efe8da51ec4912d71230cd3d6793e71525723d29833cbbc29",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-ae69eed4506c003adfa40caa",
+          "seed": 20009,
+          "cellHash": "891c2c53e1f77894aefbf9770953fdc7fc6d1a38cb75a5000a2d1f69a4b216ea",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-1c47fffae2fd6e1e89d8b728",
+          "seed": 20010,
+          "cellHash": "d9aa32619f7204e498a032b412777f90f7e9f544508283a459a5ca21e3ba5128",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-ed50ffd0daa954524cefae44",
+          "seed": 20011,
+          "cellHash": "3057510336ef5b7156eab11b5e7b02e09e6d91d5ad43f128e75138eebcaeaadc",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-53a77e9ef079eeac8e9b8bf2",
+          "seed": 20012,
+          "cellHash": "c1f4d7ebd8260ce057a015135dfc8a5d2b1a1dc3dcffb1c3d34846df19430a57",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-5d6f3983532ec6c8a26db0dc",
+          "seed": 20013,
+          "cellHash": "ecf676fb6a82987f45724bcb6daedca5efe7726c1ad23a6b6846e44dac31f62a",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-ca11a49bfd1cec17a3d52f5f",
+          "seed": 20014,
+          "cellHash": "88558cde218cb8af6b052533ace04c48529a2f711a404c9f165b073150ebe5ca",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-811db3b8a38b1d909f176132",
+          "seed": 20015,
+          "cellHash": "91fb55f5af6077a97c2b152ab1af40cccc4a2f25b7f388394763e0aca337ed5c",
+          "actualTypes": 8,
+          "groupCount": 14
+        },
+        {
+          "id": "generated-76363547c8ab22a360f25171",
+          "seed": 20016,
+          "cellHash": "2aedcc57e13d56a2e561ac633d1e36412d5e781d46a6bae2e92a2fdf5d7b71d6",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-930e2f39937e260f681e0452",
+          "seed": 20017,
+          "cellHash": "8ae0d407cc645a43c909c2c505337eef6aca193d03b72715f755941aea86ac5f",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-742abdad0600fc8db64234f3",
+          "seed": 20018,
+          "cellHash": "521af2a627ee582483d21f4298f37555b2a56fc62f0d0fca20eb0094c08eb1bb",
+          "actualTypes": 8,
+          "groupCount": 13
+        },
+        {
+          "id": "generated-3e30a6dc16a9c734ee29bf94",
+          "seed": 20019,
+          "cellHash": "904fa2d79ead433e83f3d3c609420b7decb17815e30cae61a5d98125d49dc9ed",
+          "actualTypes": 8,
+          "groupCount": 14
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "complete": true,
+  "totalBoards": 640
+}

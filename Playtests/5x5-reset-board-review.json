@@ -1,0 +1,52 @@
+[
+  {
+    "trial": 4,
+    "firstNonClearingStatePerAttempt": [
+      {
+        "attempt": 1,
+        "afterCut": {
+          "start": 17,
+          "end": 9
+        },
+        "activeSeconds": 19.863,
+        "status": "Exhausted",
+        "remaining": 16
+      },
+      {
+        "attempt": 2,
+        "afterCut": {
+          "start": 17,
+          "end": 9
+        },
+        "activeSeconds": 67.744,
+        "status": "Exhausted",
+        "remaining": 14
+      }
+    ]
+  },
+  {
+    "trial": 17,
+    "firstNonClearingStatePerAttempt": [
+      {
+        "attempt": 1,
+        "afterCut": {
+          "start": 15,
+          "end": 0
+        },
+        "activeSeconds": 26.826,
+        "status": "Exhausted",
+        "remaining": 11
+      },
+      {
+        "attempt": 2,
+        "afterCut": {
+          "start": 16,
+          "end": 17
+        },
+        "activeSeconds": 57.832,
+        "status": "Exhausted",
+        "remaining": 17
+      }
+    ]
+  }
+]

@@ -1,0 +1,5398 @@
+{
+  "datasetHash": "042d90376dbd201b669d956ecf410e405af6387aea5eeff30833479247181803",
+  "conditions": {
+    "node": 1,
+    "sameTypeCycle": true,
+    "method": "Manual",
+    "manual": {
+      "seedBias": 0.5,
+      "chainOrientationBias": 0.5,
+      "chainGroupCountBias": 0.5,
+      "minimumGroups": 4,
+      "minimumTypes": 5,
+      "maximumTypes": 6
+    },
+    "constructionNodes": 200000,
+    "timeBudgetMilliseconds": 60000
+  },
+  "botVersion": "policy-bots-v1",
+  "complete": true,
+  "countPerSize": 50,
+  "trialsPerPolicy": 16,
+  "botSourceHash": "3a7bbebe30a08f7d43a5a7bbedb01903e50653ff6169dd9cd5f8842cf352613c",
+  "boards": [
+    {
+      "id": "generated-3e1034efdbefbb74cb86a0dd",
+      "seed": 10000,
+      "size": 5,
+      "snapshotHash": "058989cc4df5e411e01f3e0ac183b9ff746261b1fd56d7b474e06cd9fdb66d08",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 10,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1
+        }
+      }
+    },
+    {
+      "id": "generated-7539ca99470847a22c40f9b1",
+      "seed": 10001,
+      "size": 5,
+      "snapshotHash": "54cd8b4fe3ec04a0a7d983c9aec6a92eeed130cd127ce2ca34bcee4f86f708d4",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.8125
+        },
+        "rare_type": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 4.25
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1
+        }
+      }
+    },
+    {
+      "id": "generated-b1748ae8a6804515e2f5a519",
+      "seed": 10002,
+      "size": 5,
+      "snapshotHash": "bdbdec6d9443b308869227870034cc5083c8c1fc792b13fce492ab684a15df50",
+      "fillRate": 0.96,
+      "types": 5,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.125
+        },
+        "lookahead_2": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 1.5625
+        },
+        "lookahead_4": {
+          "wins": 14,
+          "trials": 16,
+          "successRate": 0.875,
+          "meanRemaining": 0.3125
+        }
+      }
+    },
+    {
+      "id": "generated-5d864b3e4f6827aee6353b33",
+      "seed": 10003,
+      "size": 5,
+      "snapshotHash": "e3eb515a716d71aa5efba46708922a295c67334584877cfb82b53c46a90709f1",
+      "fillRate": 0.92,
+      "types": 5,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.125
+        },
+        "lookahead_2": {
+          "wins": 9,
+          "trials": 16,
+          "successRate": 0.5625,
+          "meanRemaining": 0.4375
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-c35578cfae12eca661bec78b",
+      "seed": 10004,
+      "size": 5,
+      "snapshotHash": "892957014b89e9f8a3a777e022ef728b6cbb3d6dacb0d1da2c1f621ebbdf2b3d",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.5625
+        },
+        "rare_type": {
+          "wins": 7,
+          "trials": 16,
+          "successRate": 0.4375,
+          "meanRemaining": 3.0625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.875
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1
+        }
+      }
+    },
+    {
+      "id": "generated-12be307157df61a6389ba066",
+      "seed": 10005,
+      "size": 5,
+      "snapshotHash": "0f2a8e96e2b3f3dafbb97657e7c22519ef5662d99038ef9f9ae8d25e17f18436",
+      "fillRate": 0.96,
+      "types": 5,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.75
+        },
+        "lookahead_2": {
+          "wins": 5,
+          "trials": 16,
+          "successRate": 0.3125,
+          "meanRemaining": 0.9375
+        },
+        "lookahead_4": {
+          "wins": 8,
+          "trials": 16,
+          "successRate": 0.5,
+          "meanRemaining": 0.5
+        }
+      }
+    },
+    {
+      "id": "generated-2ec3c8c8de39c647bcad86d5",
+      "seed": 10006,
+      "size": 5,
+      "snapshotHash": "5b1c66745ec0c675fd274c3653545ee9eca89f6f33c19bdb2d6492fec6eba6da",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.375
+        },
+        "lookahead_2": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-39493c0b3468c2008b7f3c70",
+      "seed": 10007,
+      "size": 5,
+      "snapshotHash": "f3c4f2fc9146fdb48fbd1fa84e31121fee6a75416b9455e903ee0c9f4e9dcb7b",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.8125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4
+        },
+        "lookahead_2": {
+          "wins": 4,
+          "trials": 16,
+          "successRate": 0.25,
+          "meanRemaining": 2.25
+        },
+        "lookahead_4": {
+          "wins": 8,
+          "trials": 16,
+          "successRate": 0.5,
+          "meanRemaining": 1.5
+        }
+      }
+    },
+    {
+      "id": "generated-42667096f64e53732073eae8",
+      "seed": 10008,
+      "size": 5,
+      "snapshotHash": "c82cc800bc8a1cff4a52a1a7bee4d8e8972243a425dd0e46c68f61c7fdce813e",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.4375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.625
+        },
+        "lookahead_2": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-47498ef910e750730e5c7187",
+      "seed": 10009,
+      "size": 5,
+      "snapshotHash": "1abdf2c976738e9ac7f3764a8c978c7646310d2bf5cb0118385821324ee156d4",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.1875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 2.125
+        },
+        "lookahead_4": {
+          "wins": 11,
+          "trials": 16,
+          "successRate": 0.6875,
+          "meanRemaining": 0.625
+        }
+      }
+    },
+    {
+      "id": "generated-bf059d064f99391ef7351e0c",
+      "seed": 10010,
+      "size": 5,
+      "snapshotHash": "db85661bf0801e399093812715cd9e46e253fd8a1f34e0df67297243a6f8ac44",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7
+        },
+        "rare_type": {
+          "wins": 8,
+          "trials": 16,
+          "successRate": 0.5,
+          "meanRemaining": 0.6875
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 4.625
+        },
+        "lookahead_4": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 2.75
+        }
+      }
+    },
+    {
+      "id": "generated-b4f23b5bf71266f1488c4e18",
+      "seed": 10011,
+      "size": 5,
+      "snapshotHash": "74d1384b0a99e812a8d1fecbb756e83f6e27ddd54271a57c3776ad62c009d0f2",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 12,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.75
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.5
+        },
+        "lookahead_4": {
+          "wins": 7,
+          "trials": 16,
+          "successRate": 0.4375,
+          "meanRemaining": 0.5625
+        }
+      }
+    },
+    {
+      "id": "generated-7f2bb1577d4f9d4261db675a",
+      "seed": 10012,
+      "size": 5,
+      "snapshotHash": "23bdeb59504d06975281b990c6a069f60c2383f0fec0824dd59a99c0699bed01",
+      "fillRate": 0.96,
+      "types": 5,
+      "certificateCuts": 10,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.5625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.375
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.6875
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 1.0625
+        }
+      }
+    },
+    {
+      "id": "generated-cf4b69eca58f947cf6282953",
+      "seed": 10013,
+      "size": 5,
+      "snapshotHash": "702f18afacbc361c912c2878c8b3913783a3570d719779abb700a1d86e818809",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 12,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.375
+        },
+        "lookahead_2": {
+          "wins": 5,
+          "trials": 16,
+          "successRate": 0.3125,
+          "meanRemaining": 0.6875
+        },
+        "lookahead_4": {
+          "wins": 6,
+          "trials": 16,
+          "successRate": 0.375,
+          "meanRemaining": 0.625
+        }
+      }
+    },
+    {
+      "id": "generated-3eb54b0387a799895a931a90",
+      "seed": 10014,
+      "size": 5,
+      "snapshotHash": "9181d6260c154fad152cce3f9b3b86b46eb3b59f63735aed77727e4bb5778d6a",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 12,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.5
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.5
+        },
+        "lookahead_2": {
+          "wins": 10,
+          "trials": 16,
+          "successRate": 0.625,
+          "meanRemaining": 1.875
+        },
+        "lookahead_4": {
+          "wins": 13,
+          "trials": 16,
+          "successRate": 0.8125,
+          "meanRemaining": 0.1875
+        }
+      }
+    },
+    {
+      "id": "generated-0540f1a3eb158f1747c0072d",
+      "seed": 10015,
+      "size": 5,
+      "snapshotHash": "3c0355738d45a30ffe492f1df6ce114aad08476f6c2b79eba5a00cc0c9ba4c51",
+      "fillRate": 0.96,
+      "types": 5,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.8125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.375
+        },
+        "lookahead_2": {
+          "wins": 11,
+          "trials": 16,
+          "successRate": 0.6875,
+          "meanRemaining": 2.0625
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-1e89baeec28a7283ca14732e",
+      "seed": 10016,
+      "size": 5,
+      "snapshotHash": "20c9eb063f40fa4478ca12510fe3285bb6db403a5c1b984a828b1a34aa97fb43",
+      "fillRate": 0.96,
+      "types": 5,
+      "certificateCuts": 10,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.4375
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.1875
+        }
+      }
+    },
+    {
+      "id": "generated-37efa2ed906f32dcf7c500f6",
+      "seed": 10017,
+      "size": 5,
+      "snapshotHash": "44aaf4dff7877a03ce5c2940d6311d2a67eeefcc11c3424105961095f05993e8",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 12,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.5
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.8125
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1
+        }
+      }
+    },
+    {
+      "id": "generated-e8b71635377fb469d5c06ce1",
+      "seed": 10018,
+      "size": 5,
+      "snapshotHash": "deb3ed95b2602c7add3899a8c4d794f61b357280b814f2f307aec677efd0a234",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 10,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.0625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.625
+        },
+        "lookahead_2": {
+          "wins": 14,
+          "trials": 16,
+          "successRate": 0.875,
+          "meanRemaining": 1.5
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-939b16c7c7af05912a88d47f",
+      "seed": 10019,
+      "size": 5,
+      "snapshotHash": "e36c0d1b342c1852a2007091d89e2e27b9d09b86db523e9e7dbf7b63d7cc4a24",
+      "fillRate": 0.92,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 10.1875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.125
+        },
+        "lookahead_2": {
+          "wins": 9,
+          "trials": 16,
+          "successRate": 0.5625,
+          "meanRemaining": 7.4375
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-160449c3867c233d1c61e2c2",
+      "seed": 10020,
+      "size": 5,
+      "snapshotHash": "c37a179f47deb4ec0771f2d91b1d40253aca40c898818acbfff29163bc0472f4",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 12,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.5
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.875
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 0.9375
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 0.9375
+        }
+      }
+    },
+    {
+      "id": "generated-4b44606df519266fdc088e11",
+      "seed": 10021,
+      "size": 5,
+      "snapshotHash": "89958da0a7d57659242b554f674730b0bcc11845d237d3bc68632b63d95a72dc",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 10,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.4375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2
+        },
+        "lookahead_2": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 1
+        },
+        "lookahead_4": {
+          "wins": 5,
+          "trials": 16,
+          "successRate": 0.3125,
+          "meanRemaining": 0.75
+        }
+      }
+    },
+    {
+      "id": "generated-001ca902e5c395a56bbfe919",
+      "seed": 10022,
+      "size": 5,
+      "snapshotHash": "534b44a78b757d2930e9386ffe9ce365c2b0616615b85bef92a5fdf0955d454c",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.8125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.1875
+        },
+        "lookahead_2": {
+          "wins": 15,
+          "trials": 16,
+          "successRate": 0.9375,
+          "meanRemaining": 0.5625
+        },
+        "lookahead_4": {
+          "wins": 15,
+          "trials": 16,
+          "successRate": 0.9375,
+          "meanRemaining": 0.5625
+        }
+      }
+    },
+    {
+      "id": "generated-06627c60c352a216ceb6061c",
+      "seed": 10023,
+      "size": 5,
+      "snapshotHash": "36cdeacd1181925defb9cd94385ba86643f398b9643b5cde29dbb7d5a802ce4f",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.25
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.1875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.9375
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 2.125
+        }
+      }
+    },
+    {
+      "id": "generated-3a828ebab34caad4cb42ab89",
+      "seed": 10024,
+      "size": 5,
+      "snapshotHash": "4cde498ae235a6e9a390f5cbfe5cd033a05ae27d6457b5226b462e1149ec84bf",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 12,
+      "policies": {
+        "random": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 1.625
+        },
+        "rare_type": {
+          "wins": 11,
+          "trials": 16,
+          "successRate": 0.6875,
+          "meanRemaining": 0.3125
+        },
+        "lookahead_2": {
+          "wins": 12,
+          "trials": 16,
+          "successRate": 0.75,
+          "meanRemaining": 0.25
+        },
+        "lookahead_4": {
+          "wins": 13,
+          "trials": 16,
+          "successRate": 0.8125,
+          "meanRemaining": 0.1875
+        }
+      }
+    },
+    {
+      "id": "generated-7cac2dd4ae5b8ecc5a69e500",
+      "seed": 10025,
+      "size": 5,
+      "snapshotHash": "6527e846e96dc5e322e6fdc1d7a9578f7408f65668959f31a840c8c3f24e4183",
+      "fillRate": 0.96,
+      "types": 5,
+      "certificateCuts": 10,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.625
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 1.5
+        }
+      }
+    },
+    {
+      "id": "generated-19de5a32be1b800464509a52",
+      "seed": 10026,
+      "size": 5,
+      "snapshotHash": "5762aa52737852d9b56f18a9788ac3af3a1b5457ab2cc5333052557d9dd2e5aa",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 5.375
+        },
+        "rare_type": {
+          "wins": 11,
+          "trials": 16,
+          "successRate": 0.6875,
+          "meanRemaining": 0.4375
+        },
+        "lookahead_2": {
+          "wins": 13,
+          "trials": 16,
+          "successRate": 0.8125,
+          "meanRemaining": 0.1875
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-8dc1e37daf4431ba189c7107",
+      "seed": 10027,
+      "size": 5,
+      "snapshotHash": "d9e2b0def0bc3feba6035e3d0d2a89c76652967255c3ebac1be997bbb3ba5926",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.75
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.875
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 2.4375
+        },
+        "lookahead_4": {
+          "wins": 8,
+          "trials": 16,
+          "successRate": 0.5,
+          "meanRemaining": 1.625
+        }
+      }
+    },
+    {
+      "id": "generated-fbb6eee3100bad6c37b523e9",
+      "seed": 10028,
+      "size": 5,
+      "snapshotHash": "edd346082f107a87c85d4e90f348a715df89875a5c669c895cd9258cba2c161c",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7
+        },
+        "lookahead_2": {
+          "wins": 2,
+          "trials": 16,
+          "successRate": 0.125,
+          "meanRemaining": 1.5
+        },
+        "lookahead_4": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 0.8125
+        }
+      }
+    },
+    {
+      "id": "generated-6fc58400ecbba771cf962ee7",
+      "seed": 10029,
+      "size": 5,
+      "snapshotHash": "78fd5d4004ab8b9e1813091a38b8f146f96e694097bd5ade4d78a75ed3847c6e",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 10,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.1875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11
+        },
+        "lookahead_2": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-1ba8e0e5551c1dce416311a8",
+      "seed": 10030,
+      "size": 5,
+      "snapshotHash": "046e4cd137489c02448ece79a0419c7ac55b2ff9a86de69ac2c9d33f9546c2c8",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.8125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4
+        },
+        "lookahead_2": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-8cd0ec4c77131ec5783ab38e",
+      "seed": 10031,
+      "size": 5,
+      "snapshotHash": "1b52386672a927db13b45cb0ff80030f9e30141d413d49bac50240dfc9342f4d",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 2.4375
+        },
+        "lookahead_4": {
+          "wins": 5,
+          "trials": 16,
+          "successRate": 0.3125,
+          "meanRemaining": 1.3125
+        }
+      }
+    },
+    {
+      "id": "generated-d0ae0dd8dff5002967bf37e0",
+      "seed": 10032,
+      "size": 5,
+      "snapshotHash": "64e316f589fd7661d607bf08cfd6fece1e2b3ac9f30da6b05b5477fb3c4fe124",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.9375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1
+        },
+        "lookahead_2": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-edd13828c3282979590f7543",
+      "seed": 10033,
+      "size": 5,
+      "snapshotHash": "ecf4e9f83bc9bbd34f540706ebdac80fc2d439ff2816b051eae926a1e8825094",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 10,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.0625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1
+        },
+        "lookahead_2": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 5.5625
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-b8210f02ad4bcfae72ccb10d",
+      "seed": 10034,
+      "size": 5,
+      "snapshotHash": "d60b7e5b70c82b90a615a44f45b4a825f8192621c88aa29311a4a846669d9295",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 4,
+          "trials": 16,
+          "successRate": 0.25,
+          "meanRemaining": 2.9375
+        },
+        "rare_type": {
+          "wins": 7,
+          "trials": 16,
+          "successRate": 0.4375,
+          "meanRemaining": 2.9375
+        },
+        "lookahead_2": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-a646d51c635eb874641161f8",
+      "seed": 10035,
+      "size": 5,
+      "snapshotHash": "f88631d1792e2ceac8790ed8aced586ff45292fcfead6ec8c13da1c5056d6f97",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6
+        },
+        "lookahead_2": {
+          "wins": 7,
+          "trials": 16,
+          "successRate": 0.4375,
+          "meanRemaining": 1.3125
+        },
+        "lookahead_4": {
+          "wins": 6,
+          "trials": 16,
+          "successRate": 0.375,
+          "meanRemaining": 1
+        }
+      }
+    },
+    {
+      "id": "generated-1030ce4d46159cd2b1d4fbe4",
+      "seed": 10036,
+      "size": 5,
+      "snapshotHash": "4d27f4d73b8f216e8cc5cd815dce5ce80dc4bf5fd5a5f937c23464fc8ca04478",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.25
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.625
+        },
+        "lookahead_2": {
+          "wins": 4,
+          "trials": 16,
+          "successRate": 0.25,
+          "meanRemaining": 0.75
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-9f93c2987d87ac9d75625338",
+      "seed": 10037,
+      "size": 5,
+      "snapshotHash": "b3120aa05178b3decb638807bc389be75bc8ebee7710093457dd0df2c7e47580",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.8125
+        },
+        "rare_type": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1
+        },
+        "lookahead_4": {
+          "wins": 5,
+          "trials": 16,
+          "successRate": 0.3125,
+          "meanRemaining": 0.6875
+        }
+      }
+    },
+    {
+      "id": "generated-cf740ed6fa1e159c72b05c1b",
+      "seed": 10038,
+      "size": 5,
+      "snapshotHash": "ae1789d88b622c2115d22daf14abf5abfe5c4dc9cd652e8ecd5897183d355b85",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.25
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5
+        },
+        "lookahead_2": {
+          "wins": 8,
+          "trials": 16,
+          "successRate": 0.5,
+          "meanRemaining": 0.5
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-7f115edf2e29224d30e30b95",
+      "seed": 10039,
+      "size": 5,
+      "snapshotHash": "fd877f8982fd623d900f8da8e5bd1678e2b1a2aacf45784449f0490f7d06ca8e",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.5625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.125
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 4.4375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.4375
+        }
+      }
+    },
+    {
+      "id": "generated-c9b35aaf392432a53ed8f42c",
+      "seed": 10040,
+      "size": 5,
+      "snapshotHash": "f3d0ea036fa0e3169c1d01059e0d30361c6feca7a2bf4f768bd1dae138cf33c6",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 12,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.5
+        },
+        "rare_type": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 2.8125
+        },
+        "lookahead_2": {
+          "wins": 9,
+          "trials": 16,
+          "successRate": 0.5625,
+          "meanRemaining": 0.6875
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-5e955dfa3009075cd19df7b9",
+      "seed": 10041,
+      "size": 5,
+      "snapshotHash": "786db4157f27ce3c7b9cd39f50667f2fbdb2fb4f539ba18fc2616ffab07f714b",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 10,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.4375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.3125
+        },
+        "lookahead_4": {
+          "wins": 6,
+          "trials": 16,
+          "successRate": 0.375,
+          "meanRemaining": 0.8125
+        }
+      }
+    },
+    {
+      "id": "generated-8c1003d04771b545b87de4a1",
+      "seed": 10042,
+      "size": 5,
+      "snapshotHash": "bc126d18c9e4cc16cbf80efbfba9ec534a6a918d43544452ef5a344543cac493",
+      "fillRate": 0.92,
+      "types": 6,
+      "certificateCuts": 10,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.4375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5
+        },
+        "lookahead_2": {
+          "wins": 15,
+          "trials": 16,
+          "successRate": 0.9375,
+          "meanRemaining": 0.6875
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-bcc3cec5f464015559e2a0ae",
+      "seed": 10043,
+      "size": 5,
+      "snapshotHash": "5f68fcf60004ca7f3001cbc6dc1b142d1a0d8f751874abdc0ddff9dec3ee400d",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.125
+        },
+        "rare_type": {
+          "wins": 13,
+          "trials": 16,
+          "successRate": 0.8125,
+          "meanRemaining": 0.875
+        },
+        "lookahead_2": {
+          "wins": 4,
+          "trials": 16,
+          "successRate": 0.25,
+          "meanRemaining": 0.75
+        },
+        "lookahead_4": {
+          "wins": 8,
+          "trials": 16,
+          "successRate": 0.5,
+          "meanRemaining": 0.5
+        }
+      }
+    },
+    {
+      "id": "generated-e2aaa3ef1e63c0674d624c7f",
+      "seed": 10044,
+      "size": 5,
+      "snapshotHash": "4bda8f3445a8a20e70478dc6b34bec95c9cd7250306942b7c548f33ff7b31e9d",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 2
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.625
+        },
+        "lookahead_2": {
+          "wins": 7,
+          "trials": 16,
+          "successRate": 0.4375,
+          "meanRemaining": 0.5625
+        },
+        "lookahead_4": {
+          "wins": 13,
+          "trials": 16,
+          "successRate": 0.8125,
+          "meanRemaining": 0.1875
+        }
+      }
+    },
+    {
+      "id": "generated-7b069c09a6a907befa8fd4e7",
+      "seed": 10045,
+      "size": 5,
+      "snapshotHash": "cebce438530872ddbb8cd7cbed5043156e9f30fbcd2d5ce357d0a55ae318a980",
+      "fillRate": 0.96,
+      "types": 5,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.75
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.5
+        },
+        "lookahead_2": {
+          "wins": 6,
+          "trials": 16,
+          "successRate": 0.375,
+          "meanRemaining": 3.6875
+        },
+        "lookahead_4": {
+          "wins": 9,
+          "trials": 16,
+          "successRate": 0.5625,
+          "meanRemaining": 3.25
+        }
+      }
+    },
+    {
+      "id": "generated-12d66f800a665d76285f21f7",
+      "seed": 10046,
+      "size": 5,
+      "snapshotHash": "8febed5115ed7c557dc8420797a1f4c3924633a2e060e8ac734c87f8f51e1221",
+      "fillRate": 1.0,
+      "types": 5,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.25
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.875
+        },
+        "lookahead_4": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 3.8125
+        }
+      }
+    },
+    {
+      "id": "generated-c353fa3f27347f0005ea2f99",
+      "seed": 10047,
+      "size": 5,
+      "snapshotHash": "e3529070db04b8baff7a4faaff32652e0e6efc48852f2afbad1daabefeceaece",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 3.4375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.625
+        },
+        "lookahead_2": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-822f5fe3e34fc39ad3abcef2",
+      "seed": 10048,
+      "size": 5,
+      "snapshotHash": "23660634d861947013c433fe1fb85730af256a2c1b19baf4c04da8b759cdb64d",
+      "fillRate": 0.96,
+      "types": 6,
+      "certificateCuts": 11,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.3125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 0.9375
+        },
+        "lookahead_4": {
+          "wins": 6,
+          "trials": 16,
+          "successRate": 0.375,
+          "meanRemaining": 0.625
+        }
+      }
+    },
+    {
+      "id": "generated-0c476938980b11da5a236e5b",
+      "seed": 10049,
+      "size": 5,
+      "snapshotHash": "2bede6932bc0df59f082aaa4c2ec979eafb188695b2f85771846939d7dd2ce0c",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 12,
+      "policies": {
+        "random": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 1.0625
+        },
+        "rare_type": {
+          "wins": 5,
+          "trials": 16,
+          "successRate": 0.3125,
+          "meanRemaining": 1.3125
+        },
+        "lookahead_2": {
+          "wins": 5,
+          "trials": 16,
+          "successRate": 0.3125,
+          "meanRemaining": 1
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2
+        }
+      }
+    },
+    {
+      "id": "generated-9d5a187288ba6bb8d6cab13d",
+      "seed": 10000,
+      "size": 6,
+      "snapshotHash": "2a4e23a509fc90b1b0d0e495cc82abffe1426ecd4aa0b2cac0519671774129bd",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.4375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.8125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.8125
+        }
+      }
+    },
+    {
+      "id": "generated-02e7a6682b15d9394bb94558",
+      "seed": 10001,
+      "size": 6,
+      "snapshotHash": "b317dd4565d0aaa66781c5c8bb0319cb333805197c22d7d1799d08ac4608c55e",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 17,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.5625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.375
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.375
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 2.5
+        }
+      }
+    },
+    {
+      "id": "generated-8242db50845c628160ba5efc",
+      "seed": 10002,
+      "size": 6,
+      "snapshotHash": "5815ec5cbb1ef78a3c6e5ab6490f868878b19d045e681b9dacb1a73c20fff357",
+      "fillRate": 0.9166666666666666,
+      "types": 6,
+      "certificateCuts": 15,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.75
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.5625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.0625
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 7.9375
+        }
+      }
+    },
+    {
+      "id": "generated-5207df107536732554d34ffe",
+      "seed": 10003,
+      "size": 6,
+      "snapshotHash": "795f43ab095e7c871e329495d49c774c8984c29fda4ee178df57e039d26e0839",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.4375
+        },
+        "lookahead_2": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 1.6875
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 1.9375
+        }
+      }
+    },
+    {
+      "id": "generated-a5b4d3335594aac2130861ab",
+      "seed": 10004,
+      "size": 6,
+      "snapshotHash": "da69e75e3d9fd7b8fb0673a8ba4578d4e70b2c79e51255894fbb4e2dc11ade17",
+      "fillRate": 0.9444444444444444,
+      "types": 6,
+      "certificateCuts": 15,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.25
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.25
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.75
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.8125
+        }
+      }
+    },
+    {
+      "id": "generated-aaa119e74a0c28f87420113b",
+      "seed": 10005,
+      "size": 6,
+      "snapshotHash": "a5c1a4f40b581c7e12352e69776efa906fe68e9eaa9f3cfedd41f5c74360987c",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.5
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.125
+        },
+        "lookahead_2": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 2.6875
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 0.9375
+        }
+      }
+    },
+    {
+      "id": "generated-ad7f9f71140cab3d0296cbc4",
+      "seed": 10006,
+      "size": 6,
+      "snapshotHash": "2e18059877fa8e3084f730fc23fa903a5b50a90247d174fc3260518bc415b042",
+      "fillRate": 0.9722222222222222,
+      "types": 5,
+      "certificateCuts": 17,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 29
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 29
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 29
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.1875
+        }
+      }
+    },
+    {
+      "id": "generated-2781630308ff870bf8bae74a",
+      "seed": 10007,
+      "size": 6,
+      "snapshotHash": "6091a2476dbe1cc2534afad7d920119d039a696aea241ea39ff698e0bf49d35b",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 17,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.75
+        },
+        "lookahead_4": {
+          "wins": 5,
+          "trials": 16,
+          "successRate": 0.3125,
+          "meanRemaining": 7.6875
+        }
+      }
+    },
+    {
+      "id": "generated-1fe6c0d8d09b4109a79e94ed",
+      "seed": 10008,
+      "size": 6,
+      "snapshotHash": "f3ed1cdd572cfbcbf687f7750ae2f4bc9cde7ad479ffa6edd0668260613fd265",
+      "fillRate": 0.8888888888888888,
+      "types": 5,
+      "certificateCuts": 15,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.4375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.125
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 6.9375
+        }
+      }
+    },
+    {
+      "id": "generated-aaabe7444561f3b16ccfc367",
+      "seed": 10009,
+      "size": 6,
+      "snapshotHash": "a150acce9afa25bafe70c27a695344ce760ac47d7d6636cb6c4c5a0da23864ca",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 15,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.6875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3
+        },
+        "lookahead_4": {
+          "wins": 2,
+          "trials": 16,
+          "successRate": 0.125,
+          "meanRemaining": 2.3125
+        }
+      }
+    },
+    {
+      "id": "generated-ee7cc909f86315c92070df51",
+      "seed": 10010,
+      "size": 6,
+      "snapshotHash": "473f92281b47bb1aa7221870cc2cc4d61ceb8029c816a3cbf3a0b53dd1a0c4d3",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 17,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.8125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.6875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.1875
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.9375
+        }
+      }
+    },
+    {
+      "id": "generated-f540ebbb2a8d1060f6950ea4",
+      "seed": 10011,
+      "size": 6,
+      "snapshotHash": "fd4207e129572c29d03788500c8a2f458b080600c97c94ad42a94d97796deded",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.1875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.75
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.25
+        }
+      }
+    },
+    {
+      "id": "generated-7282ea770961ad31722d187d",
+      "seed": 10012,
+      "size": 6,
+      "snapshotHash": "b5facf9450fe9605efcf189cfb9200ca32fce3ecab09a1f435bd3e28aef805e4",
+      "fillRate": 0.9722222222222222,
+      "types": 5,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.75
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.0625
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.5
+        }
+      }
+    },
+    {
+      "id": "generated-86e8614e5c8be8767b66d503",
+      "seed": 10013,
+      "size": 6,
+      "snapshotHash": "69639c293328dd4e58a1df545288ecbab2c7971faba8511f4928cc406fa30779",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.75
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.625
+        },
+        "lookahead_2": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 7.3125
+        },
+        "lookahead_4": {
+          "wins": 10,
+          "trials": 16,
+          "successRate": 0.625,
+          "meanRemaining": 3.1875
+        }
+      }
+    },
+    {
+      "id": "generated-07e82c85fd7a7ffe9074d97f",
+      "seed": 10014,
+      "size": 6,
+      "snapshotHash": "ac9df09952c384e1c88449b52a8dbef0216138e473850c0533a47b62a3246624",
+      "fillRate": 0.9722222222222222,
+      "types": 5,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.1875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.8125
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.375
+        },
+        "lookahead_4": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 2.625
+        }
+      }
+    },
+    {
+      "id": "generated-efcbed8ee237a1c4bd610a12",
+      "seed": 10015,
+      "size": 6,
+      "snapshotHash": "0f12dd84b9092d80cb86b40f7ab36a42ce9cd410468d515ebabb18eeee5e04f1",
+      "fillRate": 0.9444444444444444,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 16.3125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 15.5
+        },
+        "lookahead_2": {
+          "wins": 8,
+          "trials": 16,
+          "successRate": 0.5,
+          "meanRemaining": 5.625
+        },
+        "lookahead_4": {
+          "wins": 8,
+          "trials": 16,
+          "successRate": 0.5,
+          "meanRemaining": 4.4375
+        }
+      }
+    },
+    {
+      "id": "generated-8bb3463895f7fc8b16b72163",
+      "seed": 10016,
+      "size": 6,
+      "snapshotHash": "ab851070d6c29087b77b0fc95b63c60c99ef514b9d8c5a044e12fd09b86343d6",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.6875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.5
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.5
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.125
+        }
+      }
+    },
+    {
+      "id": "generated-16cc208affa862db691f0daf",
+      "seed": 10017,
+      "size": 6,
+      "snapshotHash": "84767bb3767ecbef44645092c71d5b9ec80c3acef7c73679c1bcf92c6621ab6b",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.5625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.6875
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 2.1875
+        }
+      }
+    },
+    {
+      "id": "generated-5c607f8558722ea50250c2ef",
+      "seed": 10018,
+      "size": 6,
+      "snapshotHash": "11ae367e55e84c4c29a50ba94aefb9accf5edef062835f7108c741efd8052e74",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.0625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.8125
+        },
+        "lookahead_2": {
+          "wins": 2,
+          "trials": 16,
+          "successRate": 0.125,
+          "meanRemaining": 7.375
+        },
+        "lookahead_4": {
+          "wins": 5,
+          "trials": 16,
+          "successRate": 0.3125,
+          "meanRemaining": 5.0625
+        }
+      }
+    },
+    {
+      "id": "generated-94d96b2e57a92a709ddee26b",
+      "seed": 10019,
+      "size": 6,
+      "snapshotHash": "81def4f7dfc1050d90e95e1d9b84647512ab74e7d79c3af4d3338856573ce871",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.8125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.625
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 4.4375
+        },
+        "lookahead_4": {
+          "wins": 9,
+          "trials": 16,
+          "successRate": 0.5625,
+          "meanRemaining": 0.9375
+        }
+      }
+    },
+    {
+      "id": "generated-34295b9091cf59a984c542ef",
+      "seed": 10020,
+      "size": 6,
+      "snapshotHash": "6f76fda7ff07a2b08687a1c1a7960713a754ff39faba5d74a8a018096362e05b",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.3125
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.75
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.0625
+        }
+      }
+    },
+    {
+      "id": "generated-a3d31a2127ece5d748440bb4",
+      "seed": 10021,
+      "size": 6,
+      "snapshotHash": "bab0f5998acd428374d2dbde9004cf12ac11f9fc0abdecf4e22da76abf6d9609",
+      "fillRate": 0.9444444444444444,
+      "types": 5,
+      "certificateCuts": 15,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.5625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.375
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.1875
+        }
+      }
+    },
+    {
+      "id": "generated-997534c3a1d612f8f070fe12",
+      "seed": 10022,
+      "size": 6,
+      "snapshotHash": "8ffd5f8e562d34d72afedc0bfc87d08dc48a4ed5dbb66085783b511899af1b3a",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 17,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.375
+        },
+        "lookahead_2": {
+          "wins": 2,
+          "trials": 16,
+          "successRate": 0.125,
+          "meanRemaining": 5.5
+        },
+        "lookahead_4": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 4.375
+        }
+      }
+    },
+    {
+      "id": "generated-754118dd692c0c6bd1d7dbca",
+      "seed": 10023,
+      "size": 6,
+      "snapshotHash": "4e306a4770b2686fd9701d43348907f00192637704bf80d6eb57dc3d8fd2e9bd",
+      "fillRate": 1.0,
+      "types": 5,
+      "certificateCuts": 17,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 20.5
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 22
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 20.25
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.4375
+        }
+      }
+    },
+    {
+      "id": "generated-d6550f8c205c90339e076805",
+      "seed": 10024,
+      "size": 6,
+      "snapshotHash": "c81286d5b817a296441a5d50ec625aa8ba5e332ed62a1c81043402a1d1d43203",
+      "fillRate": 0.9444444444444444,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.6875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.5
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.875
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2
+        }
+      }
+    },
+    {
+      "id": "generated-3b21962a0fc317aec29366bc",
+      "seed": 10025,
+      "size": 6,
+      "snapshotHash": "7a632306598be9789e685a73a939fb0440a438a31bbe9e6582de88f1eb6d9d31",
+      "fillRate": 0.9722222222222222,
+      "types": 5,
+      "certificateCuts": 15,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.5625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.4375
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 1.6875
+        },
+        "lookahead_4": {
+          "wins": 2,
+          "trials": 16,
+          "successRate": 0.125,
+          "meanRemaining": 1.125
+        }
+      }
+    },
+    {
+      "id": "generated-10146cf2135cb1fe0e22d84e",
+      "seed": 10026,
+      "size": 6,
+      "snapshotHash": "a3deef87a8c530fe5a3b38e93497c28f932391139d9cd6b89fbca8435864bc52",
+      "fillRate": 0.9444444444444444,
+      "types": 5,
+      "certificateCuts": 14,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5
+        },
+        "lookahead_2": {
+          "wins": 7,
+          "trials": 16,
+          "successRate": 0.4375,
+          "meanRemaining": 1.8125
+        },
+        "lookahead_4": {
+          "wins": 9,
+          "trials": 16,
+          "successRate": 0.5625,
+          "meanRemaining": 0.4375
+        }
+      }
+    },
+    {
+      "id": "generated-95ebb127d5d1c2f931496a6a",
+      "seed": 10027,
+      "size": 6,
+      "snapshotHash": "c1e6c5053cbaf9b6b9fcfba01e43affd9f6f031b319bd6fc9cde65be528b54f4",
+      "fillRate": 0.9444444444444444,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.6875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.8125
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.25
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.375
+        }
+      }
+    },
+    {
+      "id": "generated-992c6fdf35c0161dcd2c82fc",
+      "seed": 10028,
+      "size": 6,
+      "snapshotHash": "93ab4e6b94925f9dcd6a10336fdecad5d85fcd42f69351cb09504b5fbcf2e310",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6
+        },
+        "rare_type": {
+          "wins": 10,
+          "trials": 16,
+          "successRate": 0.625,
+          "meanRemaining": 2.0625
+        },
+        "lookahead_2": {
+          "wins": 2,
+          "trials": 16,
+          "successRate": 0.125,
+          "meanRemaining": 1.375
+        },
+        "lookahead_4": {
+          "wins": 11,
+          "trials": 16,
+          "successRate": 0.6875,
+          "meanRemaining": 0.3125
+        }
+      }
+    },
+    {
+      "id": "generated-0f9d6817aeb554a1995b8f5e",
+      "seed": 10029,
+      "size": 6,
+      "snapshotHash": "8cc654f6de65758bf18785aa066196ed665414bf32a82ecf5544434d87e7327f",
+      "fillRate": 0.9444444444444444,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.5
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.25
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.9375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.1875
+        }
+      }
+    },
+    {
+      "id": "generated-62551e98bba5d1c963eabae1",
+      "seed": 10030,
+      "size": 6,
+      "snapshotHash": "90d395674cb7650e4a7ceb827d5e11f39e348f5130aeb9dec0ec78925cb60b4d",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.5
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.3125
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 2.875
+        },
+        "lookahead_4": {
+          "wins": 4,
+          "trials": 16,
+          "successRate": 0.25,
+          "meanRemaining": 2.3125
+        }
+      }
+    },
+    {
+      "id": "generated-77c6626b25bdcb2478ae477d",
+      "seed": 10031,
+      "size": 6,
+      "snapshotHash": "5b1469509e58a7a7bdc83b8dcc0d7a5cc66f95814f85bcdf169e057c9e09d751",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.375
+        },
+        "lookahead_4": {
+          "wins": 2,
+          "trials": 16,
+          "successRate": 0.125,
+          "meanRemaining": 5.25
+        }
+      }
+    },
+    {
+      "id": "generated-674c6aaaa85902d107dd83f9",
+      "seed": 10032,
+      "size": 6,
+      "snapshotHash": "0b6ed51abc30cab18ef3493c2f3d83df1dba3af78446c1105bd2429384531927",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 15,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.3125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.1875
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 2.4375
+        }
+      }
+    },
+    {
+      "id": "generated-281b17f65ed821aae7f89201",
+      "seed": 10033,
+      "size": 6,
+      "snapshotHash": "2f91f69eaff212245ca9ad6626b8451e02fb4c82c19001029d4ffefad6aaf19e",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 17,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.375
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 6.1875
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.0625
+        }
+      }
+    },
+    {
+      "id": "generated-4544d203c63ff31af3b77d15",
+      "seed": 10034,
+      "size": 6,
+      "snapshotHash": "b9c0be22396b256b6799bfe02eefb29bda39efb6b09cde8bf8b59c918c2cef33",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.5
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.6875
+        },
+        "lookahead_2": {
+          "wins": 6,
+          "trials": 16,
+          "successRate": 0.375,
+          "meanRemaining": 1.125
+        },
+        "lookahead_4": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 1.0625
+        }
+      }
+    },
+    {
+      "id": "generated-ad306fdb9c546bcac2135936",
+      "seed": 10035,
+      "size": 6,
+      "snapshotHash": "88cbfd08308e5174d3e30804375267b09a4ec3257efe3e18021a3e598238bf40",
+      "fillRate": 0.9444444444444444,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 17.625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 18.125
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 17.0625
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 14.1875
+        }
+      }
+    },
+    {
+      "id": "generated-35f7bb1280d4a43ed70a5e7c",
+      "seed": 10036,
+      "size": 6,
+      "snapshotHash": "e5f02f210a4d024feaf11b75a8f6e4e7bdb94f944e334927b910fc1f80b003ee",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 15,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.75
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.9375
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.875
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.5625
+        }
+      }
+    },
+    {
+      "id": "generated-f567be050fa43ad5c0f8a56f",
+      "seed": 10037,
+      "size": 6,
+      "snapshotHash": "b3f852ab13d1f3a791a0979bb8850bb0afd4c3014bfdcecf9e4b75d340b46650",
+      "fillRate": 0.9722222222222222,
+      "types": 5,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.75
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10
+        },
+        "lookahead_2": {
+          "wins": 5,
+          "trials": 16,
+          "successRate": 0.3125,
+          "meanRemaining": 2.0625
+        },
+        "lookahead_4": {
+          "wins": 7,
+          "trials": 16,
+          "successRate": 0.4375,
+          "meanRemaining": 0.5625
+        }
+      }
+    },
+    {
+      "id": "generated-ba4292bb38c1b4b5bc32239a",
+      "seed": 10038,
+      "size": 6,
+      "snapshotHash": "9b6cac7a9466fe55398b9fa9a4a1127810d47110ca58766e98434f298396312f",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 17,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.25
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.375
+        }
+      }
+    },
+    {
+      "id": "generated-673a15dfeff402437b161d65",
+      "seed": 10039,
+      "size": 6,
+      "snapshotHash": "45cb6a480fcef10d98917bf3b328003dcc97011b2c86b6ea8ae5e7d37621c9f3",
+      "fillRate": 0.9166666666666666,
+      "types": 5,
+      "certificateCuts": 15,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.75
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.375
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.875
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.625
+        }
+      }
+    },
+    {
+      "id": "generated-eb78980a50659f6b2a5804c0",
+      "seed": 10040,
+      "size": 6,
+      "snapshotHash": "18a39b8f483a3edb4aafc0c12b03947002d119b98655472966497a5180a0b3b7",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.9375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.5
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.8125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.0625
+        }
+      }
+    },
+    {
+      "id": "generated-18df3d772e49b70b83175a56",
+      "seed": 10041,
+      "size": 6,
+      "snapshotHash": "cbb362b09a263a652fe3d8fe82f3ca9257fc7121ca7758b18a7f68adb1a7537f",
+      "fillRate": 0.9444444444444444,
+      "types": 5,
+      "certificateCuts": 15,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.625
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 1.75
+        }
+      }
+    },
+    {
+      "id": "generated-735301d6aa1a492b4cbce36a",
+      "seed": 10042,
+      "size": 6,
+      "snapshotHash": "066cd205a9ce98c601ddb512e739ff9687758e6a9f699daa0f7df9673e33511a",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.6875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.6875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.25
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.375
+        }
+      }
+    },
+    {
+      "id": "generated-a850047e0017ab86fa97e6c1",
+      "seed": 10043,
+      "size": 6,
+      "snapshotHash": "b8b8626925ea3a0f3c3e5e77517aea26adfcfe8452ae7b7120d0edd42d52ebb8",
+      "fillRate": 0.9722222222222222,
+      "types": 5,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.8125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.75
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 7.5
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 5.5625
+        }
+      }
+    },
+    {
+      "id": "generated-320f5e7b9d34df7133405f5e",
+      "seed": 10044,
+      "size": 6,
+      "snapshotHash": "094771763f11aff378ee44a0da898e4d3ba97a07b17f848e2fd0f10a7301c04e",
+      "fillRate": 0.9444444444444444,
+      "types": 6,
+      "certificateCuts": 15,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.6875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.0625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.9375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 1.875
+        }
+      }
+    },
+    {
+      "id": "generated-e09ee203d88f27d619f62c8f",
+      "seed": 10045,
+      "size": 6,
+      "snapshotHash": "69d049a0c6c0773992e34697bee280e165c91765579bb21f6c779c56e8df5217",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.75
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.3125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.875
+        }
+      }
+    },
+    {
+      "id": "generated-2da00e8cf484df5e4180d55b",
+      "seed": 10046,
+      "size": 6,
+      "snapshotHash": "bdf8cc978db3f27ceab5aea36027d0c109dcce8bb923965bda9eff0817bdf3cc",
+      "fillRate": 0.9722222222222222,
+      "types": 5,
+      "certificateCuts": 16,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.4375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.4375
+        }
+      }
+    },
+    {
+      "id": "generated-11aa67173b363e4ac878db65",
+      "seed": 10047,
+      "size": 6,
+      "snapshotHash": "8a653a0ba87e950e85bc30271ba9f0ebd2649f5ad996e91e2ef74cc49ab8da40",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 17,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.5
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 11.8125
+        },
+        "lookahead_4": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 6.375
+        }
+      }
+    },
+    {
+      "id": "generated-b4394e5a6d5b1f19fa7340cb",
+      "seed": 10048,
+      "size": 6,
+      "snapshotHash": "0353d39ca24b0c58ba7b3eb8a8baceb1357bc6e7fd8f5ebd34e91df2a1778597",
+      "fillRate": 0.9722222222222222,
+      "types": 5,
+      "certificateCuts": 17,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.6875
+        },
+        "lookahead_2": {
+          "wins": 2,
+          "trials": 16,
+          "successRate": 0.125,
+          "meanRemaining": 3.8125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.125
+        }
+      }
+    },
+    {
+      "id": "generated-b624c80f50856515b42c78de",
+      "seed": 10049,
+      "size": 6,
+      "snapshotHash": "3d46fc69a174ffd989c3f1411c5646e38698d84e8d7f6720eb471180e851eda2",
+      "fillRate": 0.9722222222222222,
+      "types": 6,
+      "certificateCuts": 15,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.875
+        },
+        "lookahead_2": {
+          "wins": 4,
+          "trials": 16,
+          "successRate": 0.25,
+          "meanRemaining": 2.25
+        },
+        "lookahead_4": {
+          "wins": 8,
+          "trials": 16,
+          "successRate": 0.5,
+          "meanRemaining": 0.5
+        }
+      }
+    },
+    {
+      "id": "generated-72f1005a6572051b0708d464",
+      "seed": 10000,
+      "size": 7,
+      "snapshotHash": "ecf44207d2e111ae337da30d48eebeac258a2a5d22c4364bb0e27cfb839c22b5",
+      "fillRate": 0.9387755102040817,
+      "types": 6,
+      "certificateCuts": 21,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.1875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.625
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.4375
+        }
+      }
+    },
+    {
+      "id": "generated-4197bb0228eaf15f33838da9",
+      "seed": 10001,
+      "size": 7,
+      "snapshotHash": "318c44929400634ec3339953aa04c7400d75c151d0d72a27b0483637a0144cdd",
+      "fillRate": 0.9591836734693877,
+      "types": 6,
+      "certificateCuts": 23,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 18.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 16.6875
+        },
+        "lookahead_2": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 10.8125
+        },
+        "lookahead_4": {
+          "wins": 4,
+          "trials": 16,
+          "successRate": 0.25,
+          "meanRemaining": 8
+        }
+      }
+    },
+    {
+      "id": "generated-dbd1697f2ece13c7582bf164",
+      "seed": 10002,
+      "size": 7,
+      "snapshotHash": "714bbffbf1cb4411e298a1432b132b55975127a99110946f270f6e55493608ca",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 23,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 15.25
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 17
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 8.875
+        },
+        "lookahead_4": {
+          "wins": 2,
+          "trials": 16,
+          "successRate": 0.125,
+          "meanRemaining": 4.75
+        }
+      }
+    },
+    {
+      "id": "generated-966a544603e4fb2d15b89546",
+      "seed": 10003,
+      "size": 7,
+      "snapshotHash": "62a5bb00f5b5a581e7205209fe7466e7bf8ca3de27d9968691aee4f26cafa260",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 21,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.25
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.1875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.75
+        }
+      }
+    },
+    {
+      "id": "generated-601b85ea78b0e3c2a8fb7b41",
+      "seed": 10004,
+      "size": 7,
+      "snapshotHash": "9ed27e9c0baea2c4cf627604b9f3e6718ef4c0f584d9f1a5da034195c94a7ec9",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.6875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 15.9375
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 3.9375
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 5.625
+        }
+      }
+    },
+    {
+      "id": "generated-693fd8d8db07727e32992fbf",
+      "seed": 10005,
+      "size": 7,
+      "snapshotHash": "faab2ac906e42a0c1ea518a3de85b761a045a835b8b281d42af79e877af06d89",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 23,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 14.875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.0625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.5
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.5625
+        }
+      }
+    },
+    {
+      "id": "generated-714dc5ef1afa4ca48198f618",
+      "seed": 10006,
+      "size": 7,
+      "snapshotHash": "bd2a4bc728689597ca1cba5c5274d7d92fd73f52d390201fa7822331f2d7ad4c",
+      "fillRate": 0.9387755102040817,
+      "types": 5,
+      "certificateCuts": 20,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.75
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.4375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.4375
+        }
+      }
+    },
+    {
+      "id": "generated-291ecce8e5ed067f5f439b4f",
+      "seed": 10007,
+      "size": 7,
+      "snapshotHash": "50fe3e02733ac748bd5907084fcd4b69efa4665a84513e114a4b7a016a8205c8",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 23,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.5
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.5625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.8125
+        },
+        "lookahead_4": {
+          "wins": 6,
+          "trials": 16,
+          "successRate": 0.375,
+          "meanRemaining": 1.25
+        }
+      }
+    },
+    {
+      "id": "generated-ea86bd85a590f8a33d862ff4",
+      "seed": 10008,
+      "size": 7,
+      "snapshotHash": "72c340d37e89b8a63aebbb6998f446794ffc0b219edcca6c3da88d6707617912",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 19.4375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 17.625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.9375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.6875
+        }
+      }
+    },
+    {
+      "id": "generated-d8d6ca62d80f2602fd496a95",
+      "seed": 10009,
+      "size": 7,
+      "snapshotHash": "cb5e6f5d297e69d4a75ff3286fd2c8957aa7acf380d2d76df7a296d413ec48ee",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 21,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.25
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.125
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.25
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 0.9375
+        }
+      }
+    },
+    {
+      "id": "generated-b04e744be24a729d0e7aad0b",
+      "seed": 10010,
+      "size": 7,
+      "snapshotHash": "4eb81d2f38209ce59072aef86a4856c578cd05a7ddecc23389a443483348a24a",
+      "fillRate": 0.9591836734693877,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.0625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.25
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.5
+        }
+      }
+    },
+    {
+      "id": "generated-7dc5b0e4e4f8eb57462c5b51",
+      "seed": 10011,
+      "size": 7,
+      "snapshotHash": "534383b6e0122a75e2921b205d597089a47db93205bbad65b37becbc93f86b8d",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.4375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.1875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.4375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.5
+        }
+      }
+    },
+    {
+      "id": "generated-8738f65ef2c65a0ae67a2ff1",
+      "seed": 10012,
+      "size": 7,
+      "snapshotHash": "a0a0fb8cce45eff7796641f88cdcc82d50e0cdcbd4bfbba223cbd5399d4fd7c7",
+      "fillRate": 0.9795918367346939,
+      "types": 5,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.1875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.6875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.625
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.0625
+        }
+      }
+    },
+    {
+      "id": "generated-6c2578ad614da509e21595d0",
+      "seed": 10013,
+      "size": 7,
+      "snapshotHash": "e35e4a21a64901cc2328246c1d36b95758e4aa5b65cdd23e55159e28f5ce5b5d",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.0625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.1875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.9375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.8125
+        }
+      }
+    },
+    {
+      "id": "generated-c56da364d132a41158183bbe",
+      "seed": 10014,
+      "size": 7,
+      "snapshotHash": "7ff531ced150d7bd74aad0c46b4c4bc68308fc7450e6a2ca18797cd7b7724c08",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.8125
+        },
+        "lookahead_2": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 9.875
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.25
+        }
+      }
+    },
+    {
+      "id": "generated-99b8c9c986c0f66d3bcd79cd",
+      "seed": 10015,
+      "size": 7,
+      "snapshotHash": "6bba7fa40bb0717b31ab6fc1eec994de78f0a0afff1133ad4319d9d83af4d4f0",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.6875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.5
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 8.625
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 3.9375
+        }
+      }
+    },
+    {
+      "id": "generated-d84c2a4c36d638e0fbd5f442",
+      "seed": 10016,
+      "size": 7,
+      "snapshotHash": "1fbce13fd258c07371e4d60bb8b42cdd3cc46e9c397606dc695ca7b35cc807ed",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 15.0625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 19.9375
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.25
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.75
+        }
+      }
+    },
+    {
+      "id": "generated-6779b43a12f15ea0ae11d6af",
+      "seed": 10017,
+      "size": 7,
+      "snapshotHash": "dd09357e834f8e781afb9bb992943078414bc29c1949b1d3c8b16e58eed0f9c9",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 23,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 15.3125
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.4375
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 10.5
+        }
+      }
+    },
+    {
+      "id": "generated-9da00955647798c97071eac5",
+      "seed": 10018,
+      "size": 7,
+      "snapshotHash": "fef71d33e724467424b44fbca1f1474f31c7c988d681e561b3799de47717a177",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.75
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.0625
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 6.125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.4375
+        }
+      }
+    },
+    {
+      "id": "generated-fff275eda5e7971e86632e9c",
+      "seed": 10019,
+      "size": 7,
+      "snapshotHash": "cdd3b1caa5a04027a108fafd23f5f5cae7683e52c7fef979f4368f12abed6942",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.6875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.75
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.625
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.0625
+        }
+      }
+    },
+    {
+      "id": "generated-c04695114b31d29a62ba4ac3",
+      "seed": 10020,
+      "size": 7,
+      "snapshotHash": "f0933a3edc63811e016f365b82413b4dae31dce57c9f003d3ddc1e24ca823bb4",
+      "fillRate": 0.9387755102040817,
+      "types": 6,
+      "certificateCuts": 21,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 14.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 14.6875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.875
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.9375
+        }
+      }
+    },
+    {
+      "id": "generated-9ad14b2d1926bae8f538594d",
+      "seed": 10021,
+      "size": 7,
+      "snapshotHash": "e72790198b67454a2724a5f7f19048a35febea1e5d4a0153d726ec8c5a3117ac",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.8125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.75
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.75
+        }
+      }
+    },
+    {
+      "id": "generated-d9596f9a39ac20b098330528",
+      "seed": 10022,
+      "size": 7,
+      "snapshotHash": "cc761af2530fc65b2b4f7c9de4cba139963fe4cc0ac2a8fd708cbfcb803f137c",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.3125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.3125
+        },
+        "lookahead_2": {
+          "wins": 5,
+          "trials": 16,
+          "successRate": 0.3125,
+          "meanRemaining": 5.4375
+        },
+        "lookahead_4": {
+          "wins": 10,
+          "trials": 16,
+          "successRate": 0.625,
+          "meanRemaining": 1
+        }
+      }
+    },
+    {
+      "id": "generated-7fcd0015e851158666abf190",
+      "seed": 10023,
+      "size": 7,
+      "snapshotHash": "cf5b132ae7ee2ce935b6213b250cc87c0e4597ba5af88f263968a3fb3e1dce76",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.25
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.75
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.1875
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.1875
+        }
+      }
+    },
+    {
+      "id": "generated-79ca2a9027932f66965a1e5e",
+      "seed": 10024,
+      "size": 7,
+      "snapshotHash": "dc58174dfecb0be37f03eea25e133a8d753c9b385afc4d087b8faf6fc99d8ced",
+      "fillRate": 0.9387755102040817,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 27.1875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.5
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 16.0625
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.875
+        }
+      }
+    },
+    {
+      "id": "generated-45720827c720dcbc7aaf9353",
+      "seed": 10025,
+      "size": 7,
+      "snapshotHash": "85cbb63540642387ac6e248f8ad94a3fc22b6e89461d8ee24a471c0c965d2ddc",
+      "fillRate": 0.9591836734693877,
+      "types": 5,
+      "certificateCuts": 21,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 14
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.375
+        },
+        "lookahead_4": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 3.5
+        }
+      }
+    },
+    {
+      "id": "generated-57d8f29cb0f32f30660c8587",
+      "seed": 10026,
+      "size": 7,
+      "snapshotHash": "70ba5c2db394326946ffbb6903aa60cbf33b5c2508791fcc788434ea65f6693b",
+      "fillRate": 0.9591836734693877,
+      "types": 5,
+      "certificateCuts": 19,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.5625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.0625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.4375
+        }
+      }
+    },
+    {
+      "id": "generated-59a65abe5f72eb09f18298ef",
+      "seed": 10027,
+      "size": 7,
+      "snapshotHash": "f282769daff852557fbfd2735db57c6f733bf2810e8a0267fef57287bdfb51a1",
+      "fillRate": 0.9387755102040817,
+      "types": 6,
+      "certificateCuts": 21,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.3125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.6875
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.625
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.375
+        }
+      }
+    },
+    {
+      "id": "generated-1160360de45f9d4f137f2816",
+      "seed": 10028,
+      "size": 7,
+      "snapshotHash": "eae441714780bec65a6c0bb9f6a43d6530e2de968be75427ca632e7105a989eb",
+      "fillRate": 0.9591836734693877,
+      "types": 6,
+      "certificateCuts": 23,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 14.4375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.5
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.3125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.5
+        }
+      }
+    },
+    {
+      "id": "generated-a89261b00fe6f943e758d848",
+      "seed": 10029,
+      "size": 7,
+      "snapshotHash": "4649938cbbd2b0e41673780406efceb43a5f6e067531925cff4b379fb1a30641",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 21,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.6875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.3125
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.75
+        }
+      }
+    },
+    {
+      "id": "generated-42d1f4eb07173b0377c5111f",
+      "seed": 10030,
+      "size": 7,
+      "snapshotHash": "4e9d86b1640f4e895d619348b2e9f8d94960faeeb0c4cb326c6a70ea2052cbc9",
+      "fillRate": 0.9591836734693877,
+      "types": 6,
+      "certificateCuts": 21,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.4375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.125
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.5625
+        }
+      }
+    },
+    {
+      "id": "generated-6cee4c402e2f108da4fabec9",
+      "seed": 10031,
+      "size": 7,
+      "snapshotHash": "a37e6db5a4970ab033f576236f37646022124e0fdea868bd218fe1094fca4b1d",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.3125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.5
+        }
+      }
+    },
+    {
+      "id": "generated-3ec2152a0096964154058a65",
+      "seed": 10032,
+      "size": 7,
+      "snapshotHash": "cc966927463cb70238eaf9c1b12d84b64775995930561ce7cc811b2e071e4039",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 18
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 14.5
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.625
+        }
+      }
+    },
+    {
+      "id": "generated-342e002c47e1802e99cc6c19",
+      "seed": 10033,
+      "size": 7,
+      "snapshotHash": "50776058ec0c58157b51cd8c7a60efb52d7c83c03bebcb21fcd3e1464b1f6d98",
+      "fillRate": 0.9591836734693877,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.75
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.5
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.8125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.5625
+        }
+      }
+    },
+    {
+      "id": "generated-51b7112d784aac3403549668",
+      "seed": 10034,
+      "size": 7,
+      "snapshotHash": "17c44bd98bb282cf5e261fecbad6db61829218b8af365440fd5fe91592df1a01",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 23,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 15.375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 14.25
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.5
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12
+        }
+      }
+    },
+    {
+      "id": "generated-03adfd9cae0c4f560793970a",
+      "seed": 10035,
+      "size": 7,
+      "snapshotHash": "3e4ab29e05bd9c272f4db39c29158df7fedef14fb3f081358c2acc039aaf467f",
+      "fillRate": 0.9591836734693877,
+      "types": 6,
+      "certificateCuts": 21,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.75
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.6875
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.4375
+        }
+      }
+    },
+    {
+      "id": "generated-71b315fcc50d37e876a33de7",
+      "seed": 10036,
+      "size": 7,
+      "snapshotHash": "b1d823d7bf0b805ad391244059dbfeee143017901c6e6649b81f5dac5a81b498",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 21,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.3125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.0625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.875
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.75
+        }
+      }
+    },
+    {
+      "id": "generated-e2e93fca552eb9d870868e04",
+      "seed": 10037,
+      "size": 7,
+      "snapshotHash": "ccc453ed09c6142ab6bf28d7df9cc88b33a2267e9684f8dd36475f3d1381836c",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 21,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.0625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.6875
+        },
+        "lookahead_2": {
+          "wins": 6,
+          "trials": 16,
+          "successRate": 0.375,
+          "meanRemaining": 1.5
+        },
+        "lookahead_4": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 2.5625
+        }
+      }
+    },
+    {
+      "id": "generated-dca18097f30da2efba35f527",
+      "seed": 10038,
+      "size": 7,
+      "snapshotHash": "04c1d60f5717d5bb5283e3696e93d911e6365c1452c72bef5c3999517eb6965a",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 24,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 15.1875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 18.5625
+        },
+        "lookahead_2": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 13.0625
+        },
+        "lookahead_4": {
+          "wins": 2,
+          "trials": 16,
+          "successRate": 0.125,
+          "meanRemaining": 8.25
+        }
+      }
+    },
+    {
+      "id": "generated-547cf7b149ded6924f629ff6",
+      "seed": 10039,
+      "size": 7,
+      "snapshotHash": "4eb58cb55fc369ae55a7dc89c2b9877179da8a720c2202e50891bebcd4a505d7",
+      "fillRate": 0.9591836734693877,
+      "types": 5,
+      "certificateCuts": 20,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.25
+        },
+        "lookahead_2": {
+          "wins": 1,
+          "trials": 16,
+          "successRate": 0.0625,
+          "meanRemaining": 5.1875
+        },
+        "lookahead_4": {
+          "wins": 3,
+          "trials": 16,
+          "successRate": 0.1875,
+          "meanRemaining": 3.3125
+        }
+      }
+    },
+    {
+      "id": "generated-aab5f2dd96c982c7bfbb19b4",
+      "seed": 10040,
+      "size": 7,
+      "snapshotHash": "951b498f69591a96d0ea0fbf6e4523badf0185340b54e241c6dc55db576018e9",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.8125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.375
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.9375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.0625
+        }
+      }
+    },
+    {
+      "id": "generated-9b71dfbb46b5ee66b0ab2a22",
+      "seed": 10041,
+      "size": 7,
+      "snapshotHash": "6247071a9d154331bb3e47db0c52d147d5a1346400f14cf7f817a6992743a288",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 14.125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.625
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 10.0625
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.1875
+        }
+      }
+    },
+    {
+      "id": "generated-e74d6b2939c035761cfe38ba",
+      "seed": 10042,
+      "size": 7,
+      "snapshotHash": "f2fb68055c4d25dcba7e00acaf8932bd1db8d4890f0b7e4621b1c80727029fb1",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 7.3125
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.625
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.125
+        }
+      }
+    },
+    {
+      "id": "generated-697daf9577a1a98552ac443d",
+      "seed": 10043,
+      "size": 7,
+      "snapshotHash": "0facbc319bf7deaaeac61e6429da1549b7bd449f0876dc08cd46bcee214f0531",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 23,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.8125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 14.5625
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.375
+        }
+      }
+    },
+    {
+      "id": "generated-249ca53afa322f0a77acaf2f",
+      "seed": 10044,
+      "size": 7,
+      "snapshotHash": "fd3ca3df4cbc74f1f8ab62733bf6442ff8a883587f50b0dd151bc52f31da2d44",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 23,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 20.5625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 21.75
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 13.125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.75
+        }
+      }
+    },
+    {
+      "id": "generated-b27a437add3b4a40af871c3d",
+      "seed": 10045,
+      "size": 7,
+      "snapshotHash": "9b7d7de95b81c782974b4098721aa71716add61bd9e92029e14a1158f7990920",
+      "fillRate": 1.0,
+      "types": 6,
+      "certificateCuts": 23,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.3125
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 8.375
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.75
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.4375
+        }
+      }
+    },
+    {
+      "id": "generated-e38f1c065c1e86800cdd783f",
+      "seed": 10046,
+      "size": 7,
+      "snapshotHash": "fc134d7a02f194d78418c70002051e5a3656b82928a8266c23bb804b6e42bc5f",
+      "fillRate": 0.9795918367346939,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.6875
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.3125
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2.1875
+        }
+      }
+    },
+    {
+      "id": "generated-7b53946dff679bd54a9664ee",
+      "seed": 10047,
+      "size": 7,
+      "snapshotHash": "4fe2e15d44672a3f412bbd2546a24085b2ce1aa29df55036b8f6cfabf6427602",
+      "fillRate": 0.9591836734693877,
+      "types": 6,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 4.375
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 2
+        },
+        "lookahead_2": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        },
+        "lookahead_4": {
+          "wins": 16,
+          "trials": 16,
+          "successRate": 1.0,
+          "meanRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "generated-6b367e0b00f6d0c281989837",
+      "seed": 10048,
+      "size": 7,
+      "snapshotHash": "a8d973a625a91283cf8d1096fa2e24f44288c95ad3f1111057e3e498ee6f00b0",
+      "fillRate": 0.9591836734693877,
+      "types": 5,
+      "certificateCuts": 22,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.25
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 9.3125
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 5.4375
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 3.375
+        }
+      }
+    },
+    {
+      "id": "generated-9917e53204d1e53d439d2c67",
+      "seed": 10049,
+      "size": 7,
+      "snapshotHash": "e986a558a75a54955588d1e0ee62e19540dc96884b5e240e757ecd2c1866704f",
+      "fillRate": 0.9591836734693877,
+      "types": 6,
+      "certificateCuts": 21,
+      "policies": {
+        "random": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 12.5625
+        },
+        "rare_type": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.375
+        },
+        "lookahead_2": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 11.8125
+        },
+        "lookahead_4": {
+          "wins": 0,
+          "trials": 16,
+          "successRate": 0.0,
+          "meanRemaining": 6.6875
+        }
+      }
+    }
+  ],
+  "summary": [
+    {
+      "size": 5,
+      "policy": "random",
+      "boards": 50,
+      "successRate": 0.0125,
+      "conservativeBoardMean95Interval": [
+        0,
+        0.20456455826398418
+      ]
+    },
+    {
+      "size": 5,
+      "policy": "rare_type",
+      "boards": 50,
+      "successRate": 0.11875,
+      "conservativeBoardMean95Interval": [
+        0,
+        0.3108145582639842
+      ]
+    },
+    {
+      "size": 5,
+      "policy": "lookahead_2",
+      "boards": 50,
+      "successRate": 0.37875,
+      "conservativeBoardMean95Interval": [
+        0.1866854417360158,
+        0.5708145582639841
+      ]
+    },
+    {
+      "size": 5,
+      "policy": "lookahead_4",
+      "boards": 50,
+      "successRate": 0.56375,
+      "conservativeBoardMean95Interval": [
+        0.3716854417360158,
+        0.7558145582639841
+      ]
+    },
+    {
+      "size": 6,
+      "policy": "random",
+      "boards": 50,
+      "successRate": 0.0,
+      "conservativeBoardMean95Interval": [
+        0,
+        0.19206455826398416
+      ]
+    },
+    {
+      "size": 6,
+      "policy": "rare_type",
+      "boards": 50,
+      "successRate": 0.0125,
+      "conservativeBoardMean95Interval": [
+        0,
+        0.20456455826398418
+      ]
+    },
+    {
+      "size": 6,
+      "policy": "lookahead_2",
+      "boards": 50,
+      "successRate": 0.06625,
+      "conservativeBoardMean95Interval": [
+        0,
+        0.2583145582639842
+      ]
+    },
+    {
+      "size": 6,
+      "policy": "lookahead_4",
+      "boards": 50,
+      "successRate": 0.13,
+      "conservativeBoardMean95Interval": [
+        0,
+        0.32206455826398417
+      ]
+    },
+    {
+      "size": 7,
+      "policy": "random",
+      "boards": 50,
+      "successRate": 0.0,
+      "conservativeBoardMean95Interval": [
+        0,
+        0.19206455826398416
+      ]
+    },
+    {
+      "size": 7,
+      "policy": "rare_type",
+      "boards": 50,
+      "successRate": 0.0,
+      "conservativeBoardMean95Interval": [
+        0,
+        0.19206455826398416
+      ]
+    },
+    {
+      "size": 7,
+      "policy": "lookahead_2",
+      "boards": 50,
+      "successRate": 0.05125,
+      "conservativeBoardMean95Interval": [
+        0,
+        0.24331455826398415
+      ]
+    },
+    {
+      "size": 7,
+      "policy": "lookahead_4",
+      "boards": 50,
+      "successRate": 0.06375,
+      "conservativeBoardMean95Interval": [
+        0,
+        0.25581455826398414
+      ]
+    }
+  ],
+  "warning": "Policy success is a bot benchmark, not calibrated human difficulty. Shallow beam search can miss a safe path. A bot failure does not mean a board is unsolvable. All recorded certificates clear their boards."
+}

@@ -1,0 +1,380 @@
+{
+  "id": "generated-02e7a6682b15d9394bb94558",
+  "seed": 10001,
+  "size": 6,
+  "cells": [
+    5,
+    1,
+    4,
+    2,
+    5,
+    0,
+    3,
+    4,
+    3,
+    1,
+    3,
+    5,
+    4,
+    2,
+    5,
+    2,
+    4,
+    2,
+    3,
+    1,
+    3,
+    1,
+    3,
+    6,
+    4,
+    2,
+    4,
+    2,
+    6,
+    4,
+    3,
+    3,
+    5,
+    1,
+    4,
+    5
+  ],
+  "snapshotHash": "b317dd4565d0aaa66781c5c8bb0319cb333805197c22d7d1799d08ac4608c55e",
+  "sourceHash": "b13b59d7fd44acbcccc85a8707aa6e13bb08b799f2af83db022180095474420a",
+  "policies": {
+    "largest_first_dfs": {
+      "status": "Solved",
+      "reason": null,
+      "cleared": true,
+      "expanded": 228,
+      "backtracks": 613,
+      "prunedMoves": 552,
+      "peakTrackedStates": 227,
+      "elapsedMilliseconds": 3.616,
+      "cuts": 16,
+      "trace": [
+        {
+          "start": 23,
+          "end": 28,
+          "removed": 2,
+          "choices": 7
+        },
+        {
+          "start": 2,
+          "end": 12,
+          "removed": 3,
+          "choices": 6
+        },
+        {
+          "start": 0,
+          "end": 14,
+          "removed": 2,
+          "choices": 6
+        },
+        {
+          "start": 8,
+          "end": 20,
+          "removed": 2,
+          "choices": 8
+        },
+        {
+          "start": 15,
+          "end": 25,
+          "removed": 2,
+          "choices": 10
+        },
+        {
+          "start": 13,
+          "end": 27,
+          "removed": 2,
+          "choices": 11
+        },
+        {
+          "start": 24,
+          "end": 29,
+          "removed": 3,
+          "choices": 14
+        },
+        {
+          "start": 9,
+          "end": 33,
+          "removed": 3,
+          "choices": 13
+        },
+        {
+          "start": 1,
+          "end": 19,
+          "removed": 2,
+          "choices": 8
+        },
+        {
+          "start": 4,
+          "end": 11,
+          "removed": 2,
+          "choices": 8
+        },
+        {
+          "start": 18,
+          "end": 22,
+          "removed": 2,
+          "choices": 7
+        },
+        {
+          "start": 16,
+          "end": 34,
+          "removed": 2,
+          "choices": 5
+        },
+        {
+          "start": 32,
+          "end": 35,
+          "removed": 2,
+          "choices": 5
+        },
+        {
+          "start": 6,
+          "end": 10,
+          "removed": 2,
+          "choices": 4
+        },
+        {
+          "start": 3,
+          "end": 17,
+          "removed": 2,
+          "choices": 2
+        },
+        {
+          "start": 30,
+          "end": 31,
+          "removed": 2,
+          "choices": 1
+        }
+      ],
+      "nodeLimit": 1000000,
+      "timeLimitSeconds": 30
+    },
+    "constraint_first_dfs": {
+      "status": "Solved",
+      "reason": null,
+      "cleared": true,
+      "expanded": 122,
+      "backtracks": 266,
+      "prunedMoves": 291,
+      "peakTrackedStates": 121,
+      "elapsedMilliseconds": 2.326,
+      "cuts": 16,
+      "trace": [
+        {
+          "start": 23,
+          "end": 28,
+          "removed": 2,
+          "choices": 7
+        },
+        {
+          "start": 4,
+          "end": 11,
+          "removed": 2,
+          "choices": 6
+        },
+        {
+          "start": 2,
+          "end": 12,
+          "removed": 3,
+          "choices": 5
+        },
+        {
+          "start": 0,
+          "end": 14,
+          "removed": 2,
+          "choices": 5
+        },
+        {
+          "start": 8,
+          "end": 20,
+          "removed": 2,
+          "choices": 7
+        },
+        {
+          "start": 15,
+          "end": 25,
+          "removed": 2,
+          "choices": 9
+        },
+        {
+          "start": 13,
+          "end": 27,
+          "removed": 2,
+          "choices": 10
+        },
+        {
+          "start": 24,
+          "end": 29,
+          "removed": 3,
+          "choices": 13
+        },
+        {
+          "start": 1,
+          "end": 19,
+          "removed": 2,
+          "choices": 12
+        },
+        {
+          "start": 9,
+          "end": 33,
+          "removed": 3,
+          "choices": 8
+        },
+        {
+          "start": 18,
+          "end": 22,
+          "removed": 2,
+          "choices": 7
+        },
+        {
+          "start": 16,
+          "end": 34,
+          "removed": 2,
+          "choices": 5
+        },
+        {
+          "start": 32,
+          "end": 35,
+          "removed": 2,
+          "choices": 5
+        },
+        {
+          "start": 6,
+          "end": 10,
+          "removed": 2,
+          "choices": 4
+        },
+        {
+          "start": 3,
+          "end": 17,
+          "removed": 2,
+          "choices": 2
+        },
+        {
+          "start": 30,
+          "end": 31,
+          "removed": 2,
+          "choices": 1
+        }
+      ],
+      "nodeLimit": 1000000,
+      "timeLimitSeconds": 30
+    },
+    "best_first": {
+      "status": "Solved",
+      "reason": null,
+      "cleared": true,
+      "expanded": 228,
+      "backtracks": 0,
+      "prunedMoves": 552,
+      "peakTrackedStates": 308,
+      "elapsedMilliseconds": 3.36,
+      "cuts": 16,
+      "trace": [
+        {
+          "start": 23,
+          "end": 28,
+          "removed": 2,
+          "choices": 7
+        },
+        {
+          "start": 2,
+          "end": 12,
+          "removed": 3,
+          "choices": 6
+        },
+        {
+          "start": 0,
+          "end": 14,
+          "removed": 2,
+          "choices": 6
+        },
+        {
+          "start": 8,
+          "end": 20,
+          "removed": 2,
+          "choices": 8
+        },
+        {
+          "start": 15,
+          "end": 25,
+          "removed": 2,
+          "choices": 10
+        },
+        {
+          "start": 13,
+          "end": 27,
+          "removed": 2,
+          "choices": 11
+        },
+        {
+          "start": 24,
+          "end": 29,
+          "removed": 3,
+          "choices": 14
+        },
+        {
+          "start": 9,
+          "end": 33,
+          "removed": 3,
+          "choices": 13
+        },
+        {
+          "start": 1,
+          "end": 19,
+          "removed": 2,
+          "choices": 8
+        },
+        {
+          "start": 4,
+          "end": 11,
+          "removed": 2,
+          "choices": 8
+        },
+        {
+          "start": 18,
+          "end": 22,
+          "removed": 2,
+          "choices": 7
+        },
+        {
+          "start": 16,
+          "end": 34,
+          "removed": 2,
+          "choices": 5
+        },
+        {
+          "start": 32,
+          "end": 35,
+          "removed": 2,
+          "choices": 5
+        },
+        {
+          "start": 6,
+          "end": 10,
+          "removed": 2,
+          "choices": 4
+        },
+        {
+          "start": 3,
+          "end": 17,
+          "removed": 2,
+          "choices": 2
+        },
+        {
+          "start": 30,
+          "end": 31,
+          "removed": 2,
+          "choices": 1
+        }
+      ],
+      "nodeLimit": 1000000,
+      "timeLimitSeconds": 30
+    }
+  }
+}

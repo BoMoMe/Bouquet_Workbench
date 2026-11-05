@@ -1,0 +1,304 @@
+{
+  "rows": [
+    {
+      "trial": 1,
+      "counts": [
+        4,
+        7,
+        7,
+        7,
+        9
+      ],
+      "types": 5,
+      "cv": 0.23529411764705885,
+      "first": 33.439,
+      "openingCuts": 11,
+      "seconds": 371.87899999999905,
+      "rating": 8,
+      "pausedTimeLeakMs": 0,
+      "assisted": true,
+      "events": {
+        "start": 1,
+        "cut": 25,
+        "undo": 1,
+        "superUndoRequested": 3,
+        "superUndo": 3,
+        "wrongMove": 2,
+        "clear": 1,
+        "rate": 1
+      },
+      "last3Under2": false
+    },
+    {
+      "trial": 2,
+      "counts": [
+        4,
+        5,
+        6,
+        6,
+        6,
+        7
+      ],
+      "types": 6,
+      "cv": 0.16637806616154058,
+      "first": 43.48,
+      "openingCuts": 5,
+      "seconds": 708.461200000002,
+      "rating": 8,
+      "pausedTimeLeakMs": 0,
+      "assisted": true,
+      "events": {
+        "start": 1,
+        "wrongMove": 9,
+        "cut": 21,
+        "superUndoRequested": 2,
+        "superUndo": 2,
+        "pause": 3,
+        "resume": 3,
+        "hintRequested": 1,
+        "hint": 1,
+        "clear": 1,
+        "rate": 1
+      },
+      "last3Under2": true
+    },
+    {
+      "trial": 3,
+      "counts": [
+        2,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7
+      ],
+      "types": 7,
+      "cv": 0.30237157840738177,
+      "first": 43.685,
+      "openingCuts": 5,
+      "seconds": 142.15269999999924,
+      "rating": 7,
+      "pausedTimeLeakMs": 0,
+      "assisted": false,
+      "events": {
+        "start": 1,
+        "cut": 16,
+        "superUndoRequested": 1,
+        "superUndoNotNeeded": 1,
+        "clear": 1,
+        "rate": 1
+      },
+      "last3Under2": true
+    },
+    {
+      "trial": 4,
+      "counts": [
+        4,
+        4,
+        4,
+        5,
+        5,
+        6,
+        7
+      ],
+      "types": 7,
+      "cv": 0.2138089935299395,
+      "first": 16.117,
+      "openingCuts": 3,
+      "seconds": 244.21290000000224,
+      "rating": 7,
+      "pausedTimeLeakMs": 0,
+      "assisted": true,
+      "events": {
+        "start": 1,
+        "cut": 21,
+        "pause": 1,
+        "resume": 1,
+        "superUndoRequested": 2,
+        "superUndo": 1,
+        "superUndoNotNeeded": 1,
+        "clear": 1,
+        "rate": 1
+      },
+      "last3Under2": true
+    },
+    {
+      "trial": 5,
+      "counts": [
+        2,
+        2,
+        4,
+        4,
+        5,
+        6,
+        6,
+        6
+      ],
+      "types": 8,
+      "cv": 0.3602720060833855,
+      "first": 29.689,
+      "openingCuts": 3,
+      "seconds": 358.49149999999815,
+      "rating": 7,
+      "pausedTimeLeakMs": 0,
+      "assisted": false,
+      "events": {
+        "start": 1,
+        "cut": 18,
+        "pause": 1,
+        "resume": 1,
+        "wrongMove": 13,
+        "superUndoRequested": 1,
+        "superUndoNotNeeded": 1,
+        "undo": 1,
+        "clear": 1,
+        "rate": 1
+      },
+      "last3Under2": true
+    },
+    {
+      "trial": 6,
+      "counts": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        7
+      ],
+      "types": 8,
+      "cv": 0.2939723678960656,
+      "first": 5.194,
+      "openingCuts": 8,
+      "seconds": 72.57890000000037,
+      "rating": 5,
+      "pausedTimeLeakMs": 0,
+      "assisted": false,
+      "events": {
+        "start": 1,
+        "cut": 16,
+        "wrongMove": 4,
+        "superUndoRequested": 1,
+        "superUndoNotNeeded": 1,
+        "clear": 1,
+        "rate": 1
+      },
+      "last3Under2": true
+    },
+    {
+      "trial": 7,
+      "counts": [
+        5,
+        7,
+        8,
+        8,
+        8
+      ],
+      "types": 5,
+      "cv": 0.161970885967925,
+      "first": 6.827,
+      "openingCuts": 9,
+      "seconds": 118.6795,
+      "rating": 5,
+      "pausedTimeLeakMs": 0,
+      "assisted": true,
+      "events": {
+        "start": 1,
+        "cut": 20,
+        "superUndoRequested": 1,
+        "superUndo": 1,
+        "hintRequested": 1,
+        "hint": 1,
+        "clear": 1,
+        "rate": 1
+      },
+      "last3Under2": true
+    },
+    {
+      "trial": 8,
+      "counts": [
+        2,
+        5,
+        5,
+        5,
+        5,
+        6,
+        7
+      ],
+      "types": 7,
+      "cv": 0.282842712474619,
+      "first": 67.236,
+      "openingCuts": 7,
+      "seconds": 170.286,
+      "rating": 5,
+      "pausedTimeLeakMs": 0,
+      "assisted": false,
+      "events": {
+        "start": 1,
+        "cut": 15,
+        "clear": 1,
+        "rate": 1
+      },
+      "last3Under2": true
+    },
+    {
+      "trial": 9,
+      "counts": [
+        5,
+        7,
+        7,
+        8,
+        9
+      ],
+      "types": 5,
+      "cv": 0.18425693279752223,
+      "first": 77.204,
+      "openingCuts": 10,
+      "seconds": 615.7160999999996,
+      "rating": 7,
+      "pausedTimeLeakMs": 0,
+      "assisted": true,
+      "events": {
+        "start": 1,
+        "cut": 37,
+        "wrongMove": 3,
+        "hintRequested": 4,
+        "hint": 4,
+        "superUndoRequested": 4,
+        "superUndo": 4,
+        "clear": 1,
+        "rate": 1
+      },
+      "last3Under2": true
+    },
+    {
+      "trial": 10,
+      "counts": [
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        6
+      ],
+      "types": 7,
+      "cv": 0.13153341044116412,
+      "first": null,
+      "openingCuts": 4,
+      "seconds": 20.303800000000745,
+      "rating": null,
+      "pausedTimeLeakMs": 0,
+      "assisted": false,
+      "events": {
+        "start": 1
+      },
+      "last3Under2": false
+    }
+  ],
+  "balanceOpeningSpearman": 0.0,
+  "openingChoicesSpearman": 0.13445852909056286
+}
