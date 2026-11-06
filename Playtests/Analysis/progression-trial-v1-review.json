@@ -1,0 +1,60 @@
+{
+  "source": "bouquet-playtest-0d451b30-186d-4011-9292-063f2df1f052.json",
+  "complete": 25,
+  "unfinished": 1,
+  "ratings": {
+    "5": 25
+  },
+  "roles": {
+    "steady": 12,
+    "recovery": 11,
+    "challenge": 2
+  },
+  "bands": [
+    {
+      "band": 0,
+      "boards": 16,
+      "superUndoBoards": 2,
+      "activeSecondsRange": [
+        29.464600000000093,
+        108.40399999999988
+      ]
+    },
+    {
+      "band": 1,
+      "boards": 8,
+      "superUndoBoards": 3,
+      "activeSecondsRange": [
+        47.0715,
+        256.78419999999994
+      ]
+    },
+    {
+      "band": 2,
+      "boards": 1,
+      "superUndoBoards": 0,
+      "activeSecondsRange": [
+        45.97289999999991,
+        45.97289999999991
+      ]
+    }
+  ],
+  "events": {
+    "start": 25,
+    "cut": 457,
+    "clear": 25,
+    "rate": 25,
+    "superUndoRequested": 7,
+    "superUndo": 7,
+    "hintRequested": 4,
+    "hintUnavailable": 4,
+    "wrongMove": 4,
+    "undo": 12
+  },
+  "interpretation": [
+    "Policy selected recovery too often: one delivered assist lowers the persistent base and schedules relief.",
+    "Parameter bands are not calibrated per-board difficulty; sole 2B nine-type challenge cleared in 46s.",
+    "23 of 25 final three-cut sequences each below two seconds.",
+    "No conclusion about enjoyment from continuation or default rating alone."
+  ]
+}

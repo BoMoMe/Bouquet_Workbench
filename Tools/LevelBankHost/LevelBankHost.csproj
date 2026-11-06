@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+<ItemGroup>
+<Compile Include="Program.cs" />
+<Compile Include="../../Core/**/*.cs" Exclude="../../Core/Generation/GenerationService.cs" />
+<Compile Include="../../Experiments/**/*.cs" />
+<Compile Include="../../Instrumentation/**/*.cs" />
+<Compile Include="../../WorkbenchData.cs" />
+</ItemGroup></Project>

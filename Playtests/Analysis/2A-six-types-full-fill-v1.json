@@ -1,0 +1,356 @@
+{
+  "source": "bouquet-playtest-e875e5d2-c0aa-41bf-8c76-74bde5f631fc (3).json",
+  "matchingTrials": [
+    {
+      "trial": 39,
+      "seed": 20032,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 54.970400000002236,
+      "events": {
+        "start": 1,
+        "cut": 15,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 16,
+        "playerCuts": 15,
+        "cutCountDifference": -1,
+        "matchingRemovalGroups": 11,
+        "differentRemovalGroups": 4,
+        "matchingOrderedPrefix": 0,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 40,
+      "seed": 20034,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 73.9635,
+      "events": {
+        "start": 1,
+        "cut": 16,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 16,
+        "playerCuts": 16,
+        "cutCountDifference": 0,
+        "matchingRemovalGroups": 16,
+        "differentRemovalGroups": 0,
+        "matchingOrderedPrefix": 0,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 41,
+      "seed": 20035,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 67.28880000000075,
+      "events": {
+        "start": 1,
+        "cut": 16,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 16,
+        "playerCuts": 16,
+        "cutCountDifference": 0,
+        "matchingRemovalGroups": 16,
+        "differentRemovalGroups": 0,
+        "matchingOrderedPrefix": 0,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 42,
+      "seed": 20039,
+      "filled": 36,
+      "rating": null,
+      "skipped": true,
+      "activeSeconds": 53.494699999999256,
+      "events": {
+        "start": 1,
+        "cut": 3,
+        "superUndoRequested": 1,
+        "superUndo": 1,
+        "stageChange": 1
+      },
+      "deviation": null
+    },
+    {
+      "trial": 44,
+      "seed": 20044,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 40.1,
+      "events": {
+        "start": 1,
+        "cut": 16,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 16,
+        "playerCuts": 16,
+        "cutCountDifference": 0,
+        "matchingRemovalGroups": 14,
+        "differentRemovalGroups": 2,
+        "matchingOrderedPrefix": 0,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 45,
+      "seed": 20045,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 39.72990000000223,
+      "events": {
+        "start": 1,
+        "cut": 14,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 15,
+        "playerCuts": 14,
+        "cutCountDifference": -1,
+        "matchingRemovalGroups": 12,
+        "differentRemovalGroups": 2,
+        "matchingOrderedPrefix": 0,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 46,
+      "seed": 20046,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 63.109,
+      "events": {
+        "start": 1,
+        "cut": 15,
+        "wrongMove": 2,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 15,
+        "playerCuts": 15,
+        "cutCountDifference": 0,
+        "matchingRemovalGroups": 13,
+        "differentRemovalGroups": 2,
+        "matchingOrderedPrefix": 0,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 47,
+      "seed": 20047,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 76.45989999999851,
+      "events": {
+        "start": 1,
+        "cut": 16,
+        "superUndoRequested": 1,
+        "superUndoNotNeeded": 1,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 16,
+        "playerCuts": 16,
+        "cutCountDifference": 0,
+        "matchingRemovalGroups": 14,
+        "differentRemovalGroups": 2,
+        "matchingOrderedPrefix": 2,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 48,
+      "seed": 20049,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 105.70369999999926,
+      "events": {
+        "start": 1,
+        "cut": 15,
+        "wrongMove": 1,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 15,
+        "playerCuts": 15,
+        "cutCountDifference": 0,
+        "matchingRemovalGroups": 11,
+        "differentRemovalGroups": 4,
+        "matchingOrderedPrefix": 0,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 49,
+      "seed": 20051,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 62.83689999999851,
+      "events": {
+        "start": 1,
+        "cut": 16,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 16,
+        "playerCuts": 16,
+        "cutCountDifference": 0,
+        "matchingRemovalGroups": 16,
+        "differentRemovalGroups": 0,
+        "matchingOrderedPrefix": 0,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 50,
+      "seed": 20052,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 68.16919999999925,
+      "events": {
+        "start": 1,
+        "cut": 16,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 16,
+        "playerCuts": 16,
+        "cutCountDifference": 0,
+        "matchingRemovalGroups": 14,
+        "differentRemovalGroups": 2,
+        "matchingOrderedPrefix": 0,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 51,
+      "seed": 20053,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 189.839,
+      "events": {
+        "start": 1,
+        "cut": 17,
+        "superUndoRequested": 2,
+        "superUndoNotNeeded": 2,
+        "wrongMove": 1,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 16,
+        "playerCuts": 17,
+        "cutCountDifference": 1,
+        "matchingRemovalGroups": 14,
+        "differentRemovalGroups": 3,
+        "matchingOrderedPrefix": 0,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 52,
+      "seed": 20058,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 95.41209999999776,
+      "events": {
+        "start": 1,
+        "cut": 16,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 16,
+        "playerCuts": 16,
+        "cutCountDifference": 0,
+        "matchingRemovalGroups": 14,
+        "differentRemovalGroups": 2,
+        "matchingOrderedPrefix": 0,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 53,
+      "seed": 20059,
+      "filled": 36,
+      "rating": 5,
+      "skipped": false,
+      "activeSeconds": 116.321,
+      "events": {
+        "start": 1,
+        "cut": 25,
+        "wrongMove": 1,
+        "superUndoRequested": 3,
+        "superUndo": 3,
+        "clear": 1,
+        "rate": 1
+      },
+      "deviation": {
+        "referenceCuts": 16,
+        "playerCuts": 16,
+        "cutCountDifference": 0,
+        "matchingRemovalGroups": 14,
+        "differentRemovalGroups": 2,
+        "matchingOrderedPrefix": 4,
+        "exactSequenceMatch": false,
+        "note": "A difference from the recorded clearing sequence is not a mistake; other valid solutions may exist."
+      }
+    },
+    {
+      "trial": 54,
+      "seed": 20061,
+      "filled": 36,
+      "rating": null,
+      "skipped": false,
+      "activeSeconds": 18.547300000000746,
+      "events": {
+        "start": 1
+      },
+      "deviation": null
+    }
+  ],
+  "interpretation": "Promising tolerable 6x6 configuration. 13 complete, 12 without delivered hint/rewind. Retain skipped/unfinished trials. Not a causal 2A-vs-2B comparison; palette, exposure, generator revisions and full-fill filtering differ. Fillers can repeat types even with 2B disabled."
+}

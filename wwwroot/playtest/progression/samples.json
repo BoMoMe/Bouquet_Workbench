@@ -1,0 +1,56 @@
+{
+  "size": 6,
+  "samples": [
+    {
+      "name": "chain-only-iteration-001",
+      "diagonalBias": 0.75,
+      "flowerTypes": 6,
+      "minimumGroups": 4,
+      "effectiveMinimumGroups": 6,
+      "boards": [
+        {
+          "id": "generated-7509dd872f98aacad28b58f7",
+          "seed": 20000,
+          "cells": [
+            4,
+            3,
+            0,
+            2,
+            5,
+            0,
+            1,
+            1,
+            1,
+            6,
+            1,
+            0,
+            4,
+            2,
+            5,
+            2,
+            5,
+            0,
+            0,
+            3,
+            1,
+            6,
+            3,
+            6,
+            2,
+            0,
+            4,
+            2,
+            4,
+            2,
+            1,
+            5,
+            0,
+            6,
+            3,
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}

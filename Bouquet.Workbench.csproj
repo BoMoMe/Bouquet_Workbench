@@ -1,4 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>
-  <ItemGroup><Compile Remove="Core/Generation/GenerationService.cs" /></ItemGroup>
+  <ItemGroup><Compile Remove="Core/Generation/GenerationService.cs" /><Compile Remove="Tools/LevelBankHost/**/*.cs" /></ItemGroup>
 </Project>
