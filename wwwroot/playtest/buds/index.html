@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bouquet Workbench · Bud trial</title>
+<link rel="stylesheet" href="../progression/style.css">
+<style>
+main { grid-template-columns: minmax(0, 690px); justify-content: center; }
+#board { max-width: 590px; }
+#board .flower { min-width: 0; }
+#board .bud { position: absolute; right: 4%; bottom: 4%; width: 38%; height: auto; aspect-ratio: 1; font-size: clamp(10px, 2vw, 15px); border: 2px dashed #493267; border-radius: 50%; box-shadow: 0 0 0 2px white; }
+#board .selected { z-index: 1; }
+</style>
+<header><div><small>BOUQUET WORKBENCH</small><h1 id="modeTitle">Bud trial · Paired buds</h1></div><a href="/">Workbench</a></header>
+<main><section>
+<nav aria-label="Bud trial modes"><a href="./" id="pairedMode">Paired buds</a> · <a href="?mode=visible-partners" id="visibleMode">Match visible flowers</a></nav>
+<div class="heading"><h2 id="title">Loading boards…</h2><span id="progress"></span></div>
+<p>Pick two matching flowers in a straight line. Cut the flower above a bud to reveal it and collect it on a later cut.</p>
+<label><input type="checkbox" id="showBudTypes"> Show unopened bud colors and types</label>
+<div id="board" role="group" aria-label="Puzzle board"></div>
+<p id="status" role="status"></p>
+<div class="actions">
+<button id="previous" disabled>Previous board</button><button id="undo" disabled>Undo</button><button id="reset" disabled>Reset board</button><button id="next" disabled>Next board</button>
+</div>
+</section></main>
+<script src="app.js?v=3"></script>
+</html>

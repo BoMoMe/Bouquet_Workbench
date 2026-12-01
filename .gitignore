@@ -9,3 +9,8 @@ __pycache__/
 
 # Regenerable PDF text extracts and rendered previews
 Docs/Extracted/
+
+# Local authoring banks and backup. Canonical data is in authoring-banks.zip.
+/Data/LevelBanks/progression-v1/
+/Data/LevelBanks/progression-v2/
+/Data/LevelBanks - Copy/
