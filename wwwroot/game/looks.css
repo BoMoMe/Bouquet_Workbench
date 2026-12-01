@@ -1,0 +1,56 @@
+:root[data-look="paper"] {
+  --page:#f7f3ea; --ink:#33352e; --muted:#62645a; --line:#ded8ca;
+  --surface:#fffcf4; --control:#f2ece0; --selected:#ece0c9;
+  --accent:#555844; --accent-hover:#414434; --guide:#b9ad96;
+}
+[data-look="paper"] #board { border:0; }
+[data-look="paper"] .tile { border:0; }
+[data-look="paper"] .tile::before {
+  content:""; position:absolute; width:10%; aspect-ratio:1;
+  background:var(--guide); border-radius:50%; pointer-events:none;
+}
+[data-look="paper"] .shape { width:62%; z-index:1; }
+
+:root[data-look="tracks"] {
+  --page:#edf2ec; --ink:#233b36; --muted:#4a665e; --line:#b9cdc4;
+  --surface:#f6faf6; --control:#e2ede6; --selected:#d3e7dc;
+  --accent:#306454; --accent-hover:#254e41; --guide:#a8c4b7;
+}
+[data-look="tracks"] #board { border:0; }
+[data-look="tracks"] .tile { border:0; }
+[data-look="tracks"] .tile::before, [data-look="tracks"] .tile::after {
+  content:""; position:absolute; background:var(--guide); pointer-events:none;
+}
+[data-look="tracks"] .tile::before { width:100%; height:1px; }
+[data-look="tracks"] .tile::after { width:1px; height:100%; }
+[data-look="tracks"] .shape { width:59%; z-index:1; outline:4px solid var(--page); }
+
+:root[data-look="wells"] {
+  --page:#efe9f5; --ink:#392b4b; --muted:#6b567c; --line:#d5c7e1;
+  --surface:#faf7fd; --control:#e8def1; --selected:#e2d3ee;
+  --accent:#694d90; --accent-hover:#533975; --well:#fbf8fe;
+}
+[data-look="wells"] #board {
+  border:0; padding:clamp(6px,1.5vw,12px); background:#e5daee; border-radius:24px;
+}
+[data-look="wells"] .tile { border:0; }
+[data-look="wells"] .tile::before {
+  content:""; position:absolute; width:83%; aspect-ratio:1; border-radius:50%;
+  background:var(--well); pointer-events:none;
+}
+[data-look="wells"] .shape { width:62%; z-index:1; }
+
+:root[data-look="night"] {
+  color-scheme:dark;
+  --page:#212531; --ink:#f6eff7; --muted:#cbc4d5; --line:#4c465d;
+  --surface:#2d2b3c; --control:#343144; --selected:#403852;
+  --accent:#bfa5ee; --accent-hover:#d1bbf9; --invalid:#f190a9; --assistant:#ffd075;
+  --scrim:#171620a0; --tile-edge:#4b5062;
+}
+[data-look="night"] .primary { color:#241931; }
+[data-look="night"] .shape { width:66%; z-index:1; }
+
+[data-look="night"] .hero-mark .shape:nth-child(1){--piece:#5c86f1}
+[data-look="night"] .hero-mark .shape:nth-child(2){--piece:#a36bdf}
+[data-look="night"] .hero-mark .shape:nth-child(3){--piece:#f5c94f}
+[data-look] .bud{z-index:2}

@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Bloomline visual directions</title><style>:root {
+  font-family: system-ui, sans-serif;
+  color-scheme: light;
+  --ink: #30264c;
+  --muted: #65577a;
+  --page: #e6d9f3;
+  --surface: #fcfaff;
+  --control: #f0eafa;
+  --line: #d4c7e5;
+  --tile-edge: #b9a4d2;
+  --selected: #d8c5ef;
+  --accent: #6847ad;
+  --accent-hover: #563693;
+  --invalid: #a34164;
+  --scrim: #30264c80;
+  color: var(--ink);
+  background: var(--page);
+}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;min-width:280px}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--control);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px}
+button:hover:not(:disabled){background:var(--selected)}button:disabled{opacity:.44;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.masthead{height:72px;max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:0 22px;border-bottom:1px solid var(--line)}
+.masthead nav{display:flex;gap:8px}.brand{border:0;background:none;padding:0 7px;font-weight:750;letter-spacing:-.025em}.brand span{color:var(--accent);margin-right:5px}
+main{width:min(100% - 32px,540px);margin:clamp(22px,5vh,65px) auto 24px}
+.welcome{text-align:center;padding:clamp(32px,10vh,100px) 0}
+.welcome h1{font:500 clamp(58px,12vw,102px)/.94 Georgia,serif;letter-spacing:-.075em;margin:26px 0 16px}
+.welcome p,dialog p{color:var(--muted);line-height:1.55}
+.hero-mark{display:inline-flex;align-items:center;justify-content:center;gap:18px}
+.hero-mark .shape{width:34px}
+.hero-mark .shape:nth-child(1){--piece:#376bb8}
+.hero-mark .shape:nth-child(2){--piece:#8150b2}
+.hero-mark .shape:nth-child(3){--piece:#c68b21}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff;padding:0 24px;font-weight:680}.primary:hover:not(:disabled){background:var(--accent-hover)}
+.welcome .primary{min-width:155px;margin-top:17px}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.board-head{display:block;width:100%;margin:0 0 15px;text-align:center}
+.board-head > *{display:block;width:100%;text-align:center}
+.board-head h1,dialog h2{font:500 clamp(26px,6vw,39px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:0}
+#remaining{margin:4px 0 0;white-space:nowrap;color:var(--muted);font-size:.85rem}
+.tray{position:relative}
+.sample-grid{display:grid;grid-template-columns:repeat(var(--width),minmax(0,1fr));gap:0;border-top:1px solid var(--tile-edge);border-left:1px solid var(--tile-edge);touch-action:none;user-select:none;container-type:inline-size}
+.tile{position:relative;aspect-ratio:1;min-width:0;min-height:0;display:grid;place-items:center;padding:0;border:0;border-right:1px solid var(--tile-edge);border-bottom:1px solid var(--tile-edge);border-radius:0;background:transparent;color:var(--piece);box-shadow:none}
+.tile[aria-pressed=true]{background:var(--selected)}
+.tile.empty{opacity:1}
+.shape {
+  width: 72%;
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--piece);
+}
+.bud{position:absolute;right:9%;bottom:9%;height:24%;aspect-ratio:1;border-radius:100%;border:1.5px dashed var(--accent);background:var(--selected);pointer-events:none}
+#trace{position:absolute;pointer-events:none;height:3px;background:var(--accent);opacity:0;transform-origin:left center;border-radius:3px;z-index:2}
+#message{min-height:2.65em;color:var(--muted);font-size:.91rem;line-height:1.35;text-align:center;margin:13px 0 4px}
+.controls,.result-actions{display:flex;gap:10px;justify-content:center}.controls button{width:54px;height:48px;padding:0;font:500 1.65rem/1 system-ui;color:var(--accent)}
+.tile.hint{outline:2px solid var(--accent);outline-offset:-3px;background:var(--selected)}
+dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:19px;background:var(--surface);color:var(--ink);padding:22px}dialog::backdrop{background:var(--scrim)}
+.dialog-head button{padding:0 13px}.win-mark{color:var(--accent);font-size:37px}.result-actions{justify-content:flex-start}
+#level-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:8px}#level-list button[aria-current]{border-color:var(--accent);background:var(--selected)}
+@media(max-width:430px){.masthead{height:59px;padding:0 12px}#remaining{font-size:.75rem}}
+
+.tile:hover:not(:disabled){background:var(--selected)}
+[data-look="paper"] {
+  --page:#f7f3ea; --ink:#33352e; --muted:#62645a; --line:#ded8ca;
+  --surface:#fffcf4; --control:#f2ece0; --selected:#ece0c9;
+  --accent:#555844; --accent-hover:#414434; --guide:#b9ad96;
+}
+[data-look="paper"] .sample-grid { border:0; }
+[data-look="paper"] .tile { border:0; }
+[data-look="paper"] .tile::before {
+  content:""; position:absolute; width:10%; aspect-ratio:1;
+  background:var(--guide); border-radius:50%; pointer-events:none;
+}
+[data-look="paper"] .shape { width:62%; z-index:1; }
+
+[data-look="tracks"] {
+  --page:#edf2ec; --ink:#233b36; --muted:#4a665e; --line:#b9cdc4;
+  --surface:#f6faf6; --control:#e2ede6; --selected:#d3e7dc;
+  --accent:#306454; --accent-hover:#254e41; --guide:#a8c4b7;
+}
+[data-look="tracks"] .sample-grid { border:0; }
+[data-look="tracks"] .tile { border:0; }
+[data-look="tracks"] .tile::before, [data-look="tracks"] .tile::after {
+  content:""; position:absolute; background:var(--guide); pointer-events:none;
+}
+[data-look="tracks"] .tile::before { width:100%; height:1px; }
+[data-look="tracks"] .tile::after { width:1px; height:100%; }
+[data-look="tracks"] .shape { width:59%; z-index:1; outline:4px solid var(--page); }
+
+[data-look="wells"] {
+  --page:#efe9f5; --ink:#392b4b; --muted:#6b567c; --line:#d5c7e1;
+  --surface:#faf7fd; --control:#e8def1; --selected:#e2d3ee;
+  --accent:#694d90; --accent-hover:#533975; --well:#fbf8fe;
+}
+[data-look="wells"] .sample-grid {
+  border:0; padding:clamp(6px,1.5vw,12px); background:#e5daee; border-radius:24px;
+}
+[data-look="wells"] .tile { border:0; }
+[data-look="wells"] .tile::before {
+  content:""; position:absolute; width:83%; aspect-ratio:1; border-radius:50%;
+  background:var(--well); pointer-events:none;
+}
+[data-look="wells"] .shape { width:62%; z-index:1; }
+
+[data-look="night"] {
+  color-scheme:dark;
+  --page:#212531; --ink:#f6eff7; --muted:#cbc4d5; --line:#4c465d;
+  --surface:#2d2b3c; --control:#343144; --selected:#403852;
+  --accent:#bfa5ee; --accent-hover:#d1bbf9; --invalid:#f190a9;
+  --scrim:#171620a0; --tile-edge:#4b5062;
+}
+[data-look="night"] .primary { color:#241931; }
+[data-look="night"] .shape { width:66%; z-index:1; }
+[data-look="night"] .hint { outline-color:var(--accent); }
+
+main{width:min(100% - 32px,900px);margin:32px auto}h1,h2{font-family:Georgia,serif;font-weight:500;margin:0}
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:20px}
+.samples section{background:var(--page);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px}
+.samples p{color:var(--muted);min-height:2.5em}.sample-grid{margin:12px auto;max-width:290px}
+.samples a{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--control);text-decoration:none}
+</style></head><body><main><h1>Bloomline visual directions</h1><p>Same Level 9 puzzle in four styles.</p><div class="samples"><section data-look="paper"><h2>Paper dots</h2><p>A warm paper field with small dots marking open positions.</p><div class="sample-grid" aria-hidden="true" style="--width:6"><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#3f8454"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#278e94"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#b74888"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#8150b2"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#c68b21"></span></span><span class="tile"><span class="shape" style="--piece:#3f8454"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#b74888"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#8150b2"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#8150b2"></span></span><span class="tile"><span class="shape" style="--piece:#278e94"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#c68b21"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#b74888"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#8150b2"></span></span><span class="tile"><span class="shape" style="--piece:#278e94"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#278e94"></span></span></div><a href="./game/?look=paper">Play Paper dots</a></section><section data-look="tracks"><h2>Garden tracks</h2><p>Faint crossing lines keep rows, columns, and diagonals easy to trace.</p><div class="sample-grid" aria-hidden="true" style="--width:6"><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#3f8454"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#278e94"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#b74888"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#8150b2"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#c68b21"></span></span><span class="tile"><span class="shape" style="--piece:#3f8454"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#b74888"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#8150b2"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#8150b2"></span></span><span class="tile"><span class="shape" style="--piece:#278e94"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#c68b21"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#b74888"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#8150b2"></span></span><span class="tile"><span class="shape" style="--piece:#278e94"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#278e94"></span></span></div><a href="./game/?look=tracks">Play Garden tracks</a></section><section data-look="wells"><h2>Lavender wells</h2><p>Circular spaces give pieces a home and keep cleared positions visible.</p><div class="sample-grid" aria-hidden="true" style="--width:6"><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#3f8454"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#278e94"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#b74888"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#8150b2"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#c68b21"></span></span><span class="tile"><span class="shape" style="--piece:#3f8454"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#b74888"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#8150b2"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#8150b2"></span></span><span class="tile"><span class="shape" style="--piece:#278e94"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#c68b21"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#b74888"></span></span><span class="tile"><span class="shape" style="--piece:#376bb8"></span></span><span class="tile"><span class="shape" style="--piece:#8150b2"></span></span><span class="tile"><span class="shape" style="--piece:#278e94"></span></span><span class="tile"><span class="shape" style="--piece:#cb514b"></span></span><span class="tile"><span class="shape" style="--piece:#7c822d"></span></span><span class="tile"><span class="shape" style="--piece:#278e94"></span></span></div><a href="./game/?look=wells">Play Lavender wells</a></section><section data-look="night"><h2>Night garden</h2><p>Bright flat circles on a dark field with a muted grid.</p><div class="sample-grid" aria-hidden="true" style="--width:6"><span class="tile"><span class="shape" style="--piece:#5c86f1"></span></span><span class="tile"><span class="shape" style="--piece:#ed6264"></span></span><span class="tile"><span class="shape" style="--piece:#5c86f1"></span></span><span class="tile"><span class="shape" style="--piece:#66ad59"></span></span><span class="tile"><span class="shape" style="--piece:#ed6264"></span></span><span class="tile"><span class="shape" style="--piece:#42d4ca"></span></span><span class="tile"><span class="shape" style="--piece:#f0ebe3"></span></span><span class="tile"><span class="shape" style="--piece:#f0ebe3"></span></span><span class="tile"><span class="shape" style="--piece:#f4a1cf"></span></span><span class="tile"><span class="shape" style="--piece:#ed6264"></span></span><span class="tile"><span class="shape" style="--piece:#a36bdf"></span></span><span class="tile"><span class="shape" style="--piece:#f0ebe3"></span></span><span class="tile"><span class="shape" style="--piece:#f5c94f"></span></span><span class="tile"><span class="shape" style="--piece:#66ad59"></span></span><span class="tile"><span class="shape" style="--piece:#5c86f1"></span></span><span class="tile"><span class="shape" style="--piece:#f4a1cf"></span></span><span class="tile"><span class="shape" style="--piece:#5c86f1"></span></span><span class="tile"><span class="shape" style="--piece:#a36bdf"></span></span><span class="tile"><span class="shape" style="--piece:#f0ebe3"></span></span><span class="tile"><span class="shape" style="--piece:#ed6264"></span></span><span class="tile"><span class="shape" style="--piece:#f0ebe3"></span></span><span class="tile"><span class="shape" style="--piece:#a36bdf"></span></span><span class="tile"><span class="shape" style="--piece:#42d4ca"></span></span><span class="tile"><span class="shape" style="--piece:#ed6264"></span></span><span class="tile"><span class="shape" style="--piece:#f0ebe3"></span></span><span class="tile"><span class="shape" style="--piece:#5c86f1"></span></span><span class="tile"><span class="shape" style="--piece:#f5c94f"></span></span><span class="tile"><span class="shape" style="--piece:#f0ebe3"></span></span><span class="tile"><span class="shape" style="--piece:#5c86f1"></span></span><span class="tile"><span class="shape" style="--piece:#f4a1cf"></span></span><span class="tile"><span class="shape" style="--piece:#5c86f1"></span></span><span class="tile"><span class="shape" style="--piece:#a36bdf"></span></span><span class="tile"><span class="shape" style="--piece:#42d4ca"></span></span><span class="tile"><span class="shape" style="--piece:#ed6264"></span></span><span class="tile"><span class="shape" style="--piece:#f0ebe3"></span></span><span class="tile"><span class="shape" style="--piece:#42d4ca"></span></span></div><a href="./game/?look=night">Play Night garden</a></section></div></main></body></html>
