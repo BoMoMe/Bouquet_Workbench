@@ -25,6 +25,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify board-code round trip
+        run: |
+          node --experimental-default-type=module --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { decodeBoard, encodeBoard } from './wwwroot/game/board-code.js';
+          const board = { width: 3, cells: [1,0,1,0,0,0,0,0,0], glass: [0,1,0,0,0,0,0,0,0], solution: [[0,2]] };
+          const code = encodeBoard(board);
+          assert.deepEqual(decodeBoard(code), { ...board, id: code });
+          JS
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
