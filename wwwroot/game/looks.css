@@ -1,56 +1,218 @@
 :root[data-look="paper"] {
+
   --page:#f7f3ea; --ink:#33352e; --muted:#62645a; --line:#ded8ca;
+
   --surface:#fffcf4; --control:#f2ece0; --selected:#ece0c9;
+
   --accent:#555844; --accent-hover:#414434; --guide:#b9ad96;
+
 }
+
 [data-look="paper"] #board { border:0; }
+
 [data-look="paper"] .tile { border:0; }
+
 [data-look="paper"] .tile::before {
+
   content:""; position:absolute; width:10%; aspect-ratio:1;
+
   background:var(--guide); border-radius:50%; pointer-events:none;
+
 }
+
 [data-look="paper"] .shape { width:62%; z-index:1; }
 
+
+
 :root[data-look="tracks"] {
+
   --page:#edf2ec; --ink:#233b36; --muted:#4a665e; --line:#b9cdc4;
+
   --surface:#f6faf6; --control:#e2ede6; --selected:#d3e7dc;
+
   --accent:#306454; --accent-hover:#254e41; --guide:#a8c4b7;
+
 }
+
 [data-look="tracks"] #board { border:0; }
+
 [data-look="tracks"] .tile { border:0; }
+
 [data-look="tracks"] .tile::before, [data-look="tracks"] .tile::after {
+
   content:""; position:absolute; background:var(--guide); pointer-events:none;
+
 }
+
 [data-look="tracks"] .tile::before { width:100%; height:1px; }
+
 [data-look="tracks"] .tile::after { width:1px; height:100%; }
+
 [data-look="tracks"] .shape { width:59%; z-index:1; outline:4px solid var(--page); }
 
+
+
 :root[data-look="wells"] {
+
   --page:#efe9f5; --ink:#392b4b; --muted:#6b567c; --line:#d5c7e1;
+
   --surface:#faf7fd; --control:#e8def1; --selected:#e2d3ee;
+
   --accent:#694d90; --accent-hover:#533975; --well:#fbf8fe;
+
 }
+
 [data-look="wells"] #board {
+
   border:0; padding:clamp(6px,1.5vw,12px); background:#e5daee; border-radius:24px;
+
 }
+
 [data-look="wells"] .tile { border:0; }
+
 [data-look="wells"] .tile::before {
+
   content:""; position:absolute; width:83%; aspect-ratio:1; border-radius:50%;
+
   background:var(--well); pointer-events:none;
+
 }
+
 [data-look="wells"] .shape { width:62%; z-index:1; }
 
+
+
 :root[data-look="night"] {
+
   color-scheme:dark;
+
   --page:#212531; --ink:#f6eff7; --muted:#cbc4d5; --line:#4c465d;
+
   --surface:#2d2b3c; --control:#343144; --selected:#403852;
+
   --accent:#bfa5ee; --accent-hover:#d1bbf9; --invalid:#f190a9; --assistant:#ffd075;
+
   --scrim:#171620a0; --tile-edge:#4b5062;
+
 }
+
 [data-look="night"] .primary { color:#241931; }
+
 [data-look="night"] .shape { width:66%; z-index:1; }
 
+
+
 [data-look="night"] .hero-mark .shape:nth-child(1){--piece:#5c86f1}
+
 [data-look="night"] .hero-mark .shape:nth-child(2){--piece:#a36bdf}
+
 [data-look="night"] .hero-mark .shape:nth-child(3){--piece:#f5c94f}
+
 [data-look] .bud{z-index:2}
+
+
+
+:root:is([data-look="buttons"],[data-look="octagons"],[data-look="faceted"]) {
+
+  --page:#f1ecf7; --ink:#372952; --muted:#625471; --line:#d7c8e6;
+
+  --surface:#fcfaff; --control:#eee6f7; --selected:#e3d3f3;
+
+  --accent:#674594; --accent-hover:#56387d; --assistant:#a07216;
+
+}
+
+:is([data-look="buttons"],[data-look="graphite"]) .shape {
+
+  position:relative; width:70%; border-radius:23%;
+
+  border:2px solid color-mix(in srgb,var(--piece) 70%,black);
+
+  box-shadow:0 .08em 0 .03em color-mix(in srgb,var(--piece) 68%,black);
+
+}
+
+:is([data-look="buttons"],[data-look="graphite"]) #board .collected-piece{position:absolute}
+
+:is([data-look="buttons"],[data-look="graphite"]) .shape::after {
+
+  content:""; position:absolute; inset:7%;
+
+  border:1.5px solid color-mix(in srgb,var(--piece) 65%,white); border-radius:18%;
+
+}
+
+:is([data-look="buttons"],[data-look="graphite"]) .shape[data-primitive="circle"]{border-radius:50%}
+
+:is([data-look="buttons"],[data-look="graphite"]) .shape[data-primitive="circle"]::after{border-radius:50%}
+
+:is([data-look="buttons"],[data-look="graphite"]) .shape[data-primitive="square"]{border-radius:3%}
+
+:is([data-look="buttons"],[data-look="graphite"]) .shape[data-primitive="square"]::after{border-radius:1%}
+
+[data-look="buttons"] .hero-mark .shape{width:34px}
+
+[data-look="buttons"] .hero-mark .shape:nth-child(1){--piece:#437de0}
+
+[data-look="buttons"] .hero-mark .shape:nth-child(2){--piece:#ed484d}
+
+[data-look="buttons"] .hero-mark .shape:nth-child(3){--piece:#f6c329}
+
+:root[data-look="graphite"] {
+  color-scheme:light;
+  --page:#fff; --ink:#171717; --muted:#555; --line:#ccc;
+  --surface:#fff; --control:#f4f4f4; --selected:#ececec;
+  --accent:#383838; --accent-hover:#151515; --assistant:#111;
+  --invalid:#686868; --scrim:#0006; --tile-edge:#cecece;
+}
+[data-look="graphite"] .shape{
+  background:linear-gradient(150deg,color-mix(in srgb,var(--piece),white 14%),var(--piece) 59%,color-mix(in srgb,var(--piece),black 26%));
+}
+[data-look="graphite"] .shape::after{
+  border-color:color-mix(in srgb,var(--piece),white 23%);
+}
+[data-look="graphite"] .hero-mark .shape:nth-child(1){--piece:#111}
+[data-look="graphite"] .hero-mark .shape:nth-child(2){--piece:#575757}
+[data-look="graphite"] .hero-mark .shape:nth-child(3){--piece:#292929}
+:is([data-look="octagons"],[data-look="faceted"]) .shape{
+  --octagon:polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%);
+  position:relative;
+  clip-path:var(--octagon);
+  border-radius:0;
+  background:color-mix(in srgb,var(--piece) 67%,black);
+}
+:is([data-look="octagons"],[data-look="faceted"]) .shape::before,:is([data-look="octagons"],[data-look="faceted"]) .shape::after{
+  content:"";position:absolute;clip-path:var(--octagon);
+}
+:is([data-look="octagons"],[data-look="faceted"]) .shape::before{
+  inset:4% 4% 9%;
+  background:color-mix(in srgb,var(--piece) 68%,white);
+}
+:is([data-look="octagons"],[data-look="faceted"]) .shape::after{inset:7% 7% 12%;background:var(--piece)}
+:is([data-look="octagons"],[data-look="faceted"]) #board .collected-piece{position:absolute}
+:is([data-look="octagons"],[data-look="faceted"]) .hero-mark .shape:nth-child(1){--piece:#437de0}
+:is([data-look="octagons"],[data-look="faceted"]) .hero-mark .shape:nth-child(2){--piece:#ed484d}
+:is([data-look="octagons"],[data-look="faceted"]) .hero-mark .shape:nth-child(3){--piece:#f6c329}
+
+:is([data-look="octagons"],[data-look="faceted"]) .tile.guide-target::after{content:none}
+:is([data-look="octagons"],[data-look="faceted"]) .tile.guide-target{outline:2px solid var(--accent);outline-offset:-3px}
+
+[data-look="faceted"] .shape {
+  --octagon:polygon(29% 0,71% 0,75% 1.5%,98.5% 25%,100% 29%,100% 71%,98.5% 75%,75% 98.5%,71% 100%,29% 100%,25% 98.5%,1.5% 75%,0 71%,0 29%,1.5% 25%,25% 1.5%);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--piece) 84%,black),color-mix(in srgb,var(--piece) 48%,black));
+}
+[data-look="faceted"] .shape::before {
+  inset:2.5% 3% 9%;
+  background:conic-gradient(from -22deg,
+    color-mix(in srgb,var(--piece) 55%,white) 0deg 55deg,
+    color-mix(in srgb,var(--piece) 77%,white) 55deg 108deg,
+    color-mix(in srgb,var(--piece) 77%,black) 108deg 150deg,
+    color-mix(in srgb,var(--piece) 58%,black) 150deg 231deg,
+    color-mix(in srgb,var(--piece) 72%,black) 231deg 273deg,
+    color-mix(in srgb,var(--piece) 70%,white) 273deg 320deg,
+    color-mix(in srgb,var(--piece) 55%,white) 320deg);
+}
+[data-look="faceted"] .shape::after {
+  inset:9% 9% 15%;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--piece) 86%,white),var(--piece) 52%,color-mix(in srgb,var(--piece) 87%,black));
+}

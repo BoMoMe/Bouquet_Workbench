@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#212531">
 <title>Bloomline</title>
 <meta name="description" content="A quiet line-cutting puzzle. Match shapes, uncover buds, clear the board.">
-<link rel="stylesheet" href="./style.css?v=27">
-<link rel="stylesheet" href="./looks.css?v=27">
-<script type="module" src="./game.js?v=28"></script>
+<link rel="stylesheet" href="./style.css?v=43">
+<link rel="stylesheet" href="./looks.css?v=41">
+<script type="module" src="./game.js?v=43"></script>
 </head>
 <body>
-<header class="masthead"><button id="home" class="brand"><span aria-hidden="true">✿</span> Bloomline</button><nav aria-label="Game"><button id="levels">Puzzles</button><button id="help" aria-label="How to play">?</button></nav></header>
+<header class="masthead"><button id="home" class="brand"><span aria-hidden="true">✿</span> Bloomline</button><nav aria-label="Game"><select id="theme" aria-label="Visual theme"><option value="night">Night Garden</option><option value="buttons">Colored Buttons</option><option value="octagons">Colored Octagons</option><option value="faceted">Faceted Octagons</option><option value="graphite">Graphite</option></select><button id="levels">Puzzles</button><button id="help" aria-label="How to play">?</button></nav></header>
 <main>
 <section id="welcome" class="welcome">
-<div class="hero-mark" aria-hidden="true"><span class="shape"></span><span class="shape"></span><span class="shape"></span></div>
+<div class="hero-mark" aria-hidden="true"><span class="shape" data-primitive="circle"></span><span class="shape" data-primitive="rounded-square"></span><span class="shape" data-primitive="square"></span></div>
 <h1>Bloomline</h1>
 <p>Find the line. Clear the garden.</p>
 <button class="primary" id="play" disabled>Play</button>
@@ -24,8 +24,10 @@
 <div class="board-head"><h1 id="level-number" tabindex="-1"></h1><p id="remaining"></p></div>
 <div class="tray">
 <div id="board" role="group" aria-label="Puzzle board"></div>
+<div id="tap-connectors" aria-hidden="true"></div>
 <div id="guides" aria-hidden="true"></div>
 <div id="trace" aria-hidden="true"></div>
+<div id="drag-connector" aria-hidden="true" hidden></div>
 </div>
 <p id="message" role="status"></p>
 <div class="controls" role="group" aria-label="Boosters">
@@ -33,10 +35,15 @@
 <button id="restart" aria-label="Restart" title="Restart"><span aria-hidden="true">⟳</span></button>
 <button id="assistant" aria-label="Assistant" title="Assistant"><span aria-hidden="true">✦</span></button>
 </div>
+<div class="board-options"><div class="size-control"><label for="piece-size">Piece size</label><input id="piece-size" type="range" min="40" max="88" value="66"><output id="piece-size-value" for="piece-size">66%</output></div>
+<label class="grid-control"><input id="grid-lines" type="checkbox" checked> Grid lines</label>
+<label class="grid-control" id="bud-colors-option" hidden><input id="show-bud-colors" type="checkbox"> Show bud colors</label>
+<label class="grid-control" id="drag-connector-option" hidden><input id="show-drag-connector" type="checkbox" checked> Drag connector</label>
+<div class="size-control" id="connector-width-option" hidden><label for="connector-width">Line width</label><input id="connector-width" type="range" min="1" max="18" value="5"><output id="connector-width-value" for="connector-width">5 px</output></div></div>
 </section>
 </main>
-<dialog id="picker"><form method="dialog"><div class="dialog-head"><h2>Puzzles</h2><button aria-label="Close puzzles">×</button></div></form><p id="completion"></p><div id="level-list"></div></dialog>
-<dialog id="instructions"><form method="dialog"><div class="dialog-head"><h2>How to play</h2><button aria-label="Close instructions">×</button></div><p>Tap a sphere to see its legal cuts, then tap a highlighted match. You can also drag between matching spheres. Cuts can run horizontally, vertically or diagonally.</p><p>A cut gathers matching spheres between its ends and can cross empty cells. Different colors block the line.</p><p>A small outlined dot marks a hidden bud. Cut the sphere above it to reveal the new color. Collect it on a later cut.</p><button class="primary">Got it</button></form></dialog>
+<dialog id="picker"><form method="dialog"><div class="dialog-head"><h2>Puzzles</h2><button aria-label="Close puzzles">×</button></div></form><p id="completion"></p><p>• Bud levels</p><div id="level-list"></div></dialog>
+<dialog id="instructions"><form method="dialog"><div class="dialog-head"><h2>How to play</h2><button aria-label="Close instructions">×</button></div><p>Tap a piece to see its legal cuts, then tap a highlighted match. You can also drag between matching pieces. Cuts can run horizontally, vertically or diagonally.</p><p>A cut gathers matching spheres between its ends and can cross empty cells. Different colors block the line.</p><p>A small outlined dot marks a hidden bud. Cut the piece above it to reveal the new color. Collect it on a later cut.</p><button class="primary">Got it</button></form></dialog>
 <dialog id="result"><div class="dialog-head"><span class="win-mark" aria-hidden="true">✿</span><form method="dialog"><button aria-label="Close result">×</button></form></div><h2 id="result-title">Puzzle cleared</h2><p id="result-detail"></p><div class="result-actions"><button id="replay">Replay</button><button id="next" class="primary">Next puzzle</button></div></dialog>
 </body>
 </html>

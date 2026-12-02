@@ -90,3 +90,37 @@ dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px so
 @keyframes result-in{from{transform:translateY(5px);opacity:.7}to{transform:translateY(0);opacity:1}}
 
 .assistant-guide{height:3px;opacity:1;background:var(--assistant)}
+
+#theme{min-width:0;min-height:44px;padding:0 6px;border:1px solid var(--line);border-radius:12px;background:var(--control);color:var(--ink);font:inherit}
+@media(max-width:410px){.masthead nav{gap:4px}.masthead nav button{padding:0 8px}#theme{font-size:.74rem}.brand{font-size:.86rem}}
+
+:root[data-look] #board .shape{width:var(--piece-size, 66%)}
+.size-control{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;color:var(--muted);font-size:.8rem}
+.size-control input{width:min(34vw,145px);min-height:28px;margin:0;accent-color:var(--accent)}
+.size-control output{min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+
+.board-options{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 18px;margin-top:16px}
+.board-options .size-control{margin-top:0}
+.grid-control{display:flex;align-items:center;gap:6px;min-height:32px;color:var(--muted);font-size:.8rem}
+.grid-control input{accent-color:var(--accent)}
+[data-grid="off"] #board,[data-grid="off"] #board .tile{border-color:transparent}
+[data-grid="off"][data-look="tracks"] .tile::before,[data-grid="off"][data-look="tracks"] .tile::after{background:transparent}
+
+#drag-connector{position:absolute;height:var(--connector-width,5px);margin-top:calc(var(--connector-width,5px) / -2);border-radius:99px;pointer-events:none;transform-origin:left center;z-index:0}
+[data-look="octagons"] #board .shape,[data-look="faceted"] #board .shape{z-index:1}
+
+@media (prefers-reduced-motion: no-preference){
+  #board .tile > .shape{transition:scale 100ms ease-out}
+  #board .tile.drag-match > .shape{scale:1.13;transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .tile.drag-match{outline:2px solid var(--accent);outline-offset:-3px}
+}
+
+#tap-connectors{position:absolute;inset:0;pointer-events:none;z-index:0}
+#tap-connectors .cut-guide{height:var(--connector-width,5px);margin-top:calc(var(--connector-width,5px) / -2);border-radius:99px;opacity:1}
+@media (prefers-reduced-motion: no-preference){
+  #board .tile[aria-pressed="true"] > .shape{scale:1.13}
+}
+
+.bud.revealed-color{background:var(--bud-color)}

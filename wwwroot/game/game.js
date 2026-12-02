@@ -1,22 +1,131 @@
 import { cut, legalTargets, planAssistance } from './rules.js?v=25';
 
 const look = new URLSearchParams(location.search).get('look');
-const previewLooks = ['paper', 'tracks', 'wells', 'night'];
-const activeLook = previewLooks.includes(look) ? look : 'night';
-document.documentElement.dataset.look = activeLook;
-document.querySelector('meta[name="theme-color"]').content =
-  getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
+const previewLooks = ['paper', 'tracks', 'wells', 'night', 'graphite', 'octagons', 'faceted'];
+const playerLooks = ['night', 'buttons', 'graphite', 'octagons', 'faceted'];
+const octagonLooks = ['octagons', 'faceted'];
+const themeKey = 'bloomline.theme.v1';
+let savedLook;
+try { savedLook = localStorage.getItem(themeKey); } catch {}
+let activeLook = previewLooks.includes(look) ? look : playerLooks.includes(savedLook) ? savedLook : 'night';
 
 const get = id => document.getElementById(id);
 const board = get('board');
 const guides = get('guides');
+const tapConnectors = get('tap-connectors');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const storageKey = previewLooks.includes(look) ? 'bloomline.look-preview.v1' : 'bloomline.progress.v1';
-const names = ['', 'blue sphere', 'purple sphere', 'gold sphere', 'coral sphere', 'green sphere', 'magenta sphere', 'teal sphere', 'olive sphere'];
-const colors = activeLook === 'night'
-  ? ['', '#5c86f1', '#a36bdf', '#f5c94f', '#ed6264', '#66ad59', '#f4a1cf', '#42d4ca', '#f0ebe3']
-  : ['', '#376bb8', '#8150b2', '#c68b21', '#cb514b', '#3f8454', '#b74888', '#278e94', '#7c822d'];
-const pieceNames = activeLook === 'night' ? [...names.slice(0, 8), 'ivory circle'] : names;
+const palettes = {
+  night: ['', '#5c86f1', '#a36bdf', '#f5c94f', '#ed6264', '#66ad59', '#f4a1cf', '#42d4ca', '#f0ebe3'],
+  buttons: ['', '#437de0', '#a668de', '#f6c329', '#ed484d', '#26ad67', '#eb72b1', '#22b9c4', '#f08c31'],
+  graphite: ['', '#111111', '#292929', '#414141', '#575757', '#232323', '#373737', '#1b1b1b', '#4b4b4b'],
+  other: ['', '#376bb8', '#8150b2', '#c68b21', '#cb514b', '#3f8454', '#b74888', '#278e94', '#7c822d'],
+};
+const buttonShapes = ['', 'circle', 'square', 'circle', 'rounded square',
+  'rounded square', 'circle', 'rounded square', 'square'];
+const graphiteShades = ['', 'ink black', 'coal black', 'slate gray', 'ash gray', 'carbon black', 'graphite gray', 'jet black', 'charcoal gray'];
+const colorNames = ['', 'blue', 'purple', 'gold', 'red', 'green', 'pink', 'teal'];
+let colors;
+let pieceNames;
+function applyLook() {
+  document.documentElement.dataset.look = activeLook;
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
+  colors = palettes[octagonLooks.includes(activeLook) ? 'buttons' : activeLook] ?? palettes.other;
+  const lastColor = ['buttons', ...octagonLooks].includes(activeLook) ? 'orange' : activeLook === 'night' ? 'ivory' : 'olive';
+  const swatchNames = activeLook === 'graphite' ? graphiteShades : [...colorNames, lastColor];
+  const usesButtonShapes = activeLook === 'buttons' || activeLook === 'graphite';
+  pieceNames = swatchNames.map((name, type) =>
+    name ? name + ' ' + (usesButtonShapes ? buttonShapes[type] : octagonLooks.includes(activeLook) ? 'octagon' : 'circle') : '');
+}
+applyLook();
+const theme = get('theme');
+if (!playerLooks.includes(activeLook)) theme.add(new Option('Style preview', activeLook));
+theme.value = activeLook;
+
+const showBudColors = get('show-bud-colors');
+const budColorsKey = 'bloomline.bud-colors.v1';
+try { showBudColors.checked = localStorage.getItem(budColorsKey) === 'on'; } catch {}
+showBudColors.addEventListener('change', () => {
+  try { localStorage.setItem(budColorsKey, showBudColors.checked ? 'on' : 'off'); } catch {}
+  if (level) render(get('message').textContent);
+});
+
+const gridLines = get('grid-lines');
+const gridKey = 'bloomline.grid-lines.v1';
+try { gridLines.checked = localStorage.getItem(gridKey) !== 'off'; } catch {}
+function applyGridVisibility() {
+  document.documentElement.dataset.grid = gridLines.checked ? 'on' : 'off';
+}
+applyGridVisibility();
+gridLines.addEventListener('change', () => {
+  applyGridVisibility();
+  try { localStorage.setItem(gridKey, document.documentElement.dataset.grid); } catch {}
+});
+
+const dragConnector = get('drag-connector');
+const showDragConnector = get('show-drag-connector');
+const dragConnectorKey = 'bloomline.drag-connector.v1';
+const connectorWidth = get('connector-width');
+const connectorWidthKey = 'bloomline.connector-width.v1';
+try {
+  const savedWidth = Number(localStorage.getItem(connectorWidthKey));
+  if (savedWidth >= Number(connectorWidth.min) && savedWidth <= Number(connectorWidth.max)) {
+    connectorWidth.value = savedWidth;
+  }
+} catch {}
+function applyConnectorWidth() {
+  const width = connectorWidth.value + ' px';
+  get('connector-width-value').value = width;
+  connectorWidth.setAttribute('aria-valuetext', width);
+  dragConnector.parentElement.style.setProperty('--connector-width', connectorWidth.value + 'px');
+}
+applyConnectorWidth();
+connectorWidth.addEventListener('input', applyConnectorWidth);
+connectorWidth.addEventListener('change', () => {
+  try { localStorage.setItem(connectorWidthKey, connectorWidth.value); } catch {}
+});
+try { showDragConnector.checked = localStorage.getItem(dragConnectorKey) !== 'off'; } catch {}
+function updateDragConnectorOption() {
+  get('drag-connector-option').hidden = !octagonLooks.includes(activeLook);
+  get('connector-width-option').hidden = !octagonLooks.includes(activeLook) || !showDragConnector.checked;
+  dragConnector.hidden = true;
+}
+updateDragConnectorOption();
+showDragConnector.addEventListener('change', () => {
+  updateDragConnectorOption();
+  if (level && !get('game').hidden) render(get('message').textContent);
+  try { localStorage.setItem(dragConnectorKey, showDragConnector.checked ? 'on' : 'off'); } catch {}
+});
+
+const pieceSizeKey = 'bloomline.piece-size.v1';
+const pieceSize = get('piece-size');
+let customSize;
+try {
+  const savedSize = Number(localStorage.getItem(pieceSizeKey));
+  if (Number.isInteger(savedSize) && savedSize >= Number(pieceSize.min) && savedSize <= Number(pieceSize.max)) {
+    customSize = savedSize;
+  }
+} catch {}
+
+function updatePieceSize() {
+  const defaults = { night: 66, buttons: 70, graphite: 66, octagons: 70, faceted: 70, paper: 62, tracks: 59, wells: 62 };
+  const size = customSize ?? defaults[activeLook];
+  pieceSize.value = size;
+  get('piece-size-value').value = size + '%';
+  pieceSize.setAttribute('aria-valuetext', size + '% of a cell');
+  board.style.setProperty('--piece-size', size + '%');
+}
+
+pieceSize.addEventListener('input', () => {
+  customSize = Number(pieceSize.value);
+  updatePieceSize();
+});
+pieceSize.addEventListener('change', () => {
+  try { localStorage.setItem(pieceSizeKey, String(customSize)); } catch {}
+});
+updatePieceSize();
+
 let levels = [];
 let save = { id: null, moves: [], cleared: [] };
 try {
@@ -37,14 +146,17 @@ function persist() {
 }
 
 function render(message = '', focus = null) {
+  pointer = null;
+  clearDragPreview();
   const state = states.at(-1);
   const hint = assistedCuts[0];
   const targets = hint || selected === null ? [] : legalTargets(state, level.width, selected);
   const left = state.cells.filter(Boolean).length + state.buds.filter(Boolean).length;
   const number = levels.indexOf(level) + 1;
   get('level-number').textContent = 'Level ' + number;
+  get('bud-colors-option').hidden = !level.buds?.some(Boolean);
   get('remaining').textContent = left + ' left';
-  get('message').textContent = message || (states.length === 1 && selected === null && !hint ? level.tip : '') || '';
+  get('message').textContent = message || (states.length === 1 && selected === null && !hint ? level.tip?.replaceAll('spheres', 'pieces').replaceAll('sphere', 'piece') : '') || '';
   get('assistant').disabled = left === 0;
   get('undo').disabled = states.length < 2;
   get('restart').disabled = states.length < 2 && selected === null;
@@ -59,19 +171,24 @@ function render(message = '', focus = null) {
     tile.setAttribute('aria-pressed', String(index === selected));
     tile.setAttribute('aria-label', 'Row ' + (Math.floor(index / level.width) + 1) +
       ', column ' + (index % level.width + 1) + ', ' + (pieceNames[type] || 'empty') +
-      (state.buds[index] ? ', hidden bud' : '') +
+      (state.buds[index] ? (showBudColors.checked ? ', bud reveals ' + pieceNames[state.buds[index]] : ', hidden bud') : '') +
       (targets.includes(index) ? ', legal cut target' : '') +
       (hint?.includes(index) ? ', Assistant target' : ''));
     if (type) {
       tile.style.setProperty('--piece', colors[type]);
       const shape = document.createElement('span');
       shape.className = 'shape';
+      shape.dataset.primitive = buttonShapes[type].replace(' ', '-');
       shape.setAttribute('aria-hidden', 'true');
       tile.append(shape);
     }
     if (state.buds[index]) {
       const bud = document.createElement('span');
       bud.className = 'bud';
+      if (showBudColors.checked) {
+        bud.classList.add('revealed-color');
+        bud.style.setProperty('--bud-color', colors[state.buds[index]]);
+      }
       bud.setAttribute('aria-hidden', 'true');
       tile.append(bud);
     }
@@ -89,6 +206,7 @@ function openLevel(next, resume = false) {
   level = next;
   states = [{ cells: next.cells, buds: next.buds || next.cells.map(() => 0) }];
   selected = pointer = null;
+  dragConnector.hidden = true;
   assistedCuts = [];
   traceAnimation?.cancel();
   save.id = next.id;
@@ -132,12 +250,17 @@ function positionLine(line, start, end, container) {
 }
 
 function drawGuides(targets) {
-  const lines = targets.map(end => {
+  const usePieceColor = octagonLooks.includes(activeLook) && showDragConnector.checked;
+  const targetLayer = usePieceColor ? tapConnectors : guides;
+  const targetLines = targets.map(end => {
     const line = document.createElement('span');
     line.className = 'cut-guide';
-    positionLine(line, selected, end, guides);
+    if (usePieceColor) line.style.backgroundColor = colors[states.at(-1).cells[selected]];
+    positionLine(line, selected, end, targetLayer);
     return line;
   });
+  tapConnectors.replaceChildren(...(usePieceColor ? targetLines : []));
+  const lines = usePieceColor ? [] : targetLines;
   if (assistedCuts.length) {
     const [start, end] = assistedCuts[0];
     const line = document.createElement('span');
@@ -179,6 +302,7 @@ function playCollectFeedback(before, after) {
     const tile = board.children[index];
     const ghost = document.createElement('span');
     ghost.className = 'shape collected-piece';
+    ghost.dataset.primitive = buttonShapes[type].replace(' ', '-');
     ghost.setAttribute('aria-hidden', 'true');
     ghost.style.setProperty('--piece', colors[type]);
     ghost.style.setProperty('--collect-delay', Math.min(collected++ * 17, 65) + 'ms');
@@ -234,20 +358,59 @@ board.addEventListener('pointerdown', event => {
   const tile = event.target.closest('[data-cell]');
   if (event.isPrimary && event.button === 0 && tile && !tile.disabled) {
     suppressClick = false;
-    pointer = { id: event.pointerId, start: Number(tile.dataset.cell) };
+    const start = Number(tile.dataset.cell);
+    pointer = { id: event.pointerId, start, end: start };
   }
 });
+function clearDragPreview() {
+  dragConnector.hidden = true;
+  for (const tile of board.querySelectorAll('.drag-match')) tile.classList.remove('drag-match');
+}
+
+window.addEventListener('pointermove', event => {
+  if (pointer?.id !== event.pointerId) return;
+  const tile = document.elementFromPoint(event.clientX, event.clientY)?.closest('#board [data-cell]');
+  const end = tile ? Number(tile.dataset.cell) : -1;
+  if (end === pointer.end) return;
+  pointer.end = end;
+  clearDragPreview();
+  if (end < 0 || end === pointer.start) return;
+
+  const state = states.at(-1);
+  const preview = cut(state, level.width, pointer.start, end);
+  if (!preview) return;
+  state.cells.forEach((type, index) => {
+    if (type !== preview.cells[index] || state.buds[index] !== preview.buds[index]) {
+      board.children[index].classList.add('drag-match');
+    }
+  });
+  if (octagonLooks.includes(activeLook) && showDragConnector.checked) {
+    positionLine(dragConnector, pointer.start, end, dragConnector.parentElement);
+    dragConnector.style.backgroundColor = colors[state.cells[pointer.start]];
+    dragConnector.hidden = false;
+  }
+});
+
 window.addEventListener('pointerup', event => {
   if (pointer?.id !== event.pointerId) return;
   const { start } = pointer;
   pointer = null;
+  clearDragPreview();
   const tile = document.elementFromPoint(event.clientX, event.clientY)?.closest('#board [data-cell]');
   if (tile && !tile.disabled && Number(tile.dataset.cell) !== start) {
     suppressClick = true;
     choose(Number(tile.dataset.cell), start);
   }
 });
-window.addEventListener('pointercancel', () => { pointer = null; });
+window.addEventListener('pointercancel', event => {
+  if (pointer?.id !== event.pointerId) return;
+  pointer = null;
+  clearDragPreview();
+});
+window.addEventListener('blur', () => {
+  pointer = null;
+  clearDragPreview();
+});
 
 function showPicker() {
   const completed = levels.filter(puzzle => save.cleared.includes(puzzle.id)).length;
@@ -255,8 +418,9 @@ function showPicker() {
   get('level-list').replaceChildren(...levels.map((entry, i) => {
     const button = document.createElement('button');
     const cleared = save.cleared.includes(entry.id);
-    button.textContent = (i + 1) + (cleared ? ' ✓' : '');
-    button.setAttribute('aria-label', 'Puzzle ' + (i + 1) + (cleared ? ', cleared' : ''));
+    const hasBuds = entry.buds?.some(Boolean);
+    button.textContent = (i + 1) + (hasBuds ? ' •' : '') + (cleared ? ' ✓' : '');
+    button.setAttribute('aria-label', 'Puzzle ' + (i + 1) + (hasBuds ? ', buds' : '') + (cleared ? ', cleared' : ''));
     if (entry.id === save.id) button.setAttribute('aria-current', 'true');
     button.onclick = () => { get('picker').close(); openLevel(entry, true); };
     return button;
@@ -265,15 +429,30 @@ function showPicker() {
 }
 
 function home() {
+  pointer = null;
+  clearDragPreview();
   selected = null;
   assistedCuts = [];
   guides.replaceChildren();
+  tapConnectors.replaceChildren();
   get('game').hidden = true;
   get('welcome').hidden = false;
   get('play').textContent = save.id ? 'Continue' : 'Play';
   get('play').focus();
 }
 
+theme.addEventListener('change', () => {
+  pointer = null;
+  clearDragPreview();
+  activeLook = theme.value;
+  applyLook();
+  updatePieceSize();
+  updateDragConnectorOption();
+  if (playerLooks.includes(activeLook)) {
+    try { localStorage.setItem(themeKey, activeLook); } catch {}
+  }
+  if (level && !get('game').hidden) render(get('message').textContent);
+});
 get('home').onclick = home;
 get('help').onclick = () => get('instructions').showModal();
 get('levels').onclick = showPicker;
@@ -319,7 +498,7 @@ get('next').onclick = () => {
 };
 
 try {
-  const response = await fetch('./levels.json');
+  const response = await fetch('./levels.json?v=42');
   if (!response.ok) throw Error('Level file unavailable');
   levels = await response.json();
   get('play').textContent = levels.some(entry => entry.id === save.id) ? 'Continue' : 'Play';
