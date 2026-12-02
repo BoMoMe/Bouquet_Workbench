@@ -1,7 +1,15 @@
+import { addLinkedBuds } from './game-elements.js?v=1';
+import { choose, interval, record } from './progression.js?v=1';
 import { cut, legalTargets, planAssistance } from './rules.js?v=25';
 
-const look = new URLSearchParams(location.search).get('look');
+const params = new URLSearchParams(location.search);
+const look = params.get('look');
+const splitLab = params.get('lab') === 'split';
+const generatorLab = params.get('lab') === 'generator';
+const mgLab = params.get('lab') === 'mg';
+const lab = splitLab || generatorLab || mgLab;
 const previewLooks = ['paper', 'tracks', 'wells', 'night', 'graphite', 'octagons', 'faceted'];
+const campaign = !lab && !previewLooks.includes(look) && params.get('mode') !== 'showcase';
 const playerLooks = ['night', 'buttons', 'graphite', 'octagons', 'faceted'];
 const octagonLooks = ['octagons', 'faceted'];
 const themeKey = 'bloomline.theme.v1';
@@ -14,7 +22,7 @@ const board = get('board');
 const guides = get('guides');
 const tapConnectors = get('tap-connectors');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const storageKey = previewLooks.includes(look) ? 'bloomline.look-preview.v1' : 'bloomline.progress.v1';
+const storageKey = campaign ? 'bloomline.generated-campaign.v1' : mgLab ? 'bloomline.mg-lab.v1' : generatorLab ? 'bloomline.generator-lab.v1' : splitLab ? 'bloomline.split-lab.v1' : previewLooks.includes(look) ? 'bloomline.look-preview.v1' : 'bloomline.progress.v1';
 const palettes = {
   night: ['', '#5c86f1', '#a36bdf', '#f5c94f', '#ed6264', '#66ad59', '#f4a1cf', '#42d4ca', '#f0ebe3'],
   buttons: ['', '#437de0', '#a668de', '#f6c329', '#ed484d', '#26ad67', '#eb72b1', '#22b9c4', '#f08c31'],
@@ -132,6 +140,39 @@ try {
   const stored = JSON.parse(localStorage.getItem(storageKey));
   if (stored && Array.isArray(stored.moves) && Array.isArray(stored.cleared)) save = stored;
 } catch {}
+if (campaign && !save.dda) {
+  const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  save.dda = { seed, node:1, since:0, challengeAt:interval(seed), recovery:0,
+    consecutiveRelief:0, recent:[], fingerprints:[], board:null, effort:null };
+}
+let preparing = false;
+let activeClock = false;
+let lastTick = performance.now();
+let lastCheckpoint = lastTick;
+
+function tick() {
+  if (!campaign) return;
+  const now = performance.now();
+  const effort = save.dda.effort;
+  if (activeClock && effort) {
+    const elapsed = (now - lastTick) / 1000;
+    effort.seconds += elapsed;
+    effort.sinceCut += elapsed;
+    effort.stall = Math.max(effort.stall, effort.sinceCut);
+  }
+  lastTick = now;
+  activeClock = Boolean(effort && level && !save.cleared.includes(level.id) &&
+    !preparing && !document.hidden && document.hasFocus() &&
+    !get('game').hidden && !get('instructions').open && !get('result').open);
+}
+function logEffort(field, count = 1, resetStall = false) {
+  if (!campaign || !save.dda.effort || save.cleared.includes(level.id)) return;
+  tick();
+  save.dda.effort[field] += count;
+  if (resetStall) save.dda.effort.sinceCut = 0;
+  persist();
+}
+
 let level;
 let states = [];
 let selected = null;
@@ -152,8 +193,8 @@ function render(message = '', focus = null) {
   const hint = assistedCuts[0];
   const targets = hint || selected === null ? [] : legalTargets(state, level.width, selected);
   const left = state.cells.filter(Boolean).length + state.buds.filter(Boolean).length;
-  const number = levels.indexOf(level) + 1;
-  get('level-number').textContent = 'Level ' + number;
+  const number = campaign ? save.dda.node : levels.indexOf(level) + 1;
+  get('level-number').textContent = lab ? 'Lab board' : 'Level ' + number;
   get('bud-colors-option').hidden = !level.buds?.some(Boolean);
   get('remaining').textContent = left + ' left';
   get('message').textContent = message || (states.length === 1 && selected === null && !hint ? level.tip?.replaceAll('spheres', 'pieces').replaceAll('sphere', 'piece') : '') || '';
@@ -202,6 +243,11 @@ function render(message = '', focus = null) {
 }
 
 function openLevel(next, resume = false) {
+  tick();
+  if (campaign && save.id !== next.id) {
+    save.dda.effort = { width:next.width, referenceCuts:next.solution.length, family:next.family || 'authored',
+      fresh:Boolean(next.role), seconds:0, sinceCut:0, stall:0, undos:0, resets:0, rewinds:0, hints:0 };
+  }
   const moves = resume && save.id === next.id ? [...save.moves] : [];
   level = next;
   states = [{ cells: next.cells, buds: next.buds || next.cells.map(() => 0) }];
@@ -221,19 +267,25 @@ function openLevel(next, resume = false) {
   persist();
   get('welcome').hidden = true;
   get('game').hidden = false;
+  tick();
   render();
   get('level-number').focus();
   if (!states.at(-1).cells.some(Boolean)) showResult();
 }
 
 function showResult() {
-  if (!save.cleared.includes(level.id)) save.cleared.push(level.id);
+  tick();
+  if (!save.cleared.includes(level.id)) {
+    if (campaign) record(save.dda, save.dda.effort, level.role, save.dda.node);
+    save.cleared.push(level.id);
+  }
+  tick();
   persist();
-  const complete = levels.every(puzzle => save.cleared.includes(puzzle.id));
+  const complete = !campaign && !lab && levels.every(puzzle => save.cleared.includes(puzzle.id));
   get('result-title').textContent = complete ? 'Garden cleared' : 'Puzzle cleared';
   get('result-detail').textContent = save.moves.length + (save.moves.length === 1 ? ' cut' : ' cuts') +
     (complete ? ' · Every puzzle complete' : '');
-  get('next').textContent = levels.indexOf(level) + 1 === levels.length ? 'Puzzles' : 'Next puzzle';
+  get('next').textContent = campaign ? 'Next puzzle' : lab ? 'Load board' : levels.indexOf(level) + 1 === levels.length ? 'Puzzles' : 'Next puzzle';
   if (!get('result').open) get('result').showModal();
 }
 
@@ -314,7 +366,7 @@ function playCollectFeedback(before, after) {
   get('remaining').animate([{ opacity: .62 }, { opacity: 1 }], 180);
 }
 
-function choose(end, start = selected) {
+function choosePiece(end, start = selected) {
   const state = states.at(-1);
   if (!state?.cells[end]) return;
   if (start === null || start === end) {
@@ -341,6 +393,7 @@ function choose(end, start = selected) {
   }
   states.push(after);
   save.moves.push([start, end]);
+  if (campaign && !save.cleared.includes(level.id)) { tick(); save.dda.effort.sinceCut = 0; }
   persist();
   const opened = state.buds.filter(Boolean).length - after.buds.filter(Boolean).length;
   const cleared = !after.cells.some(Boolean);
@@ -352,7 +405,7 @@ function choose(end, start = selected) {
 board.addEventListener('click', event => {
   if (suppressClick && event.detail !== 0) return;
   const tile = event.target.closest('[data-cell]');
-  if (tile) choose(Number(tile.dataset.cell));
+  if (tile) choosePiece(Number(tile.dataset.cell));
 });
 board.addEventListener('pointerdown', event => {
   const tile = event.target.closest('[data-cell]');
@@ -399,7 +452,7 @@ window.addEventListener('pointerup', event => {
   const tile = document.elementFromPoint(event.clientX, event.clientY)?.closest('#board [data-cell]');
   if (tile && !tile.disabled && Number(tile.dataset.cell) !== start) {
     suppressClick = true;
-    choose(Number(tile.dataset.cell), start);
+    choosePiece(Number(tile.dataset.cell), start);
   }
 });
 window.addEventListener('pointercancel', event => {
@@ -436,6 +489,8 @@ function home() {
   guides.replaceChildren();
   tapConnectors.replaceChildren();
   get('game').hidden = true;
+  tick();
+  persist();
   get('welcome').hidden = false;
   get('play').textContent = save.id ? 'Continue' : 'Play';
   get('play').focus();
@@ -454,15 +509,27 @@ theme.addEventListener('change', () => {
   if (level && !get('game').hidden) render(get('message').textContent);
 });
 get('home').onclick = home;
-get('help').onclick = () => get('instructions').showModal();
+get('help').onclick = () => { get('instructions').showModal(); tick(); };
+get('instructions').addEventListener('close', tick);
+get('result').addEventListener('close', tick);
+get('result').addEventListener('cancel', event => { if (preparing) event.preventDefault(); });
+if (campaign) {
+  for (const event of ['blur','focus','pagehide']) window.addEventListener(event, () => { tick(); persist(); });
+  document.addEventListener('visibilitychange', () => { tick(); persist(); });
+  setInterval(() => {
+    tick();
+    if (activeClock && lastTick - lastCheckpoint >= 15000) { persist(); lastCheckpoint = lastTick; }
+  }, 1000);
+}
 get('levels').onclick = showPicker;
 get('levels').disabled = true;
 get('play').onclick = () => {
-  const current = levels.find(entry => entry.id === save.id);
+  const current = (campaign ? save.dda.board : null) || levels.find(entry => entry.id === save.id);
   openLevel(current || levels[0], Boolean(current));
 };
 get('undo').onclick = () => {
   if (states.length < 2) return;
+  logEffort('undos', 1, true);
   states.pop();
   save.moves.pop();
   assistedCuts = [];
@@ -470,16 +537,20 @@ get('undo').onclick = () => {
   persist();
   render('Move undone.');
 };
-get('restart').onclick = () => openLevel(level);
+get('restart').onclick = () => { logEffort('resets', 1, true); openLevel(level); };
 get('assistant').onclick = () => {
   selected = null;
   assistedCuts = [];
+  tick();
+  activeClock = false;
   const plan = planAssistance(states, level.width, level.solution);
+  tick();
   if (!plan?.route.length) {
     render('Assistant could not verify a clearing route. Try undoing a cut.');
     return;
   }
   const rewound = states.length - 1 - plan.index;
+  logEffort(rewound ? 'rewinds' : 'hints');
   if (rewound) {
     states.length = plan.index + 1;
     save.moves.length = plan.index;
@@ -491,20 +562,233 @@ get('assistant').onclick = () => {
 };
 get('replay').onclick = () => { get('result').close(); openLevel(level); };
 get('next').onclick = () => {
+  if (campaign) { advanceCampaign(); return; }
   get('result').close();
+  if (lab) { loadLabBoard(); return; }
   const next = levels[levels.indexOf(level) + 1];
   if (next) openLevel(next);
   else showPicker();
 };
 
+function generateNext(candidates, seed, previous) {
+  const worker = new Worker('./generation-worker.js?v=3', { type:'module' });
+  return new Promise((resolve,reject) => {
+    const timer = setTimeout(() => { worker.terminate(); reject(Error('Generation timed out. Try again.')); }, 8000);
+    const finish = action => payload => { clearTimeout(timer); worker.terminate(); action(payload); };
+    const done = finish(resolve), fail = finish(reject);
+    worker.onmessage = ({data}) => data.board ? done(data.board) : fail(Error(data.error));
+    worker.onerror = () => fail(Error('Could not start board generation. Try again.'));
+    worker.postMessage({ candidates, seed, previous });
+  });
+}
+
+async function advanceCampaign() {
+  if (preparing) return;
+  preparing = true;
+  tick();
+  const button = get('next');
+  button.disabled = true;
+  get('replay').disabled = true;
+  const closeResult = get('result').querySelector('form button');
+  closeResult.disabled = true;
+  const detail = get('result-detail');
+  try {
+    const dda = save.dda;
+    const node = dda.node + 1;
+    let next = levels[node - 1];
+    if (!next) {
+      detail.textContent = 'Preparing the next puzzle…';
+      const seed = Math.imul(dda.seed ^ node, 2654435761) >>> 0;
+      next = await generateNext(choose(dda,node,seed),seed,dda.fingerprints);
+      dda.fingerprints = [...dda.fingerprints,next.fingerprint].slice(-32);
+    }
+    dda.node = node;
+    dda.board = next.role ? next : null;
+    get('result').close();
+    openLevel(next);
+  } catch (error) {
+    detail.textContent = error.message;
+    // Keep the complete board pinned so Next can be retried safely.
+    if (!get('result').open) get('result').showModal();
+  } finally {
+    preparing = false;
+    button.disabled = false;
+    get('replay').disabled = false;
+    closeResult.disabled = false;
+    tick();
+  }
+}
+
+const mgStages = ['Off · Fillers only','Seed','2A · Unique types','2B · Repeats'];
+
+async function loadMgBoard(width, seed, seedInput) {
+  const typesInput = get('lab-types');
+  if (!typesInput.reportValidity() || !typesInput.value) return;
+  const status = get('lab-status');
+  const button = get('lab-load');
+  const manual = {
+    seedBias: Number(get('mg-seed-bias').value) / 100,
+    chainOrientationBias: Number(get('mg-chain-bias').value) / 100,
+    chainGroupCountBias: Number(get('mg-group-bias').value) / 100,
+    minimumGroups: 4, minimumTypes: Number(typesInput.value), maximumTypes: Number(typesInput.value),
+    chainStage: Number(get('mg-stage').value),
+    islandsEnabled: get('mg-islands').checked, finalCellsEnabled: get('mg-final').checked,
+    pocketsEnabled: get('mg-pockets').checked,
+  };
+  const fullOnly = get('mg-full').checked;
+  const budCount = get('lab-buds').checked ? Number(get('lab-bud-count').value) : 0;
+  const advance = get('lab-advance').checked;
+  preparing = true;
+  button.disabled = true;
+  try {
+    for (let index = 0; index < (fullOnly ? 50 : 1); index++) {
+      const actualSeed = (seed - 1 + index) % Number(seedInput.max) + 1;
+      status.textContent = 'Generating MG seed ' + actualSeed + '…';
+      const response = await fetch('../../api/generate', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({method:'Manual',seed:actualSeed,node:1,sameTypeCycle:true,manual,
+          tuning:{boardSize:width,constructionNodes:200000,timeBudgetMilliseconds:60000}}),
+        signal:AbortSignal.timeout(65000),
+      });
+      const result = await response.json().catch(()=>null);
+      if (!response.ok) throw Error(result?.error || 'Start the Workbench server to use the MG Stage Lab.');
+      if (!result?.certified || !Array.isArray(result.cells) || !result.cells.some(Boolean)) {
+        if (fullOnly) continue;
+        throw Error(result?.diagnostic || 'MG could not verify a board for these settings.');
+      }
+      const occupied = result.cells.filter(Boolean);
+      if (fullOnly && occupied.length !== width * width) continue;
+      const base = { id:result.id, width, cells:result.cells,
+        solution:result.solution.map(({start,end})=>[start,end]) };
+      const next = addLinkedBuds(base,budCount);
+      if (!next) throw Error('Linked buds did not fit this seed. Try another seed or fewer buds.');
+      if (budCount) next.id += '-buds-' + budCount;
+      openLevel(next);
+      status.textContent = width + '×' + width + ' · seed ' + actualSeed + ' · ' +
+        mgStages[manual.chainStage] + ' · ' + occupied.length + '/' + base.cells.length +
+        ' cells · ' + new Set(occupied).size + ' types · ' + budCount + ' buds';
+      if (advance) seedInput.value = actualSeed % Number(seedInput.max) + 1;
+      return;
+    }
+    status.textContent = 'No fully filled board in 50 seeds with these settings.';
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    preparing = false;
+    button.disabled = false;
+  }
+}
+
+async function loadLabBoard() {
+  if (preparing) return;
+  const seedInput = get('lab-seed');
+  if (!seedInput.reportValidity() || !seedInput.value) return;
+  const seed = Number(seedInput.value);
+  const width = Number(get('lab-size').value);
+  if (mgLab) return loadMgBoard(width,seed,seedInput);
+  if (generatorLab) {
+    const typesInput = get('lab-types');
+    if (!typesInput.reportValidity() || !typesInput.value) return;
+    const role = get('lab-profile').value;
+    const types = Number(typesInput.value);
+    const chainLength = Number(get('lab-chain').value);
+    const fillBoard = get('lab-fill').checked;
+    const budCount = get('lab-buds').checked ? Number(get('lab-bud-count').value) : 0;
+    const status = get('lab-status');
+    if (!chainLength && !fillBoard) {
+      status.textContent = 'Choose at least one chain group or enable filling.';
+      return;
+    }
+    const family = [role,width,types,chainLength,Number(fillBoard)].join('-');
+    const button = get('lab-load');
+    preparing = true;
+    button.disabled = true;
+    status.textContent = 'Generating board…';
+    try {
+      const next = await generateNext([{ width, role, types, family, chainLength, fillBoard, budCount }],seed,[]);
+      if (budCount) next.id += '-buds-' + budCount;
+      openLevel(next);
+      const occupied = next.cells.filter(Boolean);
+      status.textContent = width + '×' + width + ' · seed ' + seed + ' · ' +
+        occupied.length + '/' + next.cells.length + ' cells · ' + new Set(occupied).size + ' types · ' + budCount + ' buds';
+      if (get('lab-advance').checked) seedInput.value = seed === Number(seedInput.max) ? 1 : seed + 1;
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      preparing = false;
+      button.disabled = false;
+    }
+    return;
+  }
+  const variant = get('lab-variant').value;
+  const pool = levels.filter(board => board.width === width && board.variant === variant);
+  if (!pool.length) {
+    get('lab-status').textContent = 'No boards available for these settings.';
+    return;
+  }
+  const index = (seed - 1) % pool.length;
+  get('lab-status').textContent = width + '×' + width + ' · seed ' + seed + ' · board ' + (index + 1) + ' of ' + pool.length;
+  openLevel(pool[index]);
+  if (get('lab-advance').checked) seedInput.value = seed === Number(seedInput.max) ? 1 : seed + 1;
+}
+
 try {
-  const response = await fetch('./levels.json?v=42');
-  if (!response.ok) throw Error('Level file unavailable');
-  levels = await response.json();
-  get('play').textContent = levels.some(entry => entry.id === save.id) ? 'Continue' : 'Play';
+  const response = generatorLab || mgLab ? null : await fetch(splitLab ? './split-lab-boards.json?v=1' : campaign ? './campaign-tutorials.json?v=1' : './levels.json?v=42');
+  if (response && !response.ok) throw Error('Level file unavailable');
+  if (response) levels = await response.json();
+  if (campaign) {
+    get('levels').hidden = true;
+    get('showcase-link').hidden = false;
+    get('generator-link').hidden = false;
+  }
+  if (generatorLab || mgLab) {
+    get('lab-heading').textContent = mgLab ? 'MG Stage Lab' : 'Runtime Generator Lab';
+    get('lab-elements').hidden = false;
+    const buds = get('lab-buds');
+    const updateBudCount = () => { get('lab-bud-count-option').hidden = !buds.checked; };
+    buds.addEventListener('change',updateBudCount);
+    updateBudCount();
+    get('lab-set-option').hidden = true;
+    get('lab-load').textContent = 'Generate board';
+  }
+  if (mgLab) {
+    for (const option of document.querySelectorAll('.mg-option')) option.hidden = false;
+    get('lab-seed').value = 20001;
+    for (const id of ['mg-stage','mg-seed-bias','mg-chain-bias','mg-group-bias']) {
+      const input = get(id);
+      const update = () => { get(id+'-value').value = id === 'mg-stage' ? mgStages[input.value] : input.value + '%'; };
+      input.addEventListener('input',update);
+      update();
+    }
+  }
+  if (generatorLab) {
+    for (const option of document.querySelectorAll('.generator-option')) option.hidden = false;
+    if (['localhost','127.0.0.1'].includes(location.hostname)) {
+      const link = get('mg-lab-link');
+      link.href = 'http://127.0.0.1:5187/game/?lab=mg';
+      link.hidden = false;
+    }
+    const chain = get('lab-chain');
+    const showLength = () => { get('lab-chain-value').value = chain.value; };
+    chain.addEventListener('input',showLength);
+    get('lab-profile').addEventListener('change',event => {
+      chain.value = { relief:2, steady:4, challenge:6 }[event.target.value];
+      showLength();
+    });
+  }
+  if (lab) {
+    get('split-lab').hidden = false;
+    get('lab-load').disabled = false;
+    get('lab-load').onclick = loadLabBoard;
+    get('levels').hidden = true;
+    get('home').onclick = () => location.assign('./');
+  }
+  get('play').textContent = (campaign && save.dda.board) || levels.some(entry => entry.id === save.id) ? 'Continue' : 'Play';
   get('play').disabled = false;
   get('levels').disabled = false;
-  if (previewLooks.includes(look)) openLevel(levels[8]);
+  if (mgLab) get('welcome').hidden = true;
+  else if (lab) await loadLabBoard();
+  else if (previewLooks.includes(look)) openLevel(levels[8]);
 } catch {
   get('load-status').textContent = 'The puzzles could not load. Refresh to try again.';
 }
