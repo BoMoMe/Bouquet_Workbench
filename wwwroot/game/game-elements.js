@@ -1,4 +1,4 @@
-import { cut, legalPath } from './rules.js?v=57';
+import { cut, legalPath } from './rules.js?v=65';
 
 function alignedSpan(a,b,width) {
   const dx=b%width-a%width, dy=Math.floor(b/width)-Math.floor(a/width);
@@ -133,4 +133,79 @@ export function addLabElements(board, rainbowCount, pivotCount, seed, emptyPivot
   }
   if (pivots.length !== pivotCount || !replay()) return null;
   return { ...board, rainbows, pivots };
+}
+
+
+export function addGlassTiles(board, maximum, seed) {
+  if (!maximum) return board;
+  const { width } = board;
+  const order = board.cells.map((_, index) => (index + seed) % board.cells.length)
+    .filter(index => {
+      const row = Math.floor(index / width);
+      const column = index % width;
+      return row > 0 && row < width - 1 && column > 0 && column < width - 1;
+    });
+  let current = {
+    ...board, buds: board.buds || board.cells.map(() => 0), glass: board.cells.map(() => 0),
+  };
+
+  function replay(layout) {
+    const steps = [];
+    let state = layout;
+    for (const move of layout.solution) {
+      const path = legalPath(state, width, ...move);
+      if (!path) return null;
+      steps.push({ state, path });
+      state = cut(state, width, ...move, path);
+    }
+    if (state.cells.some(Boolean) || state.buds.some(Boolean)) return null;
+    return { steps, end: state };
+  }
+
+  function hasCompetingCut({ state, path }, cell) {
+    const onRoute = new Set(path.cells.filter(index => state.cells[index]));
+    for (let start = 0; start < state.cells.length; start++) {
+      if (!state.cells[start]) continue;
+      for (let end = start + 1; end < state.cells.length; end++) {
+        if (!state.cells[end] || (onRoute.has(start) && onRoute.has(end))) continue;
+        if (legalPath(state, width, start, end)?.cells.includes(cell)) return true;
+      }
+    }
+    return false;
+  }
+
+  let route = replay(current);
+  if (!route) return null;
+  for (let added = 0; added < maximum; added++) {
+    let best = null;
+    let bestScore = -1;
+    for (const cell of order) {
+      if (current.glass[cell] || current.buds[cell] || current.rainbows?.[cell]) continue;
+      const candidate = { ...current, cells: [...current.cells], glass: [...current.glass], solution: [...current.solution] };
+      candidate.glass[cell] = 1;
+      if (candidate.cells[cell]) {
+        const step = route.steps.findIndex(({ state, path }) => state.cells[cell] && path.cells.includes(cell));
+        if (step === -1) continue;
+        const { state, path } = route.steps[step];
+        const survivors = path.cells.filter(index => index !== cell && state.cells[index]);
+        if (survivors.length < 2) continue;
+        candidate.cells[cell] = 0;
+        candidate.solution[step] = [survivors[0], survivors.at(-1)];
+      }
+      const verified = replay(candidate);
+      if (!verified || verified.end.glass.some((value, index) => candidate.glass[index] && value !== 2)) continue;
+      const firstUse = verified.steps.findIndex(({ path }) => path.cells.includes(cell));
+      const competing = hasCompetingCut(verified.steps[firstUse], cell);
+      const score = (competing ? 2 : 0) + (firstUse < 3 ? 1 : 0);
+      if (score > bestScore) {
+        best = { candidate, verified };
+        bestScore = score;
+        if (score === 3) break;
+      }
+    }
+    if (!best) return added ? current : null;
+    current = best.candidate;
+    route = best.verified;
+  }
+  return current;
 }

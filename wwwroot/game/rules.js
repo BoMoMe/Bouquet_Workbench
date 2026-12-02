@@ -30,6 +30,7 @@ export function legalPath(state, width, start, end) {
   for (const path of paths(state, width, start, end)) {
     let type = 0;
     const clear = path.cells.every(index => {
+      if (state.glass?.[index] === 2) return false;
       const flower = state.cells[index];
       if (!flower || state.rainbows?.[index]) return true;
       if (!type) type = flower;
@@ -44,7 +45,9 @@ export function cut(state, width, start, end, path = legalPath(state, width, sta
   if (!path) return null;
   const next = { ...state, cells: [...state.cells], buds: [...state.buds] };
   if (state.rainbows) next.rainbows = [...state.rainbows];
+  if (state.glass) next.glass = [...state.glass];
   for (const index of path.cells) {
+    if (next.glass?.[index] === 1) next.glass[index] = 2;
     if (!state.cells[index]) continue;
     next.cells[index] = next.buds[index];
     next.buds[index] = 0;
@@ -87,7 +90,7 @@ export function findRoute(current, width, reference, deadline) {
       limited = true;
       return false;
     }
-    const key = JSON.stringify([state.cells, state.buds, state.rainbows]);
+    const key = JSON.stringify([state.cells, state.buds, state.rainbows, state.glass]);
     if (dead.has(key)) return false;
     for (const [a, b, next] of legalCuts(state, width)) {
       const suffix = canClear(next);
