@@ -1,44 +1,68 @@
-export function cut(state, width, start, end) {
-  const flower = state.cells[start];
-  if (start === end || !flower || state.cells[end] !== flower) return null;
+function span(width, start, end) {
+  if (start === end) return null;
   const dx = end % width - start % width;
   const dy = Math.floor(end / width) - Math.floor(start / width);
   if (dx && dy && Math.abs(dx) !== Math.abs(dy)) return null;
   const step = Math.sign(dx) + width * Math.sign(dy);
-  const removed = [];
-  for (let offset = 0; offset <= Math.max(Math.abs(dx), Math.abs(dy)); offset++) {
-    const index = start + offset * step;
-    const current = state.cells[index];
-    if (current && current !== flower) return null;
-    if (current) removed.push(index);
+  return Array.from({ length: Math.max(Math.abs(dx), Math.abs(dy)) + 1 }, (_, offset) => start + offset * step);
+}
+
+function matchesEnds(state, start, end) {
+  return start !== end && state.cells[start] && state.cells[end] &&
+    (state.cells[start] === state.cells[end] || state.rainbows?.[start] || state.rainbows?.[end]);
+}
+
+function* paths(state, width, start, end) {
+  if (!matchesEnds(state, start, end)) return;
+  const straight = span(width, start, end);
+  if (straight) yield { points: [start, end], cells: straight };
+  for (const pivot of state.pivots || []) {
+    const first = span(width, start, pivot);
+    const second = span(width, pivot, end);
+    if (!first || !second) continue;
+    const cells = [...first, ...second.slice(1)];
+    if (new Set(cells).size !== cells.length || (straight && cells.every(cell => straight.includes(cell)))) continue;
+    yield { points: [start, pivot, end], cells };
   }
-  const next = { cells: [...state.cells], buds: [...state.buds] };
-  for (const index of removed) {
+}
+
+export function legalPath(state, width, start, end) {
+  for (const path of paths(state, width, start, end)) {
+    let type = 0;
+    const clear = path.cells.every(index => {
+      const flower = state.cells[index];
+      if (!flower || state.rainbows?.[index]) return true;
+      if (!type) type = flower;
+      return type === flower;
+    });
+    if (clear) return path;
+  }
+  return null;
+}
+
+export function cut(state, width, start, end, path = legalPath(state, width, start, end)) {
+  if (!path) return null;
+  const next = { ...state, cells: [...state.cells], buds: [...state.buds] };
+  if (state.rainbows) next.rainbows = [...state.rainbows];
+  for (const index of path.cells) {
+    if (!state.cells[index]) continue;
     next.cells[index] = next.buds[index];
     next.buds[index] = 0;
+    if (next.rainbows) next.rainbows[index] = false;
   }
   return next;
 }
 
-// Potential cuts follow an axis and match the visible starting type.
+export function possiblePath(state, width, start, end) {
+  return paths(state, width, start, end).next().value;
+}
+
 export function alignedTargets(state, width, start) {
-  const type = state.cells[start];
-  if (!type) return [];
-  return state.cells.flatMap((other, end) => {
-    if (end === start || other !== type) return [];
-    const dx = end % width - start % width;
-    const dy = Math.floor(end / width) - Math.floor(start / width);
-    return !dx || !dy || Math.abs(dx) === Math.abs(dy) ? [end] : [];
-  });
+  return state.cells.flatMap((_, end) => possiblePath(state, width, start, end) ? [end] : []);
 }
 
 export function legalTargets(state, width, start) {
-  if (!state.cells[start]) return [];
-  const targets = [];
-  for (let end = 0; end < state.cells.length; end++) {
-    if (cut(state, width, start, end)) targets.push(end);
-  }
-  return targets;
+  return state.cells.flatMap((_, end) => legalPath(state, width, start, end) ? [end] : []);
 }
 
 // Try the reference route first, then search alternate cuts within a small budget.
@@ -63,7 +87,7 @@ export function findRoute(current, width, reference, deadline) {
       limited = true;
       return false;
     }
-    const key = state.cells.join('') + '/' + state.buds.join('');
+    const key = JSON.stringify([state.cells, state.buds, state.rainbows]);
     if (dead.has(key)) return false;
     for (const [a, b, next] of legalCuts(state, width)) {
       const suffix = canClear(next);
@@ -86,7 +110,6 @@ function* legalCuts(state, width) {
   for (let a = 0; a < state.cells.length; a++) {
     if (!state.cells[a]) continue;
     for (let b = a + 1; b < state.cells.length; b++) {
-      if (state.cells[a] !== state.cells[b]) continue;
       const next = cut(state, width, a, b);
       if (next) yield [a, b, next];
     }

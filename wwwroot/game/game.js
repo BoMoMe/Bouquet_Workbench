@@ -1,6 +1,6 @@
-import { addLinkedBuds } from './game-elements.js?v=2';
+import { addLabElements, addLinkedBuds } from './game-elements.js?v=3';
 import { choose, interval, record } from './progression.js?v=1';
-import { alignedTargets, cut, legalTargets, planAssistance } from './rules.js?v=52';
+import { alignedTargets, cut, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=57';
 
 const params = new URLSearchParams(location.search);
 const look = params.get('look');
@@ -208,11 +208,14 @@ function render(message = '', focus = null) {
     tile.className = type ? 'tile' : 'tile empty';
     if (showGuideSource && index === selected) tile.classList.add('guide-source');
     if (hint?.includes(index)) tile.classList.add('hint');
+    if (state.rainbows?.[index]) tile.classList.add('rainbow');
+    if (state.pivots?.includes(index)) tile.classList.add('pivot');
     tile.disabled = !type;
     tile.dataset.cell = index;
     tile.setAttribute('aria-pressed', String(index === selected));
     tile.setAttribute('aria-label', 'Row ' + (Math.floor(index / level.width) + 1) +
-      ', column ' + (index % level.width + 1) + ', ' + (pieceNames[type] || 'empty') +
+      ', column ' + (index % level.width + 1) + ', ' + (state.rainbows?.[index] ? 'rainbow flower' : pieceNames[type] || 'empty') +
+      (state.pivots?.includes(index) ? ', pivot cell' : '') +
       (state.buds[index] ? (showBudColors.checked ? ', bud reveals ' + pieceNames[state.buds[index]] : ', hidden bud') : '') +
       (targets.includes(index) ? ', legal cut target' : '') +
       (hint?.includes(index) ? ', Assistant target' : ''));
@@ -251,7 +254,7 @@ function openLevel(next, resume = false) {
   }
   const moves = resume && save.id === next.id ? [...save.moves] : [];
   level = next;
-  states = [{ cells: next.cells, buds: next.buds || next.cells.map(() => 0) }];
+  states = [{ cells: next.cells, buds: next.buds || next.cells.map(() => 0), rainbows: next.rainbows, pivots: next.pivots }];
   selected = pointer = null;
   dragConnector.hidden = true;
   assistedCuts = [];
@@ -302,31 +305,33 @@ function positionLine(line, start, end, container) {
   line.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
 }
 
+function guideSegments(points, className, layer, color, blocked = false) {
+  return points.slice(1).map((end, index) => {
+    const line = document.createElement('span');
+    line.className = className;
+    if (color) line.style[blocked ? 'borderColor' : 'backgroundColor'] = color;
+    positionLine(line, points[index], end, layer);
+    return line;
+  });
+}
+
 function drawGuides(targets) {
   const usePieceColor = octagonLooks.includes(activeLook) && showDragConnector.checked;
   const targetLayer = usePieceColor ? tapConnectors : guides;
   const potential = selected !== null && !assistedCuts.length
     ? alignedTargets(states.at(-1), level.width, selected) : [];
-  const targetLines = potential.map(end => {
-    const line = document.createElement('span');
+  const state = states.at(-1);
+  const targetLines = potential.flatMap(end => {
     const blocked = !targets.includes(end);
-    line.className = blocked ? 'cut-guide blocked-guide' : 'cut-guide';
-    if (usePieceColor) {
-      const color = colors[states.at(-1).cells[selected]];
-      if (blocked) line.style.borderColor = color;
-      else line.style.backgroundColor = color;
-    }
-    positionLine(line, selected, end, targetLayer);
-    return line;
+    const path = blocked ? possiblePath(state, level.width, selected, end) : legalPath(state, level.width, selected, end);
+    const color = usePieceColor ? colors[state.cells[selected]] : null;
+    return guideSegments(path.points, blocked ? 'cut-guide blocked-guide' : 'cut-guide', targetLayer, color, blocked);
   });
   tapConnectors.replaceChildren(...(usePieceColor ? targetLines : []));
   const lines = usePieceColor ? [] : targetLines;
   if (assistedCuts.length) {
-    const [start, end] = assistedCuts[0];
-    const line = document.createElement('span');
-    line.className = 'cut-guide assistant-guide';
-    positionLine(line, start, end, guides);
-    lines.push(line);
+    const path = legalPath(state, level.width, ...assistedCuts[0]);
+    if (path) lines.push(...guideSegments(path.points, 'cut-guide assistant-guide', guides));
   }
   guides.replaceChildren(...lines);
 }
@@ -358,10 +363,10 @@ function playCollectFeedback(before, after) {
   if (reducedMotion.matches) return;
   let collected = 0;
   before.cells.forEach((type, index) => {
-    if (!type || type === after.cells[index]) return;
+    if (!type || (type === after.cells[index] && before.rainbows?.[index] === after.rainbows?.[index])) return;
     const tile = board.children[index];
     const ghost = document.createElement('span');
-    ghost.className = 'shape collected-piece';
+    ghost.className = before.rainbows?.[index] ? 'shape collected-piece rainbow-piece' : 'shape collected-piece';
     ghost.dataset.primitive = buttonShapes[type].replace(' ', '-');
     ghost.setAttribute('aria-hidden', 'true');
     ghost.style.setProperty('--piece', colors[type]);
@@ -383,8 +388,9 @@ function choosePiece(end, start = selected) {
     board.children[end].classList.add('tap-feedback');
     return;
   }
-  const after = cut(state, level.width, start, end);
-  trace(start, end, Boolean(after));
+  const path = legalPath(state, level.width, start, end);
+  const after = cut(state, level.width, start, end, path);
+  if (!path || path.points.length === 2) trace(start, end, Boolean(after));
   selected = null;
   if (!after) {
     render('That cut needs matching ends and a clear line.', end);
@@ -394,7 +400,7 @@ function choosePiece(end, start = selected) {
   }
   const hint = assistedCuts[0];
   const expected = hint && cut(state, level.width, ...hint);
-  if (expected && after.cells.every((type, i) => type === expected.cells[i] && after.buds[i] === expected.buds[i])) {
+  if (expected && after.cells.every((type, i) => type === expected.cells[i] && after.buds[i] === expected.buds[i] && after.rainbows?.[i] === expected.rainbows?.[i])) {
     assistedCuts.shift();
   } else {
     assistedCuts = [];
@@ -425,6 +431,7 @@ board.addEventListener('pointerdown', event => {
 });
 function clearDragPreview() {
   dragConnector.hidden = true;
+  dragConnector.parentElement.querySelectorAll(".pivot-drag-segment").forEach(line => line.remove());
   for (const tile of board.querySelectorAll('.drag-match')) tile.classList.remove('drag-match');
 }
 
@@ -438,15 +445,20 @@ window.addEventListener('pointermove', event => {
   if (end < 0 || end === pointer.start) return;
 
   const state = states.at(-1);
-  const preview = cut(state, level.width, pointer.start, end);
+  const path = legalPath(state, level.width, pointer.start, end);
+  const preview = cut(state, level.width, pointer.start, end, path);
   if (!preview) return;
   state.cells.forEach((type, index) => {
-    if (type !== preview.cells[index] || state.buds[index] !== preview.buds[index]) {
+    if (type !== preview.cells[index] || state.buds[index] !== preview.buds[index] || state.rainbows?.[index] !== preview.rainbows?.[index]) {
       board.children[index].classList.add('drag-match');
     }
   });
   if (octagonLooks.includes(activeLook) && showDragConnector.checked) {
-    positionLine(dragConnector, pointer.start, end, dragConnector.parentElement);
+    positionLine(dragConnector, pointer.start, path.points[1], dragConnector.parentElement);
+    if (path.points.length === 3) {
+      const layer = dragConnector.parentElement;
+      layer.append(...guideSegments(path.points.slice(1), 'cut-guide pivot-drag-segment', layer, colors[state.cells[pointer.start]]));
+    }
     dragConnector.style.backgroundColor = colors[state.cells[pointer.start]];
     dragConnector.hidden = false;
   }
@@ -676,6 +688,9 @@ async function loadMgBoard(width, seed, seedInput) {
   };
   const fullOnly = get('mg-full').checked;
   const budCount = get('lab-buds').checked ? Number(get('lab-bud-count').value) : 0;
+  const elementCount = name => get('lab-' + name).checked ? Number(get('lab-' + name + '-count').value) : 0;
+  const rainbowCount = elementCount('rainbows');
+  const pivotCount = elementCount('pivots');
   const advance = get('lab-advance').checked;
   preparing = true;
   button.disabled = true;
@@ -694,13 +709,16 @@ async function loadMgBoard(width, seed, seedInput) {
       if (fullOnly && occupied.length !== width * width) continue;
       const base = { id:result.id, width, cells:result.cells,
         solution:result.solution.map(({start,end})=>[start,end]) };
-      const next = addLinkedBuds(base,budCount);
-      if (!next) throw Error('Linked buds did not fit this seed. Try another seed or fewer buds.');
+      const withBuds = addLinkedBuds(base,budCount);
+      if (!withBuds) throw Error('Linked buds did not fit this seed. Try another seed or fewer buds.');
+      const next = addLabElements(withBuds, rainbowCount, pivotCount, actualSeed);
+      if (!next) throw Error('Could not place these elements while preserving a clearing solution.');
       if (budCount) next.id += '-buds-' + budCount;
+      if (rainbowCount || pivotCount) next.id += '-rainbows-' + rainbowCount + '-pivots-' + pivotCount;
       openLevel(next);
       status.textContent = width + '×' + width + ' · seed ' + actualSeed + ' · ' +
         mgStages[manual.chainStage] + ' · ' + occupied.length + '/' + base.cells.length +
-        ' cells · ' + new Set(occupied).size + ' types · ' + budCount + ' buds';
+        ' cells · ' + new Set(occupied).size + ' types · ' + budCount + ' buds' + (rainbowCount || pivotCount ? ' · ' + rainbowCount + ' rainbows · ' + pivotCount + ' pivots' : '');
       if (advance) seedInput.value = actualSeed % Number(seedInput.max) + 1;
       return;
     }
@@ -744,10 +762,12 @@ try {
   if (mgLab) {
     get('lab-heading').textContent = 'MG Stage Lab';
     get('lab-elements').hidden = false;
-    const buds = get('lab-buds');
-    const updateBudCount = () => { get('lab-bud-count-option').hidden = !buds.checked; };
-    buds.addEventListener('change',updateBudCount);
-    updateBudCount();
+    for (const [name, option] of [['buds', 'bud'], ['rainbows', 'rainbows'], ['pivots', 'pivots']]) {
+      const toggle = get('lab-' + name);
+      const updateCount = () => { get('lab-' + option + '-count-option').hidden = !toggle.checked; };
+      toggle.addEventListener('change', updateCount);
+      updateCount();
+    }
     get('lab-set-option').hidden = true;
     get('lab-load').textContent = 'Generate board';
   }

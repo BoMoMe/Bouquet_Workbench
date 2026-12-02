@@ -169,3 +169,12 @@ dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px so
 }
 
 .cut-guide.blocked-guide,#tap-connectors .cut-guide.blocked-guide{height:0;margin-top:-1px;border-top:2px dotted var(--accent);border-radius:0;background:none;opacity:.55}
+
+#board .rainbow > .shape:not(.collected-piece),#board .rainbow-piece{
+  background:conic-gradient(#ef5261,#ffcd42,#49c688,#52aaff,#a86fe5,#ef5261)
+}
+.tile.pivot::before{
+  content:"";position:absolute;top:5%;left:5%;width:12%;aspect-ratio:1;z-index:2;
+  background:#ffd057;border:1px solid #513600;border-radius:2px;transform:rotate(45deg);pointer-events:none
+}
+.cut-guide.pivot-drag-segment{height:var(--connector-width,5px);margin-top:calc(var(--connector-width,5px) / -2)}

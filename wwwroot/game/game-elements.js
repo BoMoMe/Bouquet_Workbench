@@ -1,4 +1,4 @@
-import { cut } from './rules.js?v=25';
+import { cut, legalPath } from './rules.js?v=57';
 
 function alignedSpan(a,b,width) {
   const dx=b%width-a%width, dy=Math.floor(b/width)-Math.floor(a/width);
@@ -85,4 +85,51 @@ export function addLinkedBuds(board,count) {
     return null;
   }
   return search(0);
+}
+
+
+export function addLabElements(board, rainbowCount, pivotCount, seed) {
+  if (!rainbowCount && !pivotCount) return board;
+  const { cells, width, solution } = board;
+  const buds = board.buds || cells.map(() => 0);
+  const rainbows = cells.map(() => false);
+  const pivots = [];
+  const order = cells.map((_, index) => (index + seed) % cells.length);
+
+  function replay() {
+    const states = [{ cells, buds, rainbows, pivots }];
+    for (const [start, end] of solution) {
+      const next = cut(states.at(-1), width, start, end);
+      if (!next) return null;
+      states.push(next);
+    }
+    const last = states.at(-1);
+    return last.cells.some(Boolean) || last.buds.some(Boolean) ? null : states;
+  }
+
+  let added = 0;
+  for (const index of order) {
+    if (added === rainbowCount) break;
+    if (!cells[index]) continue;
+    rainbows[index] = true;
+    if (replay()) added++;
+    else rainbows[index] = false;
+  }
+  if (added !== rainbowCount) return null;
+  if (pivotCount) {
+    const states = replay();
+    const useful = order.filter(index => states.some(state => {
+      const withPivot = { ...state, pivots: [index] };
+      return state.cells.some((type, start) => type && state.cells.some((other, end) =>
+        other && end > start && legalPath(withPivot, width, start, end)?.points.length === 3));
+    }));
+    for (const index of [...useful, ...order.filter(index => !useful.includes(index))]) {
+      if (pivots.length === pivotCount) break;
+      pivots.push(index);
+      pivots.sort((a, b) => a - b);
+      if (!replay()) pivots.splice(pivots.indexOf(index), 1);
+    }
+  }
+  if (pivots.length !== pivotCount || !replay()) return null;
+  return { ...board, rainbows, pivots };
 }
