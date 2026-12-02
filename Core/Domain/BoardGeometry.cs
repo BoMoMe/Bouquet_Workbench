@@ -4,13 +4,13 @@ namespace Bomome.Bouquet.Domain
 {
     public static class BoardGeometry
     {
-        public const int MinimumSize = 5;
+        public const int MinimumSize = 3;
         public const int MaximumSize = 7;
 
         public static void ValidateSize(int size)
         {
             if (size < MinimumSize || size > MaximumSize)
-                throw new ArgumentOutOfRangeException(nameof(size), "Board size must be between five and seven.");
+                throw new ArgumentOutOfRangeException(nameof(size), "Board size must be between three and seven.");
         }
 
         public static int[] Trace(int size, int start, int end)

@@ -10,7 +10,7 @@ if (mgLab) document.documentElement.dataset.lab = 'mg';
 const lab = splitLab || mgLab;
 const previewLooks = ['paper', 'tracks', 'wells', 'night', 'graphite', 'octagons', 'faceted'];
 const campaign = !lab && !previewLooks.includes(look) && params.get('mode') !== 'showcase';
-const playerLooks = ['night', 'buttons', 'graphite', 'octagons', 'faceted'];
+const playerLooks = ['night', 'petals', 'buttons', 'graphite', 'octagons', 'faceted'];
 const octagonLooks = ['octagons', 'faceted'];
 const themeKey = 'bloomline.theme.v1';
 let savedLook;
@@ -26,6 +26,7 @@ const storageKey = campaign ? 'bloomline.generated-campaign.v1' : mgLab ? 'bloom
 const palettes = {
   night: ['', '#5c86f1', '#a36bdf', '#f5c94f', '#ed6264', '#66ad59', '#f4a1cf', '#42d4ca', '#f0ebe3'],
   buttons: ['', '#437de0', '#a668de', '#f6c329', '#ed484d', '#26ad67', '#eb72b1', '#22b9c4', '#f08c31'],
+  petals: ['', '#4e83df', '#a35ed5', '#ffd333', '#f6323a', '#53c049', '#f675b4', '#22b9c4', '#f08c31'],
   graphite: ['', '#111111', '#292929', '#414141', '#575757', '#232323', '#373737', '#1b1b1b', '#4b4b4b'],
   other: ['', '#376bb8', '#8150b2', '#c68b21', '#cb514b', '#3f8454', '#b74888', '#278e94', '#7c822d'],
 };
@@ -40,11 +41,11 @@ function applyLook() {
   document.querySelector('meta[name="theme-color"]').content =
     getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
   colors = palettes[octagonLooks.includes(activeLook) ? 'buttons' : activeLook] ?? palettes.other;
-  const lastColor = ['buttons', ...octagonLooks].includes(activeLook) ? 'orange' : activeLook === 'night' ? 'ivory' : 'olive';
+  const lastColor = ['buttons', 'petals', ...octagonLooks].includes(activeLook) ? 'orange' : activeLook === 'night' ? 'ivory' : 'olive';
   const swatchNames = activeLook === 'graphite' ? graphiteShades : [...colorNames, lastColor];
   const usesButtonShapes = activeLook === 'buttons' || activeLook === 'graphite';
   pieceNames = swatchNames.map((name, type) =>
-    name ? name + ' ' + (usesButtonShapes ? buttonShapes[type] : octagonLooks.includes(activeLook) ? 'octagon' : 'circle') : '');
+    name ? name + ' ' + (usesButtonShapes ? buttonShapes[type] : octagonLooks.includes(activeLook) ? 'octagon' : activeLook === 'petals' ? 'flower' : 'circle') : '');
 }
 applyLook();
 const theme = get('theme');
@@ -117,7 +118,7 @@ try {
 } catch {}
 
 function updatePieceSize() {
-  const defaults = { night: 66, buttons: 70, graphite: 66, octagons: 70, faceted: 70, paper: 62, tracks: 59, wells: 62 };
+  const defaults = { night: 66, petals: 88, buttons: 70, graphite: 66, octagons: 70, faceted: 70, paper: 62, tracks: 59, wells: 62 };
   const size = customSize ?? defaults[activeLook];
   pieceSize.value = size;
   get('piece-size-value').value = size + '%';
@@ -225,6 +226,7 @@ function render(message = '', focus = null) {
       shape.className = 'shape';
       shape.dataset.primitive = buttonShapes[type].replace(' ', '-');
       shape.setAttribute('aria-hidden', 'true');
+      shape.dataset.flower = type;
       tile.append(shape);
     }
     if (state.buds[index]) {
@@ -373,6 +375,7 @@ function playCollectFeedback(before, after) {
     ghost.style.setProperty('--collect-delay', Math.min(collected++ * 17, 65) + 'ms');
     ghost.addEventListener('animationend', () => ghost.remove(), { once: true });
     ghost.addEventListener('animationcancel', () => ghost.remove(), { once: true });
+    ghost.dataset.flower = type;
     tile.append(ghost);
     if (after.cells[index]) tile.classList.add('bloomed');
   });
@@ -681,7 +684,7 @@ async function loadMgBoard(width, seed, seedInput) {
     seedBias: Number(get('mg-seed-bias').value) / 100,
     chainOrientationBias: Number(get('mg-chain-bias').value) / 100,
     chainGroupCountBias: Number(get('mg-group-bias').value) / 100,
-    minimumGroups: 4, minimumTypes: Number(typesInput.value), maximumTypes: Number(typesInput.value),
+    minimumGroups: Math.min(width - 1, 4), minimumTypes: Number(typesInput.value), maximumTypes: Number(typesInput.value),
     chainStage: Number(get('mg-stage').value),
     islandsEnabled: get('mg-islands').checked, finalCellsEnabled: get('mg-final').checked,
     pocketsEnabled: get('mg-pockets').checked,
@@ -781,6 +784,14 @@ try {
   }
   if (mgLab) {
     for (const option of document.querySelectorAll('.mg-option')) option.hidden = false;
+    const size = get('lab-size');
+    const types = get('lab-types');
+    for (const width of [4, 3]) size.prepend(new Option(width + '×' + width, width));
+    size.addEventListener('change', () => {
+      const width = Number(size.value);
+      types.max = width < 5 ? width : 8;
+      if (Number(types.value) > Number(types.max)) types.value = width - 1;
+    });
     get('lab-seed').value = 20001;
     for (const id of ['mg-stage','mg-seed-bias','mg-chain-bias','mg-group-bias']) {
       const input = get(id);

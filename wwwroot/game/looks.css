@@ -112,7 +112,7 @@
 
 
 
-:root:is([data-look="buttons"],[data-look="octagons"],[data-look="faceted"]) {
+:root:is([data-look="petals"],[data-look="buttons"],[data-look="octagons"],[data-look="faceted"]) {
 
   --page:#f1ecf7; --ink:#372952; --muted:#625471; --line:#d7c8e6;
 
@@ -215,4 +215,26 @@
 [data-look="faceted"] .shape::after {
   inset:9% 9% 15%;
   background:linear-gradient(145deg,color-mix(in srgb,var(--piece) 86%,white),var(--piece) 52%,color-mix(in srgb,var(--piece) 87%,black));
+}
+
+
+[data-look="petals"] #board .shape[data-flower] {
+  border-radius:0;
+  background:transparent url('./illustrated-flowers.png?v=2') var(--sprite-x) var(--sprite-y, 0%) / 400% 200% no-repeat;
+}
+[data-look="petals"] #board .shape[data-flower="1"],
+[data-look="petals"] #board .shape[data-flower="5"] { --sprite-x:0%; }
+[data-look="petals"] #board .shape[data-flower="2"],
+[data-look="petals"] #board .shape[data-flower="6"] { --sprite-x:33.333333%; }
+[data-look="petals"] #board .shape[data-flower="3"],
+[data-look="petals"] #board .shape[data-flower="7"] { --sprite-x:66.666667%; }
+[data-look="petals"] #board .shape[data-flower="4"],
+[data-look="petals"] #board .shape[data-flower="8"] { --sprite-x:100%; }
+[data-look="petals"] #board .shape[data-flower]:is([data-flower="5"],[data-flower="6"],[data-flower="7"],[data-flower="8"]) {
+  --sprite-y:100%;
+}
+[data-look="petals"] #board .rainbow > .shape[data-flower]:not(.collected-piece),
+[data-look="petals"] #board .shape.rainbow-piece[data-flower] {
+  border-radius:50%;
+  background:conic-gradient(#ef5261,#ffcd42,#49c688,#52aaff,#a86fe5,#ef5261);
 }
