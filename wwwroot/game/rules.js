@@ -20,6 +20,18 @@ export function cut(state, width, start, end) {
   return next;
 }
 
+// Potential cuts follow an axis and match the visible starting type.
+export function alignedTargets(state, width, start) {
+  const type = state.cells[start];
+  if (!type) return [];
+  return state.cells.flatMap((other, end) => {
+    if (end === start || other !== type) return [];
+    const dx = end % width - start % width;
+    const dy = Math.floor(end / width) - Math.floor(start / width);
+    return !dx || !dy || Math.abs(dx) === Math.abs(dy) ? [end] : [];
+  });
+}
+
 export function legalTargets(state, width, start) {
   if (!state.cells[start]) return [];
   const targets = [];

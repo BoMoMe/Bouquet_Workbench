@@ -1,6 +1,6 @@
 import { addLinkedBuds } from './game-elements.js?v=1';
 import { choose, interval, record } from './progression.js?v=1';
-import { cut, legalTargets, planAssistance } from './rules.js?v=25';
+import { alignedTargets, cut, legalTargets, planAssistance } from './rules.js?v=52';
 
 const params = new URLSearchParams(location.search);
 const look = params.get('look');
@@ -193,6 +193,7 @@ function render(message = '', focus = null) {
   const state = states.at(-1);
   const hint = assistedCuts[0];
   const targets = hint || selected === null ? [] : legalTargets(state, level.width, selected);
+  const showGuideSource = !hint && selected !== null && alignedTargets(state, level.width, selected).length > 0;
   const left = state.cells.filter(Boolean).length + state.buds.filter(Boolean).length;
   const number = campaign ? save.dda.node : levels.indexOf(level) + 1;
   get('level-number').textContent = lab ? 'Lab board' : 'Level ' + number;
@@ -206,7 +207,7 @@ function render(message = '', focus = null) {
   board.replaceChildren(...state.cells.map((type, index) => {
     const tile = document.createElement('button');
     tile.className = type ? 'tile' : 'tile empty';
-    if (targets.includes(index)) tile.classList.add('guide-target');
+    if (showGuideSource && index === selected) tile.classList.add('guide-source');
     if (hint?.includes(index)) tile.classList.add('hint');
     tile.disabled = !type;
     tile.dataset.cell = index;
@@ -305,10 +306,17 @@ function positionLine(line, start, end, container) {
 function drawGuides(targets) {
   const usePieceColor = octagonLooks.includes(activeLook) && showDragConnector.checked;
   const targetLayer = usePieceColor ? tapConnectors : guides;
-  const targetLines = targets.map(end => {
+  const potential = selected !== null && !assistedCuts.length
+    ? alignedTargets(states.at(-1), level.width, selected) : [];
+  const targetLines = potential.map(end => {
     const line = document.createElement('span');
-    line.className = 'cut-guide';
-    if (usePieceColor) line.style.backgroundColor = colors[states.at(-1).cells[selected]];
+    const blocked = !targets.includes(end);
+    line.className = blocked ? 'cut-guide blocked-guide' : 'cut-guide';
+    if (usePieceColor) {
+      const color = colors[states.at(-1).cells[selected]];
+      if (blocked) line.style.borderColor = color;
+      else line.style.backgroundColor = color;
+    }
     positionLine(line, selected, end, targetLayer);
     return line;
   });

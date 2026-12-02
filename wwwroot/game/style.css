@@ -67,7 +67,7 @@ dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px so
 
 #guides{position:absolute;inset:0;pointer-events:none;z-index:3}
 .cut-guide{position:absolute;height:2px;border-radius:2px;transform-origin:left center;background:var(--accent);opacity:.8}
-.tile.guide-target::after{content:"";position:absolute;inset:7%;border:2px solid var(--accent);border-radius:50%;pointer-events:none;z-index:2}
+.tile.guide-source::after{content:"";position:absolute;inset:7%;border:2px solid var(--accent);border-radius:50%;pointer-events:none;z-index:2}
 
 /* Feedback stays on the pieces so cells and hit areas do not move. */
 #trace{z-index:4}
@@ -167,3 +167,5 @@ dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px so
   [data-lab="mg"] .lab-fields select,[data-lab="mg"] .lab-fields input{width:100%}
   [data-lab="mg"] #lab-load{width:100%;margin-left:0}
 }
+
+.cut-guide.blocked-guide,#tap-connectors .cut-guide.blocked-guide{height:0;margin-top:-1px;border-top:2px dotted var(--accent);border-radius:0;background:none;opacity:.55}
