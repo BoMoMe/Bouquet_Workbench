@@ -7,6 +7,7 @@ const look = params.get('look');
 const splitLab = params.get('lab') === 'split';
 const generatorLab = params.get('lab') === 'generator';
 const mgLab = params.get('lab') === 'mg';
+if (mgLab) document.documentElement.dataset.lab = 'mg';
 const lab = splitLab || generatorLab || mgLab;
 const previewLooks = ['paper', 'tracks', 'wells', 'night', 'graphite', 'octagons', 'faceted'];
 const campaign = !lab && !previewLooks.includes(look) && params.get('mode') !== 'showcase';
