@@ -5,10 +5,9 @@ import { alignedTargets, cut, legalTargets, planAssistance } from './rules.js?v=
 const params = new URLSearchParams(location.search);
 const look = params.get('look');
 const splitLab = params.get('lab') === 'split';
-const generatorLab = params.get('lab') === 'generator';
-const mgLab = params.get('lab') === 'mg';
-if (mgLab || generatorLab) document.documentElement.dataset.lab = mgLab ? 'mg' : 'generator';
-const lab = splitLab || generatorLab || mgLab;
+const mgLab = ['mg', 'generator'].includes(params.get('lab'));
+if (mgLab) document.documentElement.dataset.lab = 'mg';
+const lab = splitLab || mgLab;
 const previewLooks = ['paper', 'tracks', 'wells', 'night', 'graphite', 'octagons', 'faceted'];
 const campaign = !lab && !previewLooks.includes(look) && params.get('mode') !== 'showcase';
 const playerLooks = ['night', 'buttons', 'graphite', 'octagons', 'faceted'];
@@ -23,7 +22,7 @@ const board = get('board');
 const guides = get('guides');
 const tapConnectors = get('tap-connectors');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const storageKey = campaign ? 'bloomline.generated-campaign.v1' : mgLab ? 'bloomline.mg-lab.v1' : generatorLab ? 'bloomline.generator-lab.v1' : splitLab ? 'bloomline.split-lab.v1' : previewLooks.includes(look) ? 'bloomline.look-preview.v1' : 'bloomline.progress.v1';
+const storageKey = campaign ? 'bloomline.generated-campaign.v1' : mgLab ? 'bloomline.mg-lab.v1' : splitLab ? 'bloomline.split-lab.v1' : previewLooks.includes(look) ? 'bloomline.look-preview.v1' : 'bloomline.progress.v1';
 const palettes = {
   night: ['', '#5c86f1', '#a36bdf', '#f5c94f', '#ed6264', '#66ad59', '#f4a1cf', '#42d4ca', '#f0ebe3'],
   buttons: ['', '#437de0', '#a668de', '#f6c329', '#ed484d', '#26ad67', '#eb72b1', '#22b9c4', '#f08c31'],
@@ -630,6 +629,37 @@ async function advanceCampaign() {
 
 const mgStages = ['Off · Fillers only','Seed','2A · Unique types','2B · Repeats'];
 
+let browserMg;
+let mgWorker;
+async function generateMg(request) {
+  browserMg ??= fetch('./mg-runtime/_framework/dotnet.js', { method:'HEAD' })
+    .then(response => response.ok);
+  if (await browserMg) {
+    const worker = mgWorker ??= new Worker('./mg-worker.js?v=1', { type:'module' });
+    return new Promise((resolve, reject) => {
+      const finish = (callback, value) => {
+        clearTimeout(timeout);
+        if (callback === reject) {
+          worker.terminate();
+          mgWorker = null;
+        }
+        callback(value);
+      };
+      const timeout = setTimeout(() => finish(reject, Error('MG generation timed out.')), 75000);
+      worker.onmessage = ({ data }) => data.error ? finish(reject, Error(data.error)) : finish(resolve, data);
+      worker.onerror = () => finish(reject, Error('Could not load the browser MG generator.'));
+      worker.postMessage(request);
+    });
+  }
+  const response = await fetch('../../api/generate', {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(request),
+    signal:AbortSignal.timeout(65000),
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok) throw Error(result?.error || 'Could not reach the MG generator.');
+  return result;
+}
+
 async function loadMgBoard(width, seed, seedInput) {
   const typesInput = get('lab-types');
   if (!typesInput.reportValidity() || !typesInput.value) return;
@@ -653,14 +683,9 @@ async function loadMgBoard(width, seed, seedInput) {
     for (let index = 0; index < (fullOnly ? 50 : 1); index++) {
       const actualSeed = (seed - 1 + index) % Number(seedInput.max) + 1;
       status.textContent = 'Generating MG seed ' + actualSeed + '…';
-      const response = await fetch('../../api/generate', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({method:'Manual',seed:actualSeed,node:1,sameTypeCycle:true,manual,
-          tuning:{boardSize:width,constructionNodes:200000,timeBudgetMilliseconds:60000}}),
-        signal:AbortSignal.timeout(65000),
-      });
-      const result = await response.json().catch(()=>null);
-      if (!response.ok) throw Error(result?.error || 'Start the Workbench server to use the MG Stage Lab.');
+      const request = {method:'Manual',seed:actualSeed,node:1,sameTypeCycle:true,manual,
+        tuning:{boardSize:width,constructionNodes:200000,timeBudgetMilliseconds:60000}};
+      const result = await generateMg(request);
       if (!result?.certified || !Array.isArray(result.cells) || !result.cells.some(Boolean)) {
         if (fullOnly) continue;
         throw Error(result?.diagnostic || 'MG could not verify a board for these settings.');
@@ -695,40 +720,6 @@ async function loadLabBoard() {
   const seed = Number(seedInput.value);
   const width = Number(get('lab-size').value);
   if (mgLab) return loadMgBoard(width,seed,seedInput);
-  if (generatorLab) {
-    const typesInput = get('lab-types');
-    if (!typesInput.reportValidity() || !typesInput.value) return;
-    const role = get('lab-profile').value;
-    const types = Number(typesInput.value);
-    const chainLength = Number(get('lab-chain').value);
-    const fillBoard = get('lab-fill').checked;
-    const budCount = get('lab-buds').checked ? Number(get('lab-bud-count').value) : 0;
-    const status = get('lab-status');
-    if (!chainLength && !fillBoard) {
-      status.textContent = 'Choose at least one chain group or enable filling.';
-      return;
-    }
-    const family = [role,width,types,chainLength,Number(fillBoard)].join('-');
-    const button = get('lab-load');
-    preparing = true;
-    button.disabled = true;
-    status.textContent = 'Generating board…';
-    try {
-      const next = await generateNext([{ width, role, types, family, chainLength, fillBoard, budCount }],seed,[]);
-      if (budCount) next.id += '-buds-' + budCount;
-      openLevel(next);
-      const occupied = next.cells.filter(Boolean);
-      status.textContent = width + '×' + width + ' · seed ' + seed + ' · ' +
-        occupied.length + '/' + next.cells.length + ' cells · ' + new Set(occupied).size + ' types · ' + budCount + ' buds';
-      if (get('lab-advance').checked) seedInput.value = seed === Number(seedInput.max) ? 1 : seed + 1;
-    } catch (error) {
-      status.textContent = error.message;
-    } finally {
-      preparing = false;
-      button.disabled = false;
-    }
-    return;
-  }
   const variant = get('lab-variant').value;
   const pool = levels.filter(board => board.width === width && board.variant === variant);
   if (!pool.length) {
@@ -742,7 +733,7 @@ async function loadLabBoard() {
 }
 
 try {
-  const response = generatorLab || mgLab ? null : await fetch(splitLab ? './split-lab-boards.json?v=1' : campaign ? './campaign-tutorials.json?v=1' : './levels.json?v=42');
+  const response = mgLab ? null : await fetch(splitLab ? './split-lab-boards.json?v=1' : campaign ? './campaign-tutorials.json?v=1' : './levels.json?v=42');
   if (response && !response.ok) throw Error('Level file unavailable');
   if (response) levels = await response.json();
   if (campaign) {
@@ -750,8 +741,8 @@ try {
     get('showcase-link').hidden = false;
     get('generator-link').hidden = false;
   }
-  if (generatorLab || mgLab) {
-    get('lab-heading').textContent = mgLab ? 'MG Stage Lab' : 'Runtime Generator Lab';
+  if (mgLab) {
+    get('lab-heading').textContent = 'MG Stage Lab';
     get('lab-elements').hidden = false;
     const buds = get('lab-buds');
     const updateBudCount = () => { get('lab-bud-count-option').hidden = !buds.checked; };
@@ -769,21 +760,6 @@ try {
       input.addEventListener('input',update);
       update();
     }
-  }
-  if (generatorLab) {
-    for (const option of document.querySelectorAll('.generator-option')) option.hidden = false;
-    if (['localhost','127.0.0.1'].includes(location.hostname)) {
-      const link = get('mg-lab-link');
-      link.href = 'http://127.0.0.1:5187/game/?lab=mg';
-      link.hidden = false;
-    }
-    const chain = get('lab-chain');
-    const showLength = () => { get('lab-chain-value').value = chain.value; };
-    chain.addEventListener('input',showLength);
-    get('lab-profile').addEventListener('change',event => {
-      chain.value = { relief:2, steady:4, challenge:6 }[event.target.value];
-      showLength();
-    });
   }
   if (lab) {
     get('split-lab').hidden = false;

@@ -8,7 +8,7 @@
 <meta name="description" content="A quiet line-cutting puzzle. Match shapes, uncover buds, clear the board.">
 <link rel="stylesheet" href="./style.css?v=54">
 <link rel="stylesheet" href="./looks.css?v=41">
-<script type="module" src="./game.js?v=54"></script>
+<script type="module" src="./game.js?v=55"></script>
 </head>
 <body>
 <header class="masthead"><button id="home" class="brand"><span aria-hidden="true">✿</span> Bloomline</button><nav aria-label="Game"><select id="theme" aria-label="Visual theme"><option value="night">Night Garden</option><option value="buttons">Colored Buttons</option><option value="octagons">Colored Octagons</option><option value="faceted">Faceted Octagons</option><option value="graphite">Graphite</option></select><button id="levels">Puzzles</button><button id="help" aria-label="How to play">?</button></nav></header>
@@ -19,13 +19,11 @@
 <fieldset class="lab-group lab-fields">
 <legend>Board</legend>
 <label>Board size <select id="lab-size"><option value="5">5×5</option><option value="6" selected>6×6</option><option value="7">7×7</option></select></label>
-<label class="generator-option mg-option" hidden>Piece types <input id="lab-types" type="number" min="2" max="8" value="6"></label>
-<label class="generator-option" hidden>Profile <select id="lab-profile"><option value="relief">Relief</option><option value="steady" selected>Steady</option><option value="challenge">Challenge</option></select></label>
+<label class="mg-option" hidden>Piece types <input id="lab-types" type="number" min="2" max="8" value="6"></label>
 <label id="lab-set-option">Board set <select id="lab-variant"><option value="split">Verified split match</option><option value="baseline">MG comparison</option></select></label>
 </fieldset>
 <fieldset class="lab-group lab-sliders">
 <legend>Chain</legend>
-<label class="generator-option" hidden>Chain groups <output id="lab-chain-value">4</output><input id="lab-chain" type="range" min="0" max="6" value="4"></label>
 <label class="mg-option" hidden>Chain stage <output id="mg-stage-value">2B · Repeats</output><input id="mg-stage" type="range" min="0" max="3" value="3"></label>
 <label class="mg-option" hidden>Seed diagonal bias <output id="mg-seed-bias-value">75%</output><input id="mg-seed-bias" type="range" min="0" max="100" value="75"></label>
 <label class="mg-option" hidden>Chain diagonal bias <output id="mg-chain-bias-value">75%</output><input id="mg-chain-bias" type="range" min="0" max="100" value="75"></label>
@@ -51,7 +49,6 @@
 </div>
 </div>
 <p id="lab-status" role="status"></p>
-<a id="mg-lab-link" hidden>Open MG Stage Lab</a>
 </section>
 <section id="welcome" class="welcome">
 <div class="hero-mark" aria-hidden="true"><span class="shape" data-primitive="circle"></span><span class="shape" data-primitive="rounded-square"></span><span class="shape" data-primitive="square"></span></div>
@@ -59,7 +56,7 @@
 <p>Find the line. Clear the garden.</p>
 <button class="primary" id="play" disabled>Play</button>
 <p id="load-status" role="status"></p>
-<a id="showcase-link" href="?mode=showcase" hidden>Browse the fixed showcase</a> <a id="generator-link" href="?lab=generator" hidden>Generator Lab</a>
+<a id="showcase-link" href="?mode=showcase" hidden>Browse the fixed showcase</a> <a id="generator-link" href="?lab=mg" hidden>MG Stage Lab</a>
 </section>
 <section id="game" hidden aria-labelledby="level-number">
 <div class="board-head"><h1 id="level-number" tabindex="-1"></h1><p id="remaining"></p></div>

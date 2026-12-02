@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - 'wwwroot/game/**'
+      - 'Tools/MgBrowser/**'
+      - 'Experiments/Manual*.cs'
+      - 'Core/**/*.cs'
+      - 'WorkbenchData.cs'
       - '.github/workflows/bloomline-pages.yml'
 concurrency:
   group: pages
@@ -21,6 +25,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build MG for the browser
+        run: |
+          sdk=$(dotnet --list-sdks | awk '$1 ~ /^8[.]/ { version=$1 } END { print version }')
+          dotnet new globaljson --sdk-version "$sdk"
+          dotnet workload install wasm-tools
+          dotnet publish Tools/MgBrowser/MgBrowser.csproj -c Release
+          framework=$(find Tools/MgBrowser/bin/Release -path '*/AppBundle/_framework/dotnet.js' -print -quit)
+          test -n "$framework"
+          mkdir -p wwwroot/game/mg-runtime
+          cp -R "$(dirname "$framework")" wwwroot/game/mg-runtime/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
