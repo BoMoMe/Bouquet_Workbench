@@ -1,15 +1,17 @@
-import { addLabElements, addLinkedBuds } from './game-elements.js?v=4';
+import { decodeBoard, encodeBoard } from './board-code.js?v=1';
+import { addGlassTiles, addLabElements, addLinkedBuds } from './game-elements.js?v=7';
 import { choose, interval, record } from './progression.js?v=1';
-import { alignedTargets, cut, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=57';
+import { alignedTargets, cut, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=65';
 
 const params = new URLSearchParams(location.search);
 const look = params.get('look');
+const sharedMode = params.get('mode') === 'shared';
 const splitLab = params.get('lab') === 'split';
 const mgLab = ['mg', 'generator'].includes(params.get('lab'));
 if (mgLab) document.documentElement.dataset.lab = 'mg';
 const lab = splitLab || mgLab;
 const previewLooks = ['paper', 'tracks', 'wells', 'night', 'graphite', 'octagons', 'faceted'];
-const campaign = !lab && !previewLooks.includes(look) && params.get('mode') !== 'showcase';
+const campaign = !sharedMode && !lab && !previewLooks.includes(look) && params.get('mode') !== 'showcase';
 const playerLooks = ['night', 'petals', 'buttons', 'graphite', 'octagons', 'faceted'];
 const octagonLooks = ['octagons', 'faceted'];
 const themeKey = 'bloomline.theme.v1';
@@ -22,7 +24,7 @@ const board = get('board');
 const guides = get('guides');
 const tapConnectors = get('tap-connectors');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const storageKey = campaign ? 'bloomline.generated-campaign.v1' : mgLab ? 'bloomline.mg-lab.v1' : splitLab ? 'bloomline.split-lab.v1' : previewLooks.includes(look) ? 'bloomline.look-preview.v1' : 'bloomline.progress.v1';
+const storageKey = sharedMode ? 'bloomline.shared-board.v1' : campaign ? 'bloomline.generated-campaign.v1' : mgLab ? 'bloomline.mg-lab.v1' : splitLab ? 'bloomline.split-lab.v1' : previewLooks.includes(look) ? 'bloomline.look-preview.v1' : 'bloomline.progress.v1';
 const palettes = {
   night: ['', '#5c86f1', '#a36bdf', '#f5c94f', '#ed6264', '#66ad59', '#f4a1cf', '#42d4ca', '#f0ebe3'],
   buttons: ['', '#437de0', '#a668de', '#f6c329', '#ed484d', '#26ad67', '#eb72b1', '#22b9c4', '#f08c31'],
@@ -196,7 +198,7 @@ function render(message = '', focus = null) {
   const showGuideSource = !hint && selected !== null && alignedTargets(state, level.width, selected).length > 0;
   const left = state.cells.filter(Boolean).length + state.buds.filter(Boolean).length;
   const number = campaign ? save.dda.node : levels.indexOf(level) + 1;
-  get('level-number').textContent = lab ? 'Lab board' : 'Level ' + number;
+  get('level-number').textContent = sharedMode ? 'Shared puzzle' : lab ? 'Lab board' : 'Level ' + number;
   get('bud-colors-option').hidden = !level.buds?.some(Boolean);
   get('remaining').textContent = left + ' left';
   get('message').textContent = message || (states.length === 1 && selected === null && !hint ? level.tip?.replaceAll('spheres', 'pieces').replaceAll('sphere', 'piece') : '') || '';
@@ -211,12 +213,15 @@ function render(message = '', focus = null) {
     if (hint?.includes(index)) tile.classList.add('hint');
     if (state.rainbows?.[index]) tile.classList.add('rainbow');
     if (state.pivots?.includes(index)) tile.classList.add('pivot');
+    const glass = state.glass?.[index];
+    if (glass) tile.classList.add(glass === 1 ? 'glass-intact' : 'glass-cracked');
     tile.disabled = !type;
     tile.dataset.cell = index;
     tile.setAttribute('aria-pressed', String(index === selected));
     tile.setAttribute('aria-label', 'Row ' + (Math.floor(index / level.width) + 1) +
       ', column ' + (index % level.width + 1) + ', ' + (state.rainbows?.[index] ? 'rainbow flower' : pieceNames[type] || 'empty') +
       (state.pivots?.includes(index) ? ', pivot cell' : '') +
+      (glass === 1 ? ', intact glass tile' : glass === 2 ? ', cracked glass blocks cuts' : '') +
       (state.buds[index] ? (showBudColors.checked ? ', bud reveals ' + pieceNames[state.buds[index]] : ', hidden bud') : '') +
       (targets.includes(index) ? ', legal cut target' : '') +
       (hint?.includes(index) ? ', Assistant target' : ''));
@@ -256,7 +261,7 @@ function openLevel(next, resume = false) {
   }
   const moves = resume && save.id === next.id ? [...save.moves] : [];
   level = next;
-  states = [{ cells: next.cells, buds: next.buds || next.cells.map(() => 0), rainbows: next.rainbows, pivots: next.pivots }];
+  states = [{ cells: next.cells, buds: next.buds || next.cells.map(() => 0), rainbows: next.rainbows, pivots: next.pivots, glass: next.glass }];
   selected = pointer = null;
   dragConnector.hidden = true;
   assistedCuts = [];
@@ -287,10 +292,11 @@ function showResult() {
   }
   tick();
   persist();
-  const complete = !campaign && !lab && levels.every(puzzle => save.cleared.includes(puzzle.id));
+  const complete = !sharedMode && !campaign && !lab && levels.every(puzzle => save.cleared.includes(puzzle.id));
   get('result-title').textContent = complete ? 'Garden cleared' : 'Puzzle cleared';
   get('result-detail').textContent = save.moves.length + (save.moves.length === 1 ? ' cut' : ' cuts') +
     (complete ? ' · Every puzzle complete' : '');
+  get('next').hidden = sharedMode;
   get('next').textContent = campaign ? 'Next puzzle' : lab ? 'Load board' : levels.indexOf(level) + 1 === levels.length ? 'Puzzles' : 'Next puzzle';
   if (!get('result').open) get('result').showModal();
 }
@@ -403,7 +409,7 @@ function choosePiece(end, start = selected) {
   }
   const hint = assistedCuts[0];
   const expected = hint && cut(state, level.width, ...hint);
-  if (expected && after.cells.every((type, i) => type === expected.cells[i] && after.buds[i] === expected.buds[i] && after.rainbows?.[i] === expected.rainbows?.[i])) {
+  if (expected && after.cells.every((type, i) => type === expected.cells[i] && after.buds[i] === expected.buds[i] && after.rainbows?.[i] === expected.rainbows?.[i] && after.glass?.[i] === expected.glass?.[i])) {
     assistedCuts.shift();
   } else {
     assistedCuts = [];
@@ -544,6 +550,65 @@ if (campaign) {
     if (activeClock && lastTick - lastCheckpoint >= 15000) { persist(); lastCheckpoint = lastTick; }
   }, 1000);
 }
+const codeDialog = get('board-code-dialog');
+const codeStatus = get('board-code-status');
+const shareCode = get('share-code');
+const shareUrl = code => {
+  const url = ['localhost', '127.0.0.1'].includes(location.hostname) && !sharedMode
+    ? new URL('https://bomome.github.io/Bouquet_Workbench/')
+    : new URL('./', location.href);
+  url.searchParams.set('mode', 'shared');
+  url.hash = 'board=' + code;
+  return url.href;
+};
+
+get('board-code').onclick = () => {
+  shareCode.value = '';
+  codeStatus.textContent = '';
+  try {
+    if (level) shareCode.value = encodeBoard(level);
+  } catch (error) {
+    codeStatus.textContent = error.message;
+  }
+  get('share-board').hidden = !shareCode.value;
+  codeDialog.showModal();
+};
+
+async function copyBoardText(value, message) {
+  try {
+    await navigator.clipboard.writeText(value);
+    codeStatus.textContent = message;
+  } catch {
+    shareCode.focus();
+    shareCode.select();
+    codeStatus.textContent = 'Copy the selected text manually.';
+    shareCode.value = value;
+    shareCode.select();
+  }
+}
+
+get('copy-board-code').onclick = () => copyBoardText(encodeBoard(level), 'Board code copied.');
+get('copy-board-link').onclick = () => copyBoardText(shareUrl(encodeBoard(level)), 'Board link copied.');
+get('open-board-code').onsubmit = event => {
+  event.preventDefault();
+  try {
+    const input = get('paste-code').value.trim();
+    const code = input.startsWith('http') ? new URLSearchParams(new URL(input).hash.slice(1)).get('board') : input;
+    if (!code) throw Error('This link does not contain a board code.');
+    decodeBoard(code);
+    const local = new URL('./', location.href);
+    local.searchParams.set('mode', 'shared');
+    local.hash = 'board=' + code;
+    if (sharedMode) {
+      history.replaceState(null, '', local);
+      codeDialog.close();
+      openLevel(decodeBoard(code));
+    } else location.assign(local);
+  } catch (error) {
+    codeStatus.textContent = error.message;
+  }
+};
+
 get('levels').onclick = showPicker;
 get('levels').disabled = true;
 get('play').onclick = () => {
@@ -642,6 +707,14 @@ async function advanceCampaign() {
   }
 }
 
+const glassDemo = {
+  id: 'glass-demo-1', width: 4,
+  cells: [0, 1, 0, 0, 4, 0, 4, 0, 0, 1, 3, 3, 4, 0, 4, 0],
+  glass: Array.from({ length: 16 }, (_, index) => Number(index === 5)),
+  solution: [[1, 9], [10, 11], [6, 14], [4, 12]],
+  tip: 'Glass lets one cut pass through. Once cracked, it blocks future cuts.',
+};
+
 const mgStages = ['Off · Fillers only','Seed','2A · Unique types','2B · Repeats'];
 
 let browserMg;
@@ -694,6 +767,7 @@ async function loadMgBoard(width, seed, seedInput) {
   const elementCount = name => get('lab-' + name).checked ? Number(get('lab-' + name + '-count').value) : 0;
   const rainbowCount = elementCount('rainbows');
   const pivotCount = elementCount('pivots');
+  const glassMaximum = elementCount('glass');
   const emptyPivotsOnly = pivotCount > 0 && get('lab-empty-pivots').checked;
   if (fullOnly && emptyPivotsOnly) {
     status.textContent = 'Empty Pivot cells require open spaces. Turn off 100% fill only or allow occupied Pivot cells.';
@@ -722,18 +796,28 @@ async function loadMgBoard(width, seed, seedInput) {
       }
       const withBuds = addLinkedBuds(base,budCount);
       if (!withBuds) throw Error('Linked buds did not fit this seed. Try another seed or fewer buds.');
-      const next = addLabElements(withBuds, rainbowCount, pivotCount, actualSeed, emptyPivotsOnly);
-      if (!next) throw Error('Could not place these elements while preserving a clearing solution.');
+      const withLabElements = addLabElements(withBuds, rainbowCount, pivotCount, actualSeed, emptyPivotsOnly);
+      if (!withLabElements) throw Error('Could not place these elements while preserving a clearing solution.');
+      const next = addGlassTiles(withLabElements, glassMaximum, actualSeed);
+      if (!next) {
+        if (fullOnly) continue;
+        throw Error('No crossing can hold Glass while preserving the solution for this seed. Try another seed.');
+      }
+      const glassCount = next.glass?.filter(Boolean).length || 0;
+      if (glassCount) next.id += '-glass-' + glassCount;
       if (budCount) next.id += '-buds-' + budCount;
       if (rainbowCount || pivotCount) next.id += '-rainbows-' + rainbowCount + '-pivots-' + pivotCount + (emptyPivotsOnly ? '-empty' : '');
+      const filledCells = next.cells.filter(Boolean);
       openLevel(next);
       status.textContent = width + '×' + width + ' · seed ' + actualSeed + ' · ' +
-        mgStages[manual.chainStage] + ' · ' + occupied.length + '/' + base.cells.length +
-        ' cells · ' + new Set(occupied).size + ' types · ' + budCount + ' buds' + (rainbowCount || pivotCount ? ' · ' + rainbowCount + ' rainbows · ' + pivotCount + ' pivots' : '');
+        mgStages[manual.chainStage] + ' · ' + (filledCells.length + glassCount) + '/' + base.cells.length +
+        ' cells · ' + new Set(filledCells).size + ' types · ' + budCount + ' buds' + (rainbowCount || pivotCount ? ' · ' + rainbowCount + ' rainbows · ' + pivotCount + ' pivots' : '') + (glassCount ? ' · ' + glassCount + ' glass tiles' : '');
       if (advance) seedInput.value = actualSeed % Number(seedInput.max) + 1;
       return;
     }
-    status.textContent = 'No fully filled board in 50 seeds with these settings.';
+    status.textContent = glassMaximum
+      ? 'No fully filled board with a certified Glass crossing in 50 seeds.'
+      : 'No fully filled board in 50 seeds with these settings.';
   } catch (error) {
     status.textContent = error.message;
   } finally {
@@ -762,7 +846,7 @@ async function loadLabBoard() {
 }
 
 try {
-  const response = mgLab ? null : await fetch(splitLab ? './split-lab-boards.json?v=1' : campaign ? './campaign-tutorials.json?v=1' : './levels.json?v=42');
+  const response = mgLab || sharedMode ? null : await fetch(splitLab ? './split-lab-boards.json?v=1' : campaign ? './campaign-tutorials.json?v=1' : './levels.json?v=42');
   if (response && !response.ok) throw Error('Level file unavailable');
   if (response) levels = await response.json();
   if (campaign) {
@@ -773,7 +857,7 @@ try {
   if (mgLab) {
     get('lab-heading').textContent = 'MG Stage Lab';
     get('lab-elements').hidden = false;
-    for (const [name, option] of [['buds', 'bud'], ['rainbows', 'rainbows'], ['pivots', 'pivots']]) {
+    for (const [name, option] of [['buds', 'bud'], ['rainbows', 'rainbows'], ['pivots', 'pivots'], ['glass', 'glass']]) {
       const toggle = get('lab-' + name);
       const updateCount = () => { get('lab-' + option + '-count-option').hidden = !toggle.checked; };
       toggle.addEventListener('change', updateCount);
@@ -792,6 +876,13 @@ try {
       types.max = width < 5 ? width : 8;
       if (Number(types.value) > Number(types.max)) types.value = width - 1;
     });
+    const glassButton = get('glass-demo');
+    glassButton.hidden = false;
+    glassButton.onclick = () => {
+      if (preparing) return;
+      openLevel(glassDemo);
+      get('lab-status').textContent = '4×4 · Glass Tile demo';
+    };
     get('lab-seed').value = 20001;
     for (const id of ['mg-stage','mg-seed-bias','mg-chain-bias','mg-group-bias']) {
       const input = get(id);
@@ -810,7 +901,19 @@ try {
   get('play').textContent = (campaign && save.dda.board) || levels.some(entry => entry.id === save.id) ? 'Continue' : 'Play';
   get('play').disabled = false;
   get('levels').disabled = false;
-  if (mgLab) get('welcome').hidden = true;
+  if (sharedMode) {
+    get('welcome').hidden = true;
+    get('levels').hidden = true;
+    get('home').onclick = () => location.assign('./');
+    try {
+      const code = new URLSearchParams(location.hash.slice(1)).get('board');
+      if (!code) throw Error('Paste a board code to play.');
+      openLevel(decodeBoard(code));
+    } catch (error) {
+      get('board-code').click();
+      codeStatus.textContent = error.message;
+    }
+  } else if (mgLab) get('welcome').hidden = true;
   else if (lab) await loadLabBoard();
   else if (previewLooks.includes(look)) openLevel(levels[8]);
 } catch {

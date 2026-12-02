@@ -1,0 +1,54 @@
+import { cut } from './rules.js?v=65';
+
+// BL1 is a snapshot, independent of generator seeds, settings, and board IDs.
+// Keep decoding BL1 when introducing new formats or mechanics.
+const prefix = 'BL1.';
+const maxLength = 4096;
+const fields = new Set(['width', 'cells', 'solution', 'buds', 'rainbows', 'pivots', 'glass']);
+
+export function encodeBoard(board) {
+  const snapshot = {};
+  for (const key of fields) {
+    if (board[key] !== undefined) snapshot[key] = board[key];
+  }
+  const code = prefix + btoa(JSON.stringify(snapshot)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+  decodeBoard(code);
+  return code;
+}
+
+export function decodeBoard(input) {
+  const code = input.trim();
+  if (!code.startsWith(prefix)) throw Error('This board code version is unsupported.');
+  if (code.length > maxLength || !/^BL1\.[A-Za-z0-9_-]+$/.test(code)) throw Error('Invalid board code.');
+
+  const bad = () => { throw Error('Invalid or unsupported board data.'); };
+  let board;
+  try {
+    board = JSON.parse(atob(code.slice(prefix.length).replaceAll('-', '+').replaceAll('_', '/')));
+  } catch {
+    bad();
+  }
+  if (!board || Object.keys(board).some(key => !fields.has(key))) bad();
+  const { width, cells, solution, buds, rainbows, pivots, glass } = board;
+  if (!Number.isInteger(width) || width < 3 || width > 7) bad();
+  const length = width * width;
+  const inRange = (value, max) => Number.isInteger(value) && value >= 0 && value <= max;
+  const grid = (array, valid) => Array.isArray(array) && array.length === length && array.every(valid);
+  const index = value => inRange(value, length - 1);
+  if (!grid(cells, value => inRange(value, 8)) || !cells.some(Boolean)) bad();
+  if (buds !== undefined && !grid(buds, (value, cell) => inRange(value, 8) && (!value || cells[cell]))) bad();
+  if (rainbows !== undefined && !grid(rainbows, (value, cell) => typeof value === 'boolean' && (!value || cells[cell]))) bad();
+  if (pivots !== undefined && (!Array.isArray(pivots) || pivots.length > length ||
+      !pivots.every(index) || new Set(pivots).size !== pivots.length)) bad();
+  if (glass !== undefined && !grid(glass, (value, cell) => inRange(value, 1) && (!value || !cells[cell]))) bad();
+  if (!Array.isArray(solution) || !solution.length || solution.length > length ||
+      !solution.every(move => Array.isArray(move) && move.length === 2 && move.every(index))) bad();
+
+  let state = { ...board, buds: buds || cells.map(() => 0) };
+  for (const move of solution) {
+    state = cut(state, width, ...move);
+    if (!state) bad();
+  }
+  if (state.cells.some(Boolean) || state.buds.some(Boolean)) bad();
+  return { ...board, id: code };
+}

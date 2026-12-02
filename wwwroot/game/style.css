@@ -183,3 +183,17 @@ dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px so
   color:var(--ink);filter:grayscale(1);font:bold clamp(12px,2vw,18px)/1 system-ui,sans-serif
 }
 .cut-guide.pivot-drag-segment{height:var(--connector-width,5px);margin-top:calc(var(--connector-width,5px) / -2)}
+
+#glass-demo{margin-top:10px}
+#board .glass-intact::after,#board .glass-cracked::after{
+  position:absolute;inset:15%;display:grid;place-items:center;border:1px solid currentColor;
+  border-radius:18%;color:var(--ink);font-size:clamp(16px,4vw,28px);pointer-events:none
+}
+#board .glass-intact::after{content:"◇";background:var(--control)}
+#board .glass-cracked::after{content:"ϟ";background:var(--selected);border-style:dashed}
+
+#board-code-dialog label{display:block;margin:10px 0 5px}
+#board-code-dialog input,#board-code-dialog textarea{box-sizing:border-box;width:100%;padding:8px;color:var(--ink);background:var(--control);border:1px solid var(--line);border-radius:8px}
+.board-code-actions{display:flex;gap:8px;margin-top:6px}
+#open-board-code button{margin-top:8px}
+#board-code-status:empty{display:none}
