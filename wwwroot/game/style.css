@@ -129,7 +129,7 @@ dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px so
 .lab-heading{margin:0 0 10px;font-weight:650}
 .lab-controls{display:grid;gap:10px;color:var(--muted);font-size:.84rem}
 .lab-group{min-width:0;margin:0;padding:6px 10px 10px;border:1px solid var(--line);border-radius:8px}
-.lab-group:not(:has(> label:not([hidden]))){display:none}
+.lab-group:not(#lab-elements):not(:has(> label:not([hidden]))){display:none}
 .lab-group legend{padding:0 4px;color:var(--ink);font-weight:650}
 .lab-fields,.lab-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px 14px}
 .lab-fields label,.lab-actions label:not(.grid-control){display:grid;gap:4px}
@@ -138,7 +138,12 @@ dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px so
 .lab-sliders input{grid-column:1/-1;width:100%;margin:0;min-height:26px;accent-color:var(--accent)}
 .lab-options{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
 .lab-controls select,.lab-controls input[type="number"]{width:100%;min-width:0;min-height:38px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--control);color:var(--ink);padding:0 8px}
-#lab-bud-count{width:auto;min-height:32px}
+#lab-elements .lab-element-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-height:38px
+}
+.lab-element-row > label:last-child:not([hidden]),.pivot-tuning > label:first-child{display:flex;align-items:center;gap:6px}
+.lab-element-row select{width:auto;min-height:32px}
+.pivot-tuning:not([hidden]){display:grid;justify-items:end;gap:4px}
 .lab-actions{display:flex;flex-wrap:wrap;align-items:end;gap:8px 14px;padding-top:2px}
 .lab-actions label:first-child{width:106px}
 .lab-actions .grid-control{min-height:38px}
@@ -174,7 +179,7 @@ dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px so
   background:conic-gradient(#ef5261,#ffcd42,#49c688,#52aaff,#a86fe5,#ef5261)
 }
 .tile.pivot::before{
-  content:"";position:absolute;top:5%;left:5%;width:12%;aspect-ratio:1;z-index:2;
-  background:#ffd057;border:1px solid #513600;border-radius:2px;transform:rotate(45deg);pointer-events:none
+  content:"↳";position:absolute;top:4%;left:5%;z-index:2;pointer-events:none;
+  color:var(--ink);filter:grayscale(1);font:bold clamp(12px,2vw,18px)/1 system-ui,sans-serif
 }
 .cut-guide.pivot-drag-segment{height:var(--connector-width,5px);margin-top:calc(var(--connector-width,5px) / -2)}

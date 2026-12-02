@@ -1,4 +1,4 @@
-import { addLabElements, addLinkedBuds } from './game-elements.js?v=3';
+import { addLabElements, addLinkedBuds } from './game-elements.js?v=4';
 import { choose, interval, record } from './progression.js?v=1';
 import { alignedTargets, cut, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=57';
 
@@ -691,6 +691,11 @@ async function loadMgBoard(width, seed, seedInput) {
   const elementCount = name => get('lab-' + name).checked ? Number(get('lab-' + name + '-count').value) : 0;
   const rainbowCount = elementCount('rainbows');
   const pivotCount = elementCount('pivots');
+  const emptyPivotsOnly = pivotCount > 0 && get('lab-empty-pivots').checked;
+  if (fullOnly && emptyPivotsOnly) {
+    status.textContent = 'Empty Pivot cells require open spaces. Turn off 100% fill only or allow occupied Pivot cells.';
+    return;
+  }
   const advance = get('lab-advance').checked;
   preparing = true;
   button.disabled = true;
@@ -709,12 +714,15 @@ async function loadMgBoard(width, seed, seedInput) {
       if (fullOnly && occupied.length !== width * width) continue;
       const base = { id:result.id, width, cells:result.cells,
         solution:result.solution.map(({start,end})=>[start,end]) };
+      if (emptyPivotsOnly && base.cells.length - occupied.length < pivotCount) {
+        throw Error('This board has too few empty cells for the selected Pivot count. Try fewer Pivots or turn off a filler stage.');
+      }
       const withBuds = addLinkedBuds(base,budCount);
       if (!withBuds) throw Error('Linked buds did not fit this seed. Try another seed or fewer buds.');
-      const next = addLabElements(withBuds, rainbowCount, pivotCount, actualSeed);
+      const next = addLabElements(withBuds, rainbowCount, pivotCount, actualSeed, emptyPivotsOnly);
       if (!next) throw Error('Could not place these elements while preserving a clearing solution.');
       if (budCount) next.id += '-buds-' + budCount;
-      if (rainbowCount || pivotCount) next.id += '-rainbows-' + rainbowCount + '-pivots-' + pivotCount;
+      if (rainbowCount || pivotCount) next.id += '-rainbows-' + rainbowCount + '-pivots-' + pivotCount + (emptyPivotsOnly ? '-empty' : '');
       openLevel(next);
       status.textContent = width + '×' + width + ' · seed ' + actualSeed + ' · ' +
         mgStages[manual.chainStage] + ' · ' + occupied.length + '/' + base.cells.length +

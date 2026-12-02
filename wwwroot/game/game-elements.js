@@ -88,7 +88,7 @@ export function addLinkedBuds(board,count) {
 }
 
 
-export function addLabElements(board, rainbowCount, pivotCount, seed) {
+export function addLabElements(board, rainbowCount, pivotCount, seed, emptyPivotsOnly = false) {
   if (!rainbowCount && !pivotCount) return board;
   const { cells, width, solution } = board;
   const buds = board.buds || cells.map(() => 0);
@@ -118,12 +118,13 @@ export function addLabElements(board, rainbowCount, pivotCount, seed) {
   if (added !== rainbowCount) return null;
   if (pivotCount) {
     const states = replay();
-    const useful = order.filter(index => states.some(state => {
+    const pivotCells = emptyPivotsOnly ? order.filter(index => !cells[index]) : order;
+    const useful = pivotCells.filter(index => states.some(state => {
       const withPivot = { ...state, pivots: [index] };
       return state.cells.some((type, start) => type && state.cells.some((other, end) =>
         other && end > start && legalPath(withPivot, width, start, end)?.points.length === 3));
     }));
-    for (const index of [...useful, ...order.filter(index => !useful.includes(index))]) {
+    for (const index of [...useful, ...pivotCells.filter(index => !useful.includes(index))]) {
       if (pivots.length === pivotCount) break;
       pivots.push(index);
       pivots.sort((a, b) => a - b);
