@@ -1,6 +1,11 @@
 name: Publish Bloomline
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'wwwroot/game/**'
+      - '.github/workflows/bloomline-pages.yml'
 concurrency:
   group: pages
   cancel-in-progress: false
