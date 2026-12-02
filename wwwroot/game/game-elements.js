@@ -60,18 +60,29 @@ export function addLinkedBuds(board,count) {
   }
 
   let remainingChecks=2500;
-  for (const [index,first] of options.entries()) {
-    if (!remainingChecks--) break;
-    const single=check([first]);
-    if (count===1 && single) return single;
-    if (!single) continue;
-    for (let i=index+1;i<options.length && remainingChecks>0;i++) {
-      const second=options[i];
-      if (second.cell===first.cell || second.target===first.target) continue;
+  const chosen=[];
+  const cells=new Set();
+  const targets=new Set();
+  function search(start) {
+    if (board.solution.length-1-targets.size<count-chosen.length) return null;
+    for (let i=start;i<options.length && remainingChecks>0;i++) {
+      const option=options[i];
+      if (cells.has(option.cell) || targets.has(option.target)) continue;
       remainingChecks--;
-      const pair=check([first,second]);
-      if (pair) return pair;
+      chosen.push(option);
+      const candidate=check(chosen);
+      if (candidate) {
+        if (chosen.length===count) return candidate;
+        cells.add(option.cell);
+        targets.add(option.target);
+        const result=search(i+1);
+        if (result) return result;
+        cells.delete(option.cell);
+        targets.delete(option.target);
+      }
+      chosen.pop();
     }
+    return null;
   }
-  return null;
+  return search(0);
 }

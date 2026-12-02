@@ -1,4 +1,4 @@
-import { addLinkedBuds } from './game-elements.js?v=1';
+import { addLinkedBuds } from './game-elements.js?v=2';
 import { choose, interval, record } from './progression.js?v=1';
 import { alignedTargets, cut, legalTargets, planAssistance } from './rules.js?v=52';
 
