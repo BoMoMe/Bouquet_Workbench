@@ -1,0 +1,450 @@
+{
+  "method": "Manual",
+  "methodRevision": "manual-chain-v1-compact-stages-v2",
+  "profile": "Manual",
+  "effectiveProfile": "Manual chain",
+  "seed": 20021,
+  "node": 1,
+  "size": 3,
+  "width": 3,
+  "height": 3,
+  "core": [
+    4
+  ],
+  "seedCenter": 4,
+  "manual": {
+    "seedBias": 0.75,
+    "chainOrientationBias": 0.75,
+    "chainGroupCountBias": 0.5,
+    "minimumGroups": 2,
+    "minimumTypes": 2,
+    "maximumTypes": 2,
+    "noFillers": false,
+    "stopAfter": "All",
+    "chainStage": 2,
+    "islandsEnabled": true,
+    "finalCellsEnabled": true,
+    "pocketsEnabled": true
+  },
+  "tuning": {
+    "boardSize": 3,
+    "candidates": 12,
+    "searchNodes": 50000,
+    "timeBudgetMilliseconds": 60000,
+    "rankCandidates": true,
+    "themeIndex": -1,
+    "stage": 4,
+    "initialFlowers": 10,
+    "maximumFlowers": 22,
+    "initialTypes": 3,
+    "maximumTypes": 8,
+    "stagesPerNewType": 2,
+    "diagonalStage": 2,
+    "gapStage": 2,
+    "placementAttempts": 240,
+    "dependencyMinimumCuts": 3,
+    "dependencyMaximumCuts": 5,
+    "constructionNodes": 200000,
+    "spiderMinimumTypes": 5,
+    "spiderMaximumTypes": 6,
+    "spiderMaximumFlowersPerType": 8,
+    "spiderMinimumCuts": 10,
+    "spiderMaximumCuts": 11,
+    "spiderMinimumDepth": 3,
+    "spiderMaximumDepth": 7,
+    "spiderConstraint": 0,
+    "prebuiltStyleMinimumTypes": 5,
+    "prebuiltStyleMaximumTypes": 6,
+    "prebuiltStyleMinimumFlowersPerType": 3,
+    "prebuiltStyleMaximumFlowersPerType": 8,
+    "prebuiltStyleMinimumDepth": 6,
+    "prebuiltStyleMaximumDepth": 7,
+    "prebuiltStyleExtraGapWeightPercent": 20,
+    "pushInsertFlowers": 25,
+    "pushInsertNoFillers": false,
+    "pushInsertPreferredChainDepth": 6,
+    "pushInsertMinimumTypes": 5,
+    "pushInsertMaximumTypes": 6,
+    "pushInsertMinimumFlowersPerType": 3,
+    "pushInsertMaximumFlowersPerType": 8
+  },
+  "searchNodes": 1,
+  "backtracks": 0,
+  "rejectedExpandableOpenings": 0,
+  "searchLimited": false,
+  "maximumProven": true,
+  "maximumScope": "For the sampled group sizes, orientation preferences and specified fallback policy; not all possible bias draws.",
+  "selectedTypeCount": 2,
+  "elapsedMilliseconds": 0.6543,
+  "finalCellCleanup": {
+    "applied": false,
+    "reason": "Requires exactly two or three vacant cells.",
+    "pair": []
+  },
+  "pocketFillers": {
+    "version": "pockets-v1",
+    "groups": [
+      {
+        "cells": [
+          5,
+          8
+        ],
+        "type": 1,
+        "blockedCuts": 0,
+        "neighborMatches": 1
+      },
+      {
+        "cells": [
+          0,
+          3
+        ],
+        "type": 1,
+        "blockedCuts": 0,
+        "neighborMatches": 1
+      }
+    ],
+    "searchNodes": 25,
+    "searchLimited": false,
+    "unfilled": []
+  },
+  "finalPair": {
+    "applied": false,
+    "reason": "Requires exactly two or three vacant cells.",
+    "type": 0,
+    "pair": [
+      0,
+      3,
+      5,
+      8
+    ],
+    "checkedStates": 0,
+    "fallback": false,
+    "shortcutSafe": true,
+    "mode": "final-fill"
+  },
+  "islandFillers": {
+    "version": "islands-v1",
+    "pairs": [],
+    "unfilled": [],
+    "interpretation": "Existing cut removal sets preserved; not a proof that alternative player cuts are absent."
+  },
+  "finalTypeCount": 2,
+  "middleGapConversions": 0,
+  "openingGroupIndex": 1,
+  "status": "Succeeded",
+  "stage": "chain",
+  "groupCount": 2,
+  "cells": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1
+  ],
+  "solution": [
+    {
+      "start": 0,
+      "end": 3
+    },
+    {
+      "start": 5,
+      "end": 8
+    },
+    {
+      "start": 1,
+      "end": 7
+    },
+    {
+      "start": 2,
+      "end": 6
+    }
+  ],
+  "certified": true,
+  "diagnostic": "Longest completed chain found within the work budget. Gapped groups end with one touching opening that blocks the previous group. Island pairs preserve the existing cut removal sets.",
+  "generationHistory": {
+    "version": "manual-chain-history-v2",
+    "kind": "actual-manual-construction",
+    "scope": "Accepted seed and chain placements. Types first use the palette in order, then use randomized minimum-neighbor repetition. Island fillers and their counterparts follow the chain. Failed branches are not timeline steps.",
+    "frames": [
+      {
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "owners": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "phase": "empty",
+        "label": "Empty board",
+        "group": 0,
+        "parent": -1,
+        "from": null,
+        "to": null,
+        "inserted": [],
+        "anchor": null,
+        "preferredDiagonal": null,
+        "usedDiagonal": null
+      },
+      {
+        "cells": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "owners": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "phase": "seed",
+        "label": "Place a gapped two-flower seed: A_A",
+        "group": 0,
+        "parent": -1,
+        "from": null,
+        "to": null,
+        "inserted": [
+          6,
+          2
+        ],
+        "anchor": null,
+        "preferredDiagonal": null,
+        "usedDiagonal": null
+      },
+      {
+        "cells": [
+          0,
+          2,
+          1,
+          0,
+          2,
+          0,
+          1,
+          2,
+          0
+        ],
+        "owners": [
+          0,
+          2,
+          1,
+          0,
+          2,
+          0,
+          1,
+          2,
+          0
+        ],
+        "phase": "opening",
+        "label": "Opening 2 \u00B7 type 2 \u00B7 3 flowers \u00B7 straight",
+        "group": 1,
+        "parent": 0,
+        "from": null,
+        "to": null,
+        "inserted": [
+          1,
+          4,
+          7
+        ],
+        "anchor": 4,
+        "preferredDiagonal": false,
+        "usedDiagonal": false
+      },
+      {
+        "cells": [
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          1,
+          2,
+          1
+        ],
+        "owners": [
+          0,
+          2,
+          1,
+          0,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "phase": "pocket-fill",
+        "label": "Fill remaining pocket \u00B7 type 1 \u00B7 2 flowers \u00B7 0 dependencies",
+        "group": 2,
+        "parent": 1,
+        "from": null,
+        "to": null,
+        "inserted": [
+          5,
+          8
+        ],
+        "anchor": null,
+        "preferredDiagonal": null,
+        "usedDiagonal": null
+      },
+      {
+        "cells": [
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          1
+        ],
+        "owners": [
+          4,
+          2,
+          1,
+          4,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "phase": "pocket-fill",
+        "label": "Fill remaining pocket \u00B7 type 1 \u00B7 2 flowers \u00B7 0 dependencies",
+        "group": 3,
+        "parent": 2,
+        "from": null,
+        "to": null,
+        "inserted": [
+          0,
+          3
+        ],
+        "anchor": null,
+        "preferredDiagonal": null,
+        "usedDiagonal": null
+      }
+    ]
+  },
+  "analysis": {
+    "version": "geometry-v1",
+    "computedAt": "2026-12-02T12:12:58.5686644\u002B00:00",
+    "groups": 4,
+    "construction": [
+      {
+        "cut": {
+          "start": 2,
+          "end": 6
+        },
+        "path": [
+          2,
+          4,
+          6
+        ],
+        "removed": [
+          2,
+          6
+        ],
+        "type": 1
+      },
+      {
+        "cut": {
+          "start": 1,
+          "end": 7
+        },
+        "path": [
+          1,
+          4,
+          7
+        ],
+        "removed": [
+          1,
+          4,
+          7
+        ],
+        "type": 2
+      },
+      {
+        "cut": {
+          "start": 5,
+          "end": 8
+        },
+        "path": [
+          5,
+          8
+        ],
+        "removed": [
+          5,
+          8
+        ],
+        "type": 1
+      },
+      {
+        "cut": {
+          "start": 0,
+          "end": 3
+        },
+        "path": [
+          0,
+          3
+        ],
+        "removed": [
+          0,
+          3
+        ],
+        "type": 1
+      }
+    ],
+    "depth": 2,
+    "edges": [
+      [
+        0,
+        1
+      ]
+    ],
+    "diagonal": 1,
+    "openings": 9,
+    "flowers": 9,
+    "typeCounts": {
+      "1": 6,
+      "2": 3
+    },
+    "gapCuts": 1,
+    "branchingGroups": 0,
+    "interpretation": "Certificate-relative geometric dependencies; not forced player order or a difficulty score."
+  },
+  "sameTypeCycle": true,
+  "id": "generated-68ab4397e64c85ae90423f08",
+  "fingerprint": "208f1ac32ccce526f5c327d0360927e3833dc46b21465fd4a9b3f7746a9c6528",
+  "findings": [],
+  "solverResults": []
+}
