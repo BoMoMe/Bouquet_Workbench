@@ -238,3 +238,24 @@
   border-radius:50%;
   background:conic-gradient(#ef5261,#ffcd42,#49c688,#52aaff,#a86fe5,#ef5261);
 }
+
+
+:root[data-look="soft-3d"] {
+  --page:#fcfaf7; --surface:#fffefd; --ink:#3d4357; --muted:#5e6379;
+  --line:#e5e0df; --control:#f2eff1; --selected:#e9e2f5;
+  --accent:#6b52a1; --accent-hover:#594184; --tile-edge:#ece6e4;
+}
+[data-look="soft-3d"] .shape {
+  border-radius:23%;
+  background:linear-gradient(148deg,#ffffff52,transparent 57%),
+    linear-gradient(to bottom,var(--piece) 78%,color-mix(in srgb,var(--piece),#29223e 26%) 100%);
+  box-shadow:inset 0 1px 1px #fff6, inset 0 -0.32em 0 #27203026, 0 2px 4px #3d304c24;
+}
+[data-look="soft-3d"] .hero-mark .shape { --piece:#3289df; }
+[data-look="soft-3d"] .hero-mark .shape:nth-child(2) { --piece:#a468e8; }
+[data-look="soft-3d"] .hero-mark .shape:nth-child(3) { --piece:#ffcc35; }
+[data-look="soft-3d"] #board .rainbow > .shape:not(.collected-piece),
+[data-look="soft-3d"] #board .rainbow-piece {
+  background:linear-gradient(148deg,#ffffff52,transparent 57%),
+    conic-gradient(#ef5261,#ffcd42,#49c688,#52aaff,#a86fe5,#ef5261);
+}

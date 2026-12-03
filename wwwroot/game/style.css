@@ -41,8 +41,8 @@ main{width:min(100% - 32px,540px);margin:clamp(22px,5vh,65px) auto 24px}
 .board-head h1,dialog h2{font:500 clamp(26px,6vw,39px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:0}
 #remaining{margin:4px 0 0;white-space:nowrap;color:var(--muted);font-size:.85rem}
 .tray{position:relative}
-#board{display:grid;grid-template-columns:repeat(var(--width),minmax(0,1fr));gap:0;border-top:1px solid var(--tile-edge);border-left:1px solid var(--tile-edge);touch-action:none;user-select:none;container-type:inline-size}
-.tile{position:relative;aspect-ratio:1;min-width:0;min-height:0;display:grid;place-items:center;padding:0;border:0;border-right:1px solid var(--tile-edge);border-bottom:1px solid var(--tile-edge);border-radius:0;background:transparent;color:var(--piece);box-shadow:none}
+#board{display:grid;grid-template-columns:repeat(var(--width),minmax(0,1fr));gap:0;border-top:var(--grid-line-size,1px) solid var(--tile-edge);border-left:var(--grid-line-size,1px) solid var(--tile-edge);touch-action:none;user-select:none;container-type:inline-size}
+.tile{position:relative;aspect-ratio:1;min-width:0;min-height:0;display:grid;place-items:center;padding:0;border:0;border-right:var(--grid-line-size,1px) solid var(--tile-edge);border-bottom:var(--grid-line-size,1px) solid var(--tile-edge);border-radius:0;background:transparent;color:var(--piece);box-shadow:none}
 .tile[aria-pressed=true]{background:var(--selected)}
 .tile.empty{opacity:1}
 .shape {
@@ -103,9 +103,14 @@ dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px so
 .board-options .size-control{margin-top:0}
 .grid-control{display:flex;align-items:center;gap:6px;min-height:32px;color:var(--muted);font-size:.8rem}
 .grid-control input{accent-color:var(--accent)}
-[data-grid="off"] #board,[data-grid="off"] #board .tile{border-color:transparent}
-[data-grid="off"][data-look="tracks"] .tile::before,[data-grid="off"][data-look="tracks"] .tile::after{background:transparent}
+:is([data-grid="off"],[data-grid="dots"]) #board,:is([data-grid="off"],[data-grid="dots"]) #board .tile{border-width:0}
+:is([data-grid="off"],[data-grid="dots"])[data-look="tracks"] .tile::before,:is([data-grid="off"],[data-grid="dots"])[data-look="tracks"] .tile::after{background:transparent}
 
+#grid-dot-options[hidden],#grid-line-options[hidden]{display:none}
+#grid-style{font:inherit;color:var(--ink);background:var(--control);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+[data-grid="dots"] #board .tile{
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--muted) 48%,transparent) 0 calc(var(--grid-dot-size,4px) / 2),transparent calc(var(--grid-dot-size,4px) / 2 + .5px));
+}
 #drag-connector{position:absolute;height:var(--connector-width,5px);margin-top:calc(var(--connector-width,5px) / -2);border-radius:99px;pointer-events:none;transform-origin:left center;z-index:0}
 [data-look="octagons"] #board .shape,[data-look="faceted"] #board .shape{z-index:1}
 
@@ -115,7 +120,7 @@ dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px so
 }
 #board .tile.drag-path{
   box-shadow:inset 0 0 0 2px var(--accent);
-  background:color-mix(in srgb,var(--accent) 20%,transparent);
+  background-color:color-mix(in srgb,var(--accent) 20%,transparent);
 }
 
 #tap-connectors{position:absolute;inset:0;pointer-events:none;z-index:0}

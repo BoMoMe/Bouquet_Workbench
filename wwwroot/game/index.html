@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#212531">
 <title>Bloomline</title>
 <meta name="description" content="A quiet line-cutting puzzle. Match shapes, uncover buds, clear the board.">
-<link rel="stylesheet" href="./style.css?v=87">
-<link rel="stylesheet" href="./looks.css?v=46">
-<script type="module" src="./game.js?v=87"></script>
+<link rel="stylesheet" href="./style.css?v=90">
+<link rel="stylesheet" href="./looks.css?v=88">
+<script type="module" src="./game.js?v=90"></script>
 </head>
 <body>
-<header class="masthead"><button id="home" class="brand"><span aria-hidden="true">✿</span> Bloomline</button><nav aria-label="Game"><select id="theme" aria-label="Visual theme"><option value="night">Night Garden</option><option value="petals">Illustrated Flowers</option><option value="buttons">Colored Buttons</option><option value="octagons">Colored Octagons</option><option value="faceted">Faceted Octagons</option><option value="graphite">Graphite</option></select><button id="levels">Puzzles</button><button id="board-code">Board code</button><button id="help" aria-label="How to play">?</button></nav></header>
+<header class="masthead"><button id="home" class="brand"><span aria-hidden="true">✿</span> Bloomline</button><nav aria-label="Game"><select id="theme" aria-label="Visual theme"><option value="night">Night Garden</option><option value="petals">Illustrated Flowers</option><option value="buttons">Colored Buttons</option><option value="soft-3d">Soft 3D</option><option value="octagons">Colored Octagons</option><option value="faceted">Faceted Octagons</option><option value="graphite">Graphite</option></select><button id="levels">Puzzles</button><button id="board-code">Board code</button><button id="help" aria-label="How to play">?</button></nav></header>
 <main>
 <section id="split-lab" hidden aria-label="Split-match lab">
 <p class="lab-heading" id="lab-heading">Split-match Lab</p>
@@ -104,7 +104,9 @@
 <button id="assistant" aria-label="Assistant" title="Assistant"><span aria-hidden="true">✦</span></button>
 </div>
 <div class="board-options"><div class="size-control"><label for="piece-size">Piece size</label><input id="piece-size" type="range" min="40" max="88" value="66"><output id="piece-size-value" for="piece-size">66%</output></div>
-<label class="grid-control"><input id="grid-lines" type="checkbox" checked> Grid lines</label>
+<label class="grid-control">Grid style <select id="grid-style"><option value="lines">Lines</option><option value="off">No grid</option><option value="dots">Dots</option></select></label>
+<div class="size-control" id="grid-dot-options" hidden><label for="grid-dot-size">Dot size</label><input id="grid-dot-size" type="range" min="2" max="14" value="4"><output id="grid-dot-size-value" for="grid-dot-size">4 px</output></div>
+<div class="size-control" id="grid-line-options" hidden><label for="grid-line-size">Grid line thickness</label><input id="grid-line-size" type="range" min="1" max="5" value="1"><output id="grid-line-size-value" for="grid-line-size">1 px</output></div>
 <label class="grid-control" id="bud-colors-option" hidden><input id="show-bud-colors" type="checkbox"> Show bud colors</label>
 <label class="grid-control" id="drag-connector-option" hidden><input id="show-drag-connector" type="checkbox" checked> Drag connector</label>
 <div class="size-control" id="connector-width-option" hidden><label for="connector-width">Line width</label><input id="connector-width" type="range" min="1" max="18" value="5"><output id="connector-width-value" for="connector-width">5 px</output></div></div>
