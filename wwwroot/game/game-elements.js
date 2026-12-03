@@ -1,4 +1,4 @@
-import { cut, legalPath } from './rules.js?v=65';
+import { cut, legalPath } from './rules.js?v=73';
 
 function alignedSpan(a,b,width) {
   const dx=b%width-a%width, dy=Math.floor(b/width)-Math.floor(a/width);
@@ -88,7 +88,7 @@ export function addLinkedBuds(board,count) {
 }
 
 
-export function addLabElements(board, rainbowCount, pivotCount, seed, emptyPivotsOnly = false) {
+export function addLabElements(board, rainbowCount, pivotCount, seed, emptyPivotsOnly = false, pivotMode = 'full') {
   if (!rainbowCount && !pivotCount) return board;
   const { cells, width, solution } = board;
   const buds = board.buds || cells.map(() => 0);
@@ -97,7 +97,7 @@ export function addLabElements(board, rainbowCount, pivotCount, seed, emptyPivot
   const order = cells.map((_, index) => (index + seed) % cells.length);
 
   function replay() {
-    const states = [{ cells, buds, rainbows, pivots }];
+    const states = [{ cells, buds, rainbows, pivots, pivotMode }];
     for (const [start, end] of solution) {
       const next = cut(states.at(-1), width, start, end);
       if (!next) return null;
@@ -132,11 +132,19 @@ export function addLabElements(board, rainbowCount, pivotCount, seed, emptyPivot
     }
   }
   if (pivots.length !== pivotCount || !replay()) return null;
-  return { ...board, rainbows, pivots };
+  return { ...board, rainbows, pivots, ...(pivotCount && pivotMode !== 'full' ? { pivotMode } : {}) };
 }
 
 
 export function addGlassTiles(board, maximum, seed) {
+  return addCrossingTiles(board, maximum, seed, 'glass');
+}
+
+export function addTrellises(board, maximum, seed) {
+  return addCrossingTiles(board, maximum, seed, 'trellis');
+}
+
+function addCrossingTiles(board, maximum, seed, kind) {
   if (!maximum) return board;
   const { width } = board;
   const order = board.cells.map((_, index) => (index + seed) % board.cells.length)
@@ -146,7 +154,7 @@ export function addGlassTiles(board, maximum, seed) {
       return row > 0 && row < width - 1 && column > 0 && column < width - 1;
     });
   let current = {
-    ...board, buds: board.buds || board.cells.map(() => 0), glass: board.cells.map(() => 0),
+    ...board, buds: board.buds || board.cells.map(() => 0), [kind]: board.cells.map(() => 0),
   };
 
   function replay(layout) {
@@ -180,9 +188,8 @@ export function addGlassTiles(board, maximum, seed) {
     let best = null;
     let bestScore = -1;
     for (const cell of order) {
-      if (current.glass[cell] || current.buds[cell] || current.rainbows?.[cell]) continue;
-      const candidate = { ...current, cells: [...current.cells], glass: [...current.glass], solution: [...current.solution] };
-      candidate.glass[cell] = 1;
+      if (current.glass?.[cell] || current.trellis?.[cell] || current.buds[cell] || current.rainbows?.[cell]) continue;
+      const candidate = { ...current, cells: [...current.cells], [kind]: [...current[kind]], solution: [...current.solution] };
       if (candidate.cells[cell]) {
         const step = route.steps.findIndex(({ state, path }) => state.cells[cell] && path.cells.includes(cell));
         if (step === -1) continue;
@@ -192,16 +199,20 @@ export function addGlassTiles(board, maximum, seed) {
         candidate.cells[cell] = 0;
         candidate.solution[step] = [survivors[0], survivors.at(-1)];
       }
-      const verified = replay(candidate);
-      if (!verified || verified.end.glass.some((value, index) => candidate.glass[index] && value !== 2)) continue;
-      const firstUse = verified.steps.findIndex(({ path }) => path.cells.includes(cell));
-      const competing = hasCompetingCut(verified.steps[firstUse], cell);
-      const score = (competing ? 2 : 0) + (firstUse < 3 ? 1 : 0);
-      if (score > bestScore) {
-        best = { candidate, verified };
-        bestScore = score;
-        if (score === 3) break;
+      for (const orientation of kind === 'trellis' ? [1, 2] : [1]) {
+        candidate[kind][cell] = orientation;
+        const verified = replay(candidate);
+        if (!verified || verified.end[kind].some((value, index) =>
+          candidate[kind][index] && (kind === 'trellis' ? value < 3 : value !== 2))) continue;
+        const uses = verified.steps.flatMap(({ path }, index) => path.cells.includes(cell) ? [index] : []);
+        const competing = hasCompetingCut(verified.steps[uses[0]], cell);
+        const score = (uses.length > 1 ? 4 : 0) + (competing ? 2 : 0) + (uses[0] < 3 ? 1 : 0);
+        if (score > bestScore) {
+          best = { candidate: { ...candidate, [kind]: [...candidate[kind]] }, verified };
+          bestScore = score;
+        }
       }
+      if (bestScore === (kind === 'trellis' ? 7 : 3)) break;
     }
     if (!best) return added ? current : null;
     current = best.candidate;

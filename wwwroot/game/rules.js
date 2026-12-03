@@ -20,16 +20,31 @@ function* paths(state, width, start, end) {
     const first = span(width, start, pivot);
     const second = span(width, pivot, end);
     if (!first || !second) continue;
+    if (state.pivotMode && state.pivotMode !== 'full') {
+      const diagonalLeg = leg => ![1, width].includes(Math.abs(leg[1] - leg[0]));
+      const wantDiagonal = state.pivotMode === 'diagonal';
+      if (diagonalLeg(first) !== wantDiagonal || diagonalLeg(second) !== wantDiagonal) continue;
+    }
     const cells = [...first, ...second.slice(1)];
     if (new Set(cells).size !== cells.length || (straight && cells.every(cell => straight.includes(cell)))) continue;
     yield { points: [start, pivot, end], cells };
   }
 }
 
+// 1/2 are horizontal/vertical before the turn; 3/4 are the locked axes.
+function trellisAllows(state, width, path, index, offset) {
+  const slot = state.trellis?.[index];
+  if (!slot) return true;
+  const axis = slot % 2 ? 1 : width;
+  return Math.abs(index - path.cells[offset - 1]) === axis &&
+    Math.abs(path.cells[offset + 1] - index) === axis;
+}
+
 export function legalPath(state, width, start, end) {
   for (const path of paths(state, width, start, end)) {
     let type = 0;
-    const clear = path.cells.every(index => {
+    const clear = path.cells.every((index, offset) => {
+      if (!trellisAllows(state, width, path, index, offset)) return false;
       if (state.glass?.[index] === 2) return false;
       const flower = state.cells[index];
       if (!flower || state.rainbows?.[index]) return true;
@@ -46,7 +61,10 @@ export function cut(state, width, start, end, path = legalPath(state, width, sta
   const next = { ...state, cells: [...state.cells], buds: [...state.buds] };
   if (state.rainbows) next.rainbows = [...state.rainbows];
   if (state.glass) next.glass = [...state.glass];
+  if (state.trellis) next.trellis = [...state.trellis];
   for (const index of path.cells) {
+    if (next.trellis?.[index] === 1) next.trellis[index] = 4;
+    else if (next.trellis?.[index] === 2) next.trellis[index] = 3;
     if (next.glass?.[index] === 1) next.glass[index] = 2;
     if (!state.cells[index]) continue;
     next.cells[index] = next.buds[index];
@@ -90,7 +108,7 @@ export function findRoute(current, width, reference, deadline) {
       limited = true;
       return false;
     }
-    const key = JSON.stringify([state.cells, state.buds, state.rainbows, state.glass]);
+    const key = JSON.stringify([state.cells, state.buds, state.rainbows, state.glass, state.trellis]);
     if (dead.has(key)) return false;
     for (const [a, b, next] of legalCuts(state, width)) {
       const suffix = canClear(next);

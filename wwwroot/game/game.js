@@ -1,7 +1,7 @@
-import { decodeBoard, encodeBoard } from './board-code.js?v=1';
-import { addGlassTiles, addLabElements, addLinkedBuds } from './game-elements.js?v=7';
-import { choose, interval, record } from './progression.js?v=1';
-import { alignedTargets, cut, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=65';
+import { decodeBoard, encodeBoard } from './board-code.js?v=3';
+import { addGlassTiles, addLabElements, addLinkedBuds, addTrellises } from './game-elements.js?v=9';
+import { choose, interval, record } from './progression.js?v=2';
+import { alignedTargets, cut, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=73';
 
 const params = new URLSearchParams(location.search);
 const look = params.get('look');
@@ -212,15 +212,25 @@ function render(message = '', focus = null) {
     if (showGuideSource && index === selected) tile.classList.add('guide-source');
     if (hint?.includes(index)) tile.classList.add('hint');
     if (state.rainbows?.[index]) tile.classList.add('rainbow');
-    if (state.pivots?.includes(index)) tile.classList.add('pivot');
+    if (state.pivots?.includes(index)) {
+      tile.classList.add('pivot');
+      tile.dataset.pivotMode = state.pivotMode || 'full';
+    }
     const glass = state.glass?.[index];
     if (glass) tile.classList.add(glass === 1 ? 'glass-intact' : 'glass-cracked');
+    const slot = state.trellis?.[index];
+    if (slot) {
+      tile.classList.add('trellis');
+      tile.dataset.axis = slot % 2 ? 'horizontal' : 'vertical';
+      if (slot > 2) tile.classList.add('trellis-locked');
+    }
     tile.disabled = !type;
     tile.dataset.cell = index;
     tile.setAttribute('aria-pressed', String(index === selected));
     tile.setAttribute('aria-label', 'Row ' + (Math.floor(index / level.width) + 1) +
       ', column ' + (index % level.width + 1) + ', ' + (state.rainbows?.[index] ? 'rainbow flower' : pieceNames[type] || 'empty') +
-      (state.pivots?.includes(index) ? ', pivot cell' : '') +
+      (state.pivots?.includes(index) ? ', ' + (state.pivotMode || 'full') + ' pivot cell' : '') +
+      (slot ? ', ' + tile.dataset.axis + (slot > 2 ? ' locked trellis' : ' turning trellis') : '') +
       (glass === 1 ? ', intact glass tile' : glass === 2 ? ', cracked glass blocks cuts' : '') +
       (state.buds[index] ? (showBudColors.checked ? ', bud reveals ' + pieceNames[state.buds[index]] : ', hidden bud') : '') +
       (targets.includes(index) ? ', legal cut target' : '') +
@@ -261,7 +271,7 @@ function openLevel(next, resume = false) {
   }
   const moves = resume && save.id === next.id ? [...save.moves] : [];
   level = next;
-  states = [{ cells: next.cells, buds: next.buds || next.cells.map(() => 0), rainbows: next.rainbows, pivots: next.pivots, glass: next.glass }];
+  states = [{ cells: next.cells, buds: next.buds || next.cells.map(() => 0), rainbows: next.rainbows, pivots: next.pivots, pivotMode: next.pivotMode, glass: next.glass, trellis: next.trellis }];
   selected = pointer = null;
   dragConnector.hidden = true;
   assistedCuts = [];
@@ -409,7 +419,7 @@ function choosePiece(end, start = selected) {
   }
   const hint = assistedCuts[0];
   const expected = hint && cut(state, level.width, ...hint);
-  if (expected && after.cells.every((type, i) => type === expected.cells[i] && after.buds[i] === expected.buds[i] && after.rainbows?.[i] === expected.rainbows?.[i] && after.glass?.[i] === expected.glass?.[i])) {
+  if (expected && after.cells.every((type, i) => type === expected.cells[i] && after.buds[i] === expected.buds[i] && after.rainbows?.[i] === expected.rainbows?.[i] && after.glass?.[i] === expected.glass?.[i] && after.trellis?.[i] === expected.trellis?.[i])) {
     assistedCuts.shift();
   } else {
     assistedCuts = [];
@@ -421,6 +431,15 @@ function choosePiece(end, start = selected) {
   const opened = state.buds.filter(Boolean).length - after.buds.filter(Boolean).length;
   const cleared = !after.cells.some(Boolean);
   render(cleared ? 'Puzzle cleared.' : opened ? (opened === 1 ? 'A bud opened.' : 'Buds opened.') : '', end);
+  after.trellis?.forEach((slot, index) => {
+    if (slot !== state.trellis[index]) board.children[index].classList.add('trellis-turn');
+  });
+  for (const index of path.cells) {
+    board.children[index].animate([
+      { boxShadow: 'inset 0 0 0 2px var(--accent)', backgroundColor: 'var(--selected)' },
+      { boxShadow: 'inset 0 0 0 2px transparent', backgroundColor: 'transparent' },
+    ], { duration: reducedMotion.matches ? 90 : 200 });
+  }
   playCollectFeedback(state, after);
   if (cleared) showResult();
 }
@@ -436,6 +455,7 @@ board.addEventListener('pointerdown', event => {
     suppressClick = false;
     const start = Number(tile.dataset.cell);
     pointer = { id: event.pointerId, start, end: start };
+    tile.classList.add('drag-match');
   }
 });
 function clearDragPreview() {
@@ -451,17 +471,13 @@ window.addEventListener('pointermove', event => {
   if (end === pointer.end) return;
   pointer.end = end;
   clearDragPreview();
+  board.children[pointer.start].classList.add('drag-match');
   if (end < 0 || end === pointer.start) return;
 
   const state = states.at(-1);
   const path = legalPath(state, level.width, pointer.start, end);
-  const preview = cut(state, level.width, pointer.start, end, path);
-  if (!preview) return;
-  state.cells.forEach((type, index) => {
-    if (type !== preview.cells[index] || state.buds[index] !== preview.buds[index] || state.rainbows?.[index] !== preview.rainbows?.[index]) {
-      board.children[index].classList.add('drag-match');
-    }
-  });
+  if (!path) return;
+  for (const index of path.cells) board.children[index].classList.add('drag-match');
   if (octagonLooks.includes(activeLook) && showDragConnector.checked) {
     positionLine(dragConnector, pointer.start, path.points[1], dragConnector.parentElement);
     if (path.points.length === 3) {
@@ -659,7 +675,7 @@ get('next').onclick = () => {
 };
 
 function generateNext(candidates, seed, previous) {
-  const worker = new Worker('./generation-worker.js?v=3', { type:'module' });
+  const worker = new Worker('./generation-worker.js?v=4', { type:'module' });
   return new Promise((resolve,reject) => {
     const timer = setTimeout(() => { worker.terminate(); reject(Error('Generation timed out. Try again.')); }, 8000);
     const finish = action => payload => { clearTimeout(timer); worker.terminate(); action(payload); };
@@ -715,6 +731,14 @@ const glassDemo = {
   tip: 'Glass lets one cut pass through. Once cracked, it blocks future cuts.',
 };
 
+const trellisDemo = {
+  id: 'trellis-demo-1', width: 4,
+  cells: [0, 1, 0, 0, 4, 0, 4, 0, 0, 1, 0, 0, 4, 0, 4, 0],
+  trellis: Array.from({ length: 16 }, (_, index) => Number(index === 5)),
+  solution: [[4, 6], [1, 9], [12, 14]],
+  tip: 'Cut across the horizontal trellis to turn it and open the blue column.',
+};
+
 const mgStages = ['Off · Fillers only','Seed','2A · Unique types','2B · Repeats'];
 
 let browserMg;
@@ -766,8 +790,12 @@ async function loadMgBoard(width, seed, seedInput) {
   const budCount = get('lab-buds').checked ? Number(get('lab-bud-count').value) : 0;
   const elementCount = name => get('lab-' + name).checked ? Number(get('lab-' + name + '-count').value) : 0;
   const rainbowCount = elementCount('rainbows');
-  const pivotCount = elementCount('pivots');
+  const lateralPivots = get('lab-pivots-lateral').checked;
+  const diagonalPivots = get('lab-pivots-diagonal').checked;
+  const pivotCount = lateralPivots || diagonalPivots ? Number(get('lab-pivots-count').value) : 0;
+  const pivotMode = lateralPivots && diagonalPivots ? 'full' : diagonalPivots ? 'diagonal' : 'lateral';
   const glassMaximum = elementCount('glass');
+  const trellisMaximum = elementCount('trellis');
   const emptyPivotsOnly = pivotCount > 0 && get('lab-empty-pivots').checked;
   if (fullOnly && emptyPivotsOnly) {
     status.textContent = 'Empty Pivot cells require open spaces. Turn off 100% fill only or allow occupied Pivot cells.';
@@ -796,27 +824,34 @@ async function loadMgBoard(width, seed, seedInput) {
       }
       const withBuds = addLinkedBuds(base,budCount);
       if (!withBuds) throw Error('Linked buds did not fit this seed. Try another seed or fewer buds.');
-      const withLabElements = addLabElements(withBuds, rainbowCount, pivotCount, actualSeed, emptyPivotsOnly);
+      const withLabElements = addLabElements(withBuds, rainbowCount, pivotCount, actualSeed, emptyPivotsOnly, pivotMode);
       if (!withLabElements) throw Error('Could not place these elements while preserving a clearing solution.');
-      const next = addGlassTiles(withLabElements, glassMaximum, actualSeed);
-      if (!next) {
+      const withGlass = addGlassTiles(withLabElements, glassMaximum, actualSeed);
+      if (!withGlass) {
         if (fullOnly) continue;
         throw Error('No crossing can hold Glass while preserving the solution for this seed. Try another seed.');
       }
+      const next = addTrellises(withGlass, trellisMaximum, actualSeed);
+      if (!next) {
+        if (fullOnly) continue;
+        throw Error('No Turning Trellis placement kept the solution for this seed. Try another seed.');
+      }
+      const trellisCount = next.trellis?.filter(Boolean).length || 0;
+      if (trellisCount) next.id += '-trellis-' + trellisCount;
       const glassCount = next.glass?.filter(Boolean).length || 0;
       if (glassCount) next.id += '-glass-' + glassCount;
       if (budCount) next.id += '-buds-' + budCount;
-      if (rainbowCount || pivotCount) next.id += '-rainbows-' + rainbowCount + '-pivots-' + pivotCount + (emptyPivotsOnly ? '-empty' : '');
+      if (rainbowCount || pivotCount) next.id += '-rainbows-' + rainbowCount + '-pivots-' + pivotCount + (pivotCount ? '-' + pivotMode : '') + (emptyPivotsOnly ? '-empty' : '');
       const filledCells = next.cells.filter(Boolean);
       openLevel(next);
       status.textContent = width + '×' + width + ' · seed ' + actualSeed + ' · ' +
-        mgStages[manual.chainStage] + ' · ' + (filledCells.length + glassCount) + '/' + base.cells.length +
-        ' cells · ' + new Set(filledCells).size + ' types · ' + budCount + ' buds' + (rainbowCount || pivotCount ? ' · ' + rainbowCount + ' rainbows · ' + pivotCount + ' pivots' : '') + (glassCount ? ' · ' + glassCount + ' glass tiles' : '');
+        mgStages[manual.chainStage] + ' · ' + (filledCells.length + glassCount + trellisCount) + '/' + base.cells.length +
+        ' cells · ' + new Set(filledCells).size + ' types · ' + budCount + ' buds' + (rainbowCount || pivotCount ? ' · ' + rainbowCount + ' rainbows · ' + pivotCount + (pivotCount ? ' ' + pivotMode : '') + ' pivots' : '') + (glassCount ? ' · ' + glassCount + ' glass tiles' : '') + (trellisCount ? ' · ' + trellisCount + ' trellises' : '');
       if (advance) seedInput.value = actualSeed % Number(seedInput.max) + 1;
       return;
     }
-    status.textContent = glassMaximum
-      ? 'No fully filled board with a certified Glass crossing in 50 seeds.'
+    status.textContent = glassMaximum || trellisMaximum
+      ? 'No fully filled board with the selected crossings in 50 seeds.'
       : 'No fully filled board in 50 seeds with these settings.';
   } catch (error) {
     status.textContent = error.message;
@@ -846,7 +881,7 @@ async function loadLabBoard() {
 }
 
 try {
-  const response = mgLab || sharedMode ? null : await fetch(splitLab ? './split-lab-boards.json?v=1' : campaign ? './campaign-tutorials.json?v=1' : './levels.json?v=42');
+  const response = mgLab || sharedMode ? null : await fetch(splitLab ? './split-lab-boards.json?v=1' : campaign ? './campaign-tutorials.json?v=2' : './levels.json?v=42');
   if (response && !response.ok) throw Error('Level file unavailable');
   if (response) levels = await response.json();
   if (campaign) {
@@ -857,12 +892,18 @@ try {
   if (mgLab) {
     get('lab-heading').textContent = 'MG Stage Lab';
     get('lab-elements').hidden = false;
-    for (const [name, option] of [['buds', 'bud'], ['rainbows', 'rainbows'], ['pivots', 'pivots'], ['glass', 'glass']]) {
+    for (const [name, option] of [['buds', 'bud'], ['rainbows', 'rainbows'], ['glass', 'glass'], ['trellis', 'trellis']]) {
       const toggle = get('lab-' + name);
       const updateCount = () => { get('lab-' + option + '-count-option').hidden = !toggle.checked; };
       toggle.addEventListener('change', updateCount);
       updateCount();
     }
+    const pivotToggles = [get('lab-pivots-lateral'), get('lab-pivots-diagonal')];
+    const updatePivotCount = () => {
+      get('lab-pivots-count-option').hidden = !pivotToggles.some(toggle => toggle.checked);
+    };
+    for (const toggle of pivotToggles) toggle.addEventListener('change', updatePivotCount);
+    updatePivotCount();
     get('lab-set-option').hidden = true;
     get('lab-load').textContent = 'Generate board';
   }
@@ -876,13 +917,18 @@ try {
       types.max = width < 5 ? width : 8;
       if (Number(types.value) > Number(types.max)) types.value = width - 1;
     });
-    const glassButton = get('glass-demo');
-    glassButton.hidden = false;
-    glassButton.onclick = () => {
-      if (preparing) return;
-      openLevel(glassDemo);
-      get('lab-status').textContent = '4×4 · Glass Tile demo';
-    };
+    for (const [id, puzzle, label] of [
+      ['glass-demo', glassDemo, 'Glass Tile'],
+      ['trellis-demo', trellisDemo, 'Turning Trellis'],
+    ]) {
+      const button = get(id);
+      button.hidden = false;
+      button.onclick = () => {
+        if (preparing) return;
+        openLevel(puzzle);
+        get('lab-status').textContent = '4×4 · ' + label + ' demo';
+      };
+    }
     get('lab-seed').value = 20001;
     for (const id of ['mg-stage','mg-seed-bias','mg-chain-bias','mg-group-bias']) {
       const input = get(id);

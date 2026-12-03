@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#212531">
 <title>Bloomline</title>
 <meta name="description" content="A quiet line-cutting puzzle. Match shapes, uncover buds, clear the board.">
-<link rel="stylesheet" href="./style.css?v=69">
+<link rel="stylesheet" href="./style.css?v=76">
 <link rel="stylesheet" href="./looks.css?v=46">
-<script type="module" src="./game.js?v=69"></script>
+<script type="module" src="./game.js?v=76"></script>
 </head>
 <body>
 <header class="masthead"><button id="home" class="brand"><span aria-hidden="true">✿</span> Bloomline</button><nav aria-label="Game"><select id="theme" aria-label="Visual theme"><option value="night">Night Garden</option><option value="petals">Illustrated Flowers</option><option value="buttons">Colored Buttons</option><option value="octagons">Colored Octagons</option><option value="faceted">Faceted Octagons</option><option value="graphite">Graphite</option></select><button id="levels">Puzzles</button><button id="board-code">Board code</button><button id="help" aria-label="How to play">?</button></nav></header>
@@ -48,7 +48,10 @@
 <label id="lab-rainbows-count-option" hidden>Maximum <select id="lab-rainbows-count" aria-label="Rainbow flowers maximum"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
 </div>
 <div class="lab-element-row">
-<label class="grid-control"><input id="lab-pivots" type="checkbox"> Pivot cells</label>
+<div role="group" aria-label="Pivot directions">
+<label class="grid-control"><input id="lab-pivots-lateral" type="checkbox"> <strong aria-hidden="true">+</strong> Lateral pivots</label>
+<label class="grid-control"><input id="lab-pivots-diagonal" type="checkbox"> <strong aria-hidden="true">x</strong> Diagonal pivots</label>
+</div>
 <div id="lab-pivots-count-option" class="pivot-tuning" hidden>
 <label>Maximum <select id="lab-pivots-count" aria-label="Pivot cells maximum"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
 <label class="grid-control"><input id="lab-empty-pivots" type="checkbox"> Empty cells only</label>
@@ -58,6 +61,10 @@
 <label class="grid-control"><input id="lab-glass" type="checkbox"> Glass Tiles</label>
 <label id="lab-glass-count-option" hidden>Maximum <select id="lab-glass-count" aria-label="Glass Tiles maximum"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
 </div>
+<div class="lab-element-row">
+<label class="grid-control"><input id="lab-trellis" type="checkbox"> Turning Trellis</label>
+<label id="lab-trellis-count-option" hidden>Maximum <select id="lab-trellis-count" aria-label="Turning Trellis maximum"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+</div>
 </fieldset>
 <div class="lab-actions">
 <label>Seed <input id="lab-seed" type="number" min="1" max="999999" value="1"></label>
@@ -66,6 +73,7 @@
 </div>
 </div>
 <button id="glass-demo" hidden>Try Glass Tile</button>
+<button id="trellis-demo" hidden>Try Turning Trellis</button>
 <p id="lab-status" role="status"></p>
 </section>
 <section id="welcome" class="welcome">
@@ -113,7 +121,7 @@
 <p id="board-code-status" role="status"></p>
 </dialog>
 <dialog id="picker"><form method="dialog"><div class="dialog-head"><h2>Puzzles</h2><button aria-label="Close puzzles">×</button></div></form><p id="completion"></p><p>• Bud levels</p><div id="level-list"></div></dialog>
-<dialog id="instructions"><form method="dialog"><div class="dialog-head"><h2>How to play</h2><button aria-label="Close instructions">×</button></div><p>Tap a piece to see its legal cuts, then tap a highlighted match. You can also drag between matching pieces. Cuts can run horizontally, vertically or diagonally.</p><p>A cut gathers matching spheres between its ends and can cross empty cells. Different colors block the line.</p><p>Rainbow flowers match any color. A cut can turn once at a cell marked with a turn arrow.</p><p>A small outlined dot marks a hidden bud. Cut the piece above it to reveal the new color. Collect it on a later cut.</p><button class="primary">Got it</button></form></dialog>
+<dialog id="instructions"><form method="dialog"><div class="dialog-head"><h2>How to play</h2><button aria-label="Close instructions">×</button></div><p>Tap a piece to see its legal cuts, then tap a highlighted match. You can also drag between matching pieces. Cuts can run horizontally, vertically or diagonally.</p><p>A cut gathers matching spheres between its ends and can cross empty cells. Different colors block the line.</p><p>Rainbow flowers match any color. A cut can turn once at a cell marked with a Pivot symbol.</p><p>Cut through a Turning Trellis along its slot. The first crossing turns the slot by 90° and locks it in place.</p><p>A small outlined dot marks a hidden bud. Cut the piece above it to reveal the new color. Collect it on a later cut.</p><button class="primary">Got it</button></form></dialog>
 <dialog id="result"><div class="dialog-head"><span class="win-mark" aria-hidden="true">✿</span><form method="dialog"><button aria-label="Close result">×</button></form></div><h2 id="result-title">Puzzle cleared</h2><p id="result-detail"></p><div class="result-actions"><button id="replay">Replay</button><button id="next" class="primary">Next puzzle</button></div></dialog>
 </body>
 </html>

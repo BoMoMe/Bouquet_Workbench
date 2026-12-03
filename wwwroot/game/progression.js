@@ -26,7 +26,7 @@ export function choose(state,node,seed) {
   else if (node < 25 && role === 'challenge') role = 'steady';
 
   const avoided = new Set(state.recent.slice(-3).map(item => item.family));
-  return [role,...fallbacks[role]].flatMap(wanted => {
+  const ordered = [role,...fallbacks[role]].flatMap(wanted => {
     const candidates = families.filter(([r,width]) => r === wanted && width <= maximum &&
       (role !== 'relief' || width !== 7)).map(([role,width,types]) =>
         ({role,width,types,family:role+'-'+width+'-'+types}));
@@ -34,6 +34,10 @@ export function choose(state,node,seed) {
     return [...candidates.slice(offset),...candidates.slice(0,offset)]
       .sort((a,b) => Number(avoided.has(a.family))-Number(avoided.has(b.family)));
   });
+  if (role !== 'steady' || node < 15 || node % 7 !== 1) return ordered;
+  const trellis = ordered.filter(candidate => candidate.role === 'steady' && candidate.width === 6)
+    .map(candidate => ({...candidate, trellisCount:1, family:candidate.family+'-trellis'}));
+  return [...trellis, ...ordered];
 }
 export function record(state,item,role,node) {
   state.recent = [...state.recent,item].slice(-8);
