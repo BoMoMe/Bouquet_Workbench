@@ -4,7 +4,7 @@ internal static class ManualPocketFillers
 {
     internal sealed record Group(int[] Cells,int Type,int BlockedCuts,int NeighborMatches);
     internal sealed record Result(int[] Cells,BoardCut[] Solution,List<Group> Groups,int SearchNodes,bool SearchLimited,int[] Unfilled);
-    internal static Result Fill(int[] original,BoardCut[] solution,int maximumTypes,int seed,int node,CancellationToken cancellation)
+    internal static Result Fill(int[] original,BoardCut[] solution,int maximumTypes,int seed,int node,CancellationToken cancellation,IReadOnlySet<int> reserved=null)
     {
         int size=(int)Math.Sqrt(original.Length);const int budget=10000;int visited=0,bestCount=0,bestLinks=-1,bestNeighbors=int.MaxValue;bool limited=false,done=false;
         var random=new Random(unchecked(seed*397^node*104729^82637));
@@ -22,7 +22,7 @@ internal static class ManualPocketFillers
             if(++visited>budget){limited=true;return;}
             int filled=groups.Sum(g=>g.Cells.Length);
             if(filled>bestCount||filled==bestCount&&(neighborMatches<bestNeighbors||neighborMatches==bestNeighbors&&links>bestLinks)){bestCount=filled;bestLinks=links;bestNeighbors=neighborMatches;bestCells=(int[])cells.Clone();bestCuts=cuts;bestGroups=groups.ToList();}
-            var empty=Enumerable.Range(0,original.Length).Where(i=>cells[i]==0).ToArray();
+            var empty=Enumerable.Range(0,original.Length).Where(i=>cells[i]==0&&reserved?.Contains(i)!=true).ToArray();
             if(empty.Length==0&&links>0&&neighborMatches==0){done=true;return;}
             if(empty.Length<2||limited)return;
             var expected=ManualIslandFillers.Removals(cells,cuts);
@@ -34,7 +34,7 @@ internal static class ManualPocketFillers
                 foreach(int middle in empty.Where(i=>i>first&&i<last&&line.Contains(i)&&components[i]==components[first]))Add(new[]{first,middle,last});
             }
             void Add(int[] shape){
-                int blocked=cuts.Count(c=>LabGeometry.Trace(size,c.Start,c.End).Intersect(shape).Any());
+                int blocked=cuts.Count(c=>LabGeometry.Trace(size,c).Intersect(shape).Any());
                 int chain=groups.Count(g=>LabGeometry.Trace(size,g.Cells.Min(),g.Cells.Max()).Intersect(shape).Any());
                 shapes.Add((shape,blocked,chain,random.Next()));
             }

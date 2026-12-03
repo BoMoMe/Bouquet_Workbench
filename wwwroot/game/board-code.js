@@ -1,17 +1,17 @@
-import { cut } from './rules.js?v=73';
+import { cut } from './rules.js?v=84';
 
 // BL1 is a snapshot, independent of generator seeds, settings, and board IDs.
 // Keep decoding BL1 when introducing new formats or mechanics.
-const prefixes = new Set(['BL1.', 'BL2.', 'BL3.']);
+const prefixes = new Set(['BL1.', 'BL2.', 'BL3.', 'BL4.', 'BL5.']);
 const maxLength = 4096;
-const fields = new Set(['width', 'cells', 'solution', 'buds', 'rainbows', 'pivots', 'glass', 'trellis', 'pivotMode']);
+const fields = new Set(['width', 'cells', 'solution', 'buds', 'rainbows', 'pivots', 'glass', 'trellis', 'pivotMode', 'requiredPivot', 'requiredPivots']);
 
 export function encodeBoard(board) {
   const snapshot = {};
   for (const key of fields) {
     if (board[key] !== undefined) snapshot[key] = board[key];
   }
-  const prefix = board.pivotMode ? 'BL3.' : board.trellis?.some(Boolean) ? 'BL2.' : 'BL1.';
+  const prefix = board.requiredPivots?.length ? 'BL5.' : board.requiredPivot !== undefined ? 'BL4.' : board.pivotMode ? 'BL3.' : board.trellis?.some(Boolean) ? 'BL2.' : 'BL1.';
   if (prefix === 'BL1.') delete snapshot.trellis;
   const code = prefix + btoa(JSON.stringify(snapshot)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
   decodeBoard(code);
@@ -22,7 +22,7 @@ export function decodeBoard(input) {
   const code = input.trim();
   const prefix = code.slice(0, 4);
   if (!prefixes.has(prefix)) throw Error('This board code version is unsupported.');
-  if (code.length > maxLength || !/^BL[123]\.[A-Za-z0-9_-]+$/.test(code)) throw Error('Invalid board code.');
+  if (code.length > maxLength || !/^BL[12345]\.[A-Za-z0-9_-]+$/.test(code)) throw Error('Invalid board code.');
 
   const bad = () => { throw Error('Invalid or unsupported board data.'); };
   let board;
@@ -32,7 +32,7 @@ export function decodeBoard(input) {
     bad();
   }
   if (!board || Object.keys(board).some(key => !fields.has(key))) bad();
-  const { width, cells, solution, buds, rainbows, pivots, glass, trellis, pivotMode } = board;
+  const { width, cells, solution, buds, rainbows, pivots, glass, trellis, pivotMode, requiredPivot, requiredPivots } = board;
   if (!Number.isInteger(width) || width < 3 || width > 7) bad();
   const length = width * width;
   const inRange = (value, max) => Number.isInteger(value) && value >= 0 && value <= max;
@@ -46,8 +46,13 @@ export function decodeBoard(input) {
   if (glass !== undefined && !grid(glass, (value, cell) => inRange(value, 1) && (!value || !cells[cell]))) bad();
   if (trellis !== undefined && (prefix === 'BL1.' ||
       !grid(trellis, (value, cell) => inRange(value, 2) && (!value || (!cells[cell] && !glass?.[cell]))))) bad();
-  if (pivotMode !== undefined && (prefix !== 'BL3.' || !pivots?.length ||
+  if (pivotMode !== undefined && (!['BL3.', 'BL4.', 'BL5.'].includes(prefix) || !pivots?.length ||
       !['lateral', 'diagonal'].includes(pivotMode))) bad();
+  if (requiredPivot !== undefined && (prefix !== 'BL4.' || !index(requiredPivot) ||
+      !pivots?.includes(requiredPivot))) bad();
+  if (requiredPivots !== undefined && (prefix !== 'BL5.' || !Array.isArray(requiredPivots) ||
+      !requiredPivots.length || new Set(requiredPivots).size !== requiredPivots.length ||
+      !requiredPivots.every(cell => index(cell) && pivots?.includes(cell)))) bad();
   if (!Array.isArray(solution) || !solution.length || solution.length > length ||
       !solution.every(move => Array.isArray(move) && move.length === 2 && move.every(index))) bad();
 

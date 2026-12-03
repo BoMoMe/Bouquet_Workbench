@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#212531">
 <title>Bloomline</title>
 <meta name="description" content="A quiet line-cutting puzzle. Match shapes, uncover buds, clear the board.">
-<link rel="stylesheet" href="./style.css?v=76">
+<link rel="stylesheet" href="./style.css?v=87">
 <link rel="stylesheet" href="./looks.css?v=46">
-<script type="module" src="./game.js?v=76"></script>
+<script type="module" src="./game.js?v=87"></script>
 </head>
 <body>
 <header class="masthead"><button id="home" class="brand"><span aria-hidden="true">✿</span> Bloomline</button><nav aria-label="Game"><select id="theme" aria-label="Visual theme"><option value="night">Night Garden</option><option value="petals">Illustrated Flowers</option><option value="buttons">Colored Buttons</option><option value="octagons">Colored Octagons</option><option value="faceted">Faceted Octagons</option><option value="graphite">Graphite</option></select><button id="levels">Puzzles</button><button id="board-code">Board code</button><button id="help" aria-label="How to play">?</button></nav></header>
@@ -74,6 +74,10 @@
 </div>
 <button id="glass-demo" hidden>Try Glass Tile</button>
 <button id="trellis-demo" hidden>Try Turning Trellis</button>
+<div id="lateral-trial" hidden>
+<label>Lateral Pivot test <select id="lateral-trial-variant"><option value="early">Open bend</option><option value="delayed">Blocked bend</option><option value="none">No Pivot control</option></select></label>
+<button id="lateral-trial-load">Load test board</button>
+</div>
 <p id="lab-status" role="status"></p>
 </section>
 <section id="welcome" class="welcome">

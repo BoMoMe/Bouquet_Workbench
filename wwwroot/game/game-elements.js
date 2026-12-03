@@ -1,4 +1,4 @@
-import { cut, legalPath } from './rules.js?v=73';
+import { cut, legalPath } from './rules.js?v=84';
 
 function alignedSpan(a,b,width) {
   const dx=b%width-a%width, dy=Math.floor(b/width)-Math.floor(a/width);
@@ -11,7 +11,7 @@ export function addLinkedBuds(board,count) {
   if (!count) return board;
   const original=board.cells;
   const emptyBuds=original.map(()=>0);
-  let state={cells:original,buds:emptyBuds};
+  let state={...board,cells:original,buds:emptyBuds};
   const removedAt=original.map(()=>-1);
   for (const [step,move] of board.solution.entries()) {
     const after=cut(state,board.width,...move);
@@ -45,7 +45,7 @@ export function addLinkedBuds(board,count) {
     }
     // The certified partners must be ordinary pieces visible from the start.
     if (chosen.some(({target})=>board.solution[target].some(i=>buds[i]))) return null;
-    let state={cells:original,buds};
+    let state={...board,cells:original,buds};
     for (const [step,move] of solution.entries()) {
       const after=cut(state,board.width,...move);
       if (!after) return null;
@@ -93,11 +93,13 @@ export function addLabElements(board, rainbowCount, pivotCount, seed, emptyPivot
   const { cells, width, solution } = board;
   const buds = board.buds || cells.map(() => 0);
   const rainbows = cells.map(() => false);
-  const pivots = [];
+  const pivots = [...(board.pivots || [])];
+  const targetPivots = pivots.length + pivotCount;
+  if (!pivotCount) pivotMode = board.pivotMode || pivotMode;
   const order = cells.map((_, index) => (index + seed) % cells.length);
 
   function replay() {
-    const states = [{ cells, buds, rainbows, pivots, pivotMode }];
+    const states = [{ ...board, cells, buds, rainbows, pivots, pivotMode }];
     for (const [start, end] of solution) {
       const next = cut(states.at(-1), width, start, end);
       if (!next) return null;
@@ -118,21 +120,21 @@ export function addLabElements(board, rainbowCount, pivotCount, seed, emptyPivot
   if (added !== rainbowCount) return null;
   if (pivotCount) {
     const states = replay();
-    const pivotCells = emptyPivotsOnly ? order.filter(index => !cells[index]) : order;
+    const pivotCells = order.filter(index => !pivots.includes(index) && (!emptyPivotsOnly || !cells[index]));
     const useful = pivotCells.filter(index => states.some(state => {
       const withPivot = { ...state, pivots: [index] };
       return state.cells.some((type, start) => type && state.cells.some((other, end) =>
         other && end > start && legalPath(withPivot, width, start, end)?.points.length === 3));
     }));
     for (const index of [...useful, ...pivotCells.filter(index => !useful.includes(index))]) {
-      if (pivots.length === pivotCount) break;
+      if (pivots.length === targetPivots) break;
       pivots.push(index);
       pivots.sort((a, b) => a - b);
       if (!replay()) pivots.splice(pivots.indexOf(index), 1);
     }
   }
-  if (pivots.length !== pivotCount || !replay()) return null;
-  return { ...board, rainbows, pivots, ...(pivotCount && pivotMode !== 'full' ? { pivotMode } : {}) };
+  if (pivots.length !== targetPivots || !replay()) return null;
+  return { ...board, rainbows, pivots, pivotMode: targetPivots && pivotMode !== 'full' ? pivotMode : undefined };
 }
 
 

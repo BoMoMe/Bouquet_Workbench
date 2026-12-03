@@ -1,7 +1,7 @@
-import { decodeBoard, encodeBoard } from './board-code.js?v=3';
-import { addGlassTiles, addLabElements, addLinkedBuds, addTrellises } from './game-elements.js?v=9';
+import { decodeBoard, encodeBoard } from './board-code.js?v=6';
+import { addGlassTiles, addLabElements, addLinkedBuds, addTrellises } from './game-elements.js?v=14';
 import { choose, interval, record } from './progression.js?v=2';
-import { alignedTargets, cut, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=73';
+import { alignedTargets, cut, dragPath, findRoute, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=87';
 
 const params = new URLSearchParams(location.search);
 const look = params.get('look');
@@ -214,7 +214,7 @@ function render(message = '', focus = null) {
     if (state.rainbows?.[index]) tile.classList.add('rainbow');
     if (state.pivots?.includes(index)) {
       tile.classList.add('pivot');
-      tile.dataset.pivotMode = state.pivotMode || 'full';
+      tile.dataset.pivotMode = (index === state.requiredPivot || state.requiredPivots?.includes(index)) ? 'lateral' : state.pivotMode || 'full';
     }
     const glass = state.glass?.[index];
     if (glass) tile.classList.add(glass === 1 ? 'glass-intact' : 'glass-cracked');
@@ -229,7 +229,7 @@ function render(message = '', focus = null) {
     tile.setAttribute('aria-pressed', String(index === selected));
     tile.setAttribute('aria-label', 'Row ' + (Math.floor(index / level.width) + 1) +
       ', column ' + (index % level.width + 1) + ', ' + (state.rainbows?.[index] ? 'rainbow flower' : pieceNames[type] || 'empty') +
-      (state.pivots?.includes(index) ? ', ' + (state.pivotMode || 'full') + ' pivot cell' : '') +
+      (state.pivots?.includes(index) ? ', ' + tile.dataset.pivotMode + ' pivot cell' : '') +
       (slot ? ', ' + tile.dataset.axis + (slot > 2 ? ' locked trellis' : ' turning trellis') : '') +
       (glass === 1 ? ', intact glass tile' : glass === 2 ? ', cracked glass blocks cuts' : '') +
       (state.buds[index] ? (showBudColors.checked ? ', bud reveals ' + pieceNames[state.buds[index]] : ', hidden bud') : '') +
@@ -271,7 +271,7 @@ function openLevel(next, resume = false) {
   }
   const moves = resume && save.id === next.id ? [...save.moves] : [];
   level = next;
-  states = [{ cells: next.cells, buds: next.buds || next.cells.map(() => 0), rainbows: next.rainbows, pivots: next.pivots, pivotMode: next.pivotMode, glass: next.glass, trellis: next.trellis }];
+  states = [{ cells: next.cells, buds: next.buds || next.cells.map(() => 0), rainbows: next.rainbows, pivots: next.pivots, pivotMode: next.pivotMode, requiredPivot: next.requiredPivot, requiredPivots: next.requiredPivots, glass: next.glass, trellis: next.trellis }];
   selected = pointer = null;
   dragConnector.hidden = true;
   assistedCuts = [];
@@ -455,13 +455,13 @@ board.addEventListener('pointerdown', event => {
     suppressClick = false;
     const start = Number(tile.dataset.cell);
     pointer = { id: event.pointerId, start, end: start };
-    tile.classList.add('drag-match');
+    tile.classList.add('drag-path', 'drag-match');
   }
 });
 function clearDragPreview() {
   dragConnector.hidden = true;
   dragConnector.parentElement.querySelectorAll(".pivot-drag-segment").forEach(line => line.remove());
-  for (const tile of board.querySelectorAll('.drag-match')) tile.classList.remove('drag-match');
+  for (const tile of board.querySelectorAll('.drag-path, .drag-match')) tile.classList.remove('drag-path', 'drag-match');
 }
 
 window.addEventListener('pointermove', event => {
@@ -471,13 +471,17 @@ window.addEventListener('pointermove', event => {
   if (end === pointer.end) return;
   pointer.end = end;
   clearDragPreview();
-  board.children[pointer.start].classList.add('drag-match');
+  board.children[pointer.start].classList.add('drag-path', 'drag-match');
   if (end < 0 || end === pointer.start) return;
 
   const state = states.at(-1);
   const path = legalPath(state, level.width, pointer.start, end);
+  const preview = path || dragPath(state, level.width, pointer.start, end);
+  for (const index of preview?.cells || []) board.children[index].classList.add('drag-path');
   if (!path) return;
-  for (const index of path.cells) board.children[index].classList.add('drag-match');
+  for (const index of path.cells) {
+    if (state.cells[index]) board.children[index].classList.add('drag-match');
+  }
   if (octagonLooks.includes(activeLook) && showDragConnector.checked) {
     positionLine(dragConnector, pointer.start, path.points[1], dragConnector.parentElement);
     if (path.points.length === 3) {
@@ -739,6 +743,14 @@ const trellisDemo = {
   tip: 'Cut across the horizontal trellis to turn it and open the blue column.',
 };
 
+const lateralTrialCells = [1,0,0,4, 3,3,0,3, 1,0,4,0, 1,0,0,0];
+const lateralTrials = {
+  early: { label: 'Open bend', pivots: [2], solution: [[3,10],[4,7],[0,12]] },
+  delayed: { label: 'Blocked bend', pivots: [11], solution: [[4,7],[0,12],[3,10]] },
+  none: { label: 'No Pivot control', pivots: [], solution: [],
+    tip: 'Control board. Compare the available cuts with either Pivot placement.' },
+};
+
 const mgStages = ['Off · Fillers only','Seed','2A · Unique types','2B · Repeats'];
 
 let browserMg;
@@ -786,58 +798,103 @@ async function loadMgBoard(width, seed, seedInput) {
     islandsEnabled: get('mg-islands').checked, finalCellsEnabled: get('mg-final').checked,
     pocketsEnabled: get('mg-pockets').checked,
   };
+  manual.embeddedPivot = get('lab-pivots-lateral').checked;
+  if (manual.embeddedPivot && manual.chainStage < 2) {
+    status.textContent = 'Embedded blocked bend requires chain stage 2A or 2B.';
+    return;
+  }
+  if (manual.embeddedPivot && (width === 3 || manual.chainStage === 2) && manual.minimumTypes < 3) {
+    status.textContent = 'Use at least three types for an embedded bend on 3×3 or in stage 2A.';
+    return;
+  }
   const fullOnly = get('mg-full').checked;
   const budCount = get('lab-buds').checked ? Number(get('lab-bud-count').value) : 0;
   const elementCount = name => get('lab-' + name).checked ? Number(get('lab-' + name + '-count').value) : 0;
   const rainbowCount = elementCount('rainbows');
-  const lateralPivots = get('lab-pivots-lateral').checked;
+  const lateralPivots = manual.embeddedPivot;
   const diagonalPivots = get('lab-pivots-diagonal').checked;
-  const pivotCount = lateralPivots || diagonalPivots ? Number(get('lab-pivots-count').value) : 0;
+  const pivotMaximum = lateralPivots || diagonalPivots ? Number(get('lab-pivots-count').value) : 0;
+  const emptyPivotsOnly = pivotMaximum > 0 && get('lab-empty-pivots').checked;
+  if (lateralPivots) {
+    manual.embeddedPivotMaximum = pivotMaximum;
+    manual.emptyEmbeddedPivots = emptyPivotsOnly;
+  }
   const pivotMode = lateralPivots && diagonalPivots ? 'full' : diagonalPivots ? 'diagonal' : 'lateral';
   const glassMaximum = elementCount('glass');
   const trellisMaximum = elementCount('trellis');
-  const emptyPivotsOnly = pivotCount > 0 && get('lab-empty-pivots').checked;
   if (fullOnly && emptyPivotsOnly) {
     status.textContent = 'Empty Pivot cells require open spaces. Turn off 100% fill only or allow occupied Pivot cells.';
     return;
   }
   const advance = get('lab-advance').checked;
+  const attempts = fullOnly ? 50 : manual.embeddedPivot ? (advance ? 32 : pivotMaximum) : 1;
   preparing = true;
   button.disabled = true;
   try {
-    for (let index = 0; index < (fullOnly ? 50 : 1); index++) {
-      const actualSeed = (seed - 1 + index) % Number(seedInput.max) + 1;
+    for (let index = 0; index < attempts; index++) {
+      const seedOffset = advance || fullOnly ? index : 0;
+      const actualSeed = (seed - 1 + seedOffset) % Number(seedInput.max) + 1;
+      if (manual.embeddedPivot) {
+        const triesPerCap = Math.max(1, Math.floor(attempts / (pivotMaximum + 1)));
+        manual.embeddedPivotMaximum = Math.max(1, pivotMaximum - Math.floor(index / triesPerCap));
+      }
       status.textContent = 'Generating MG seed ' + actualSeed + '…';
       const request = {method:'Manual',seed:actualSeed,node:1,sameTypeCycle:true,manual,
         tuning:{boardSize:width,constructionNodes:200000,timeBudgetMilliseconds:60000}};
       const result = await generateMg(request);
       if (!result?.certified || !Array.isArray(result.cells) || !result.cells.some(Boolean)) {
-        if (fullOnly) continue;
+        if (attempts > 1) continue;
         throw Error(result?.diagnostic || 'MG could not verify a board for these settings.');
       }
       const occupied = result.cells.filter(Boolean);
       if (fullOnly && occupied.length !== width * width) continue;
       const base = { id:result.id, width, cells:result.cells,
-        solution:result.solution.map(({start,end})=>[start,end]) };
+        solution:result.solution.map(({start,end})=>[start,end]), pivots:result.pivots ?? undefined, pivotMode:result.pivotMode ?? undefined, requiredPivots:result.pivots ?? undefined };
+      const embeddedCount = base.requiredPivots?.length || 0;
+      const pivotCount = diagonalPivots ? Math.max(0, pivotMaximum - embeddedCount) : 0;
       if (emptyPivotsOnly && base.cells.length - occupied.length < pivotCount) {
+        if (attempts > 1) continue;
         throw Error('This board has too few empty cells for the selected Pivot count. Try fewer Pivots or turn off a filler stage.');
       }
       const withBuds = addLinkedBuds(base,budCount);
+      if (!withBuds && attempts > 1) continue;
       if (!withBuds) throw Error('Linked buds did not fit this seed. Try another seed or fewer buds.');
       const withLabElements = addLabElements(withBuds, rainbowCount, pivotCount, actualSeed, emptyPivotsOnly, pivotMode);
+      if (!withLabElements && attempts > 1) continue;
       if (!withLabElements) throw Error('Could not place these elements while preserving a clearing solution.');
       const withGlass = addGlassTiles(withLabElements, glassMaximum, actualSeed);
       if (!withGlass) {
-        if (fullOnly) continue;
+        if (attempts > 1) continue;
         throw Error('No crossing can hold Glass while preserving the solution for this seed. Try another seed.');
       }
       const next = addTrellises(withGlass, trellisMaximum, actualSeed);
       if (!next) {
-        if (fullOnly) continue;
+        if (attempts > 1) continue;
         throw Error('No Turning Trellis placement kept the solution for this seed. Try another seed.');
       }
       const trellisCount = next.trellis?.filter(Boolean).length || 0;
       if (trellisCount) next.id += '-trellis-' + trellisCount;
+      if (manual.embeddedPivot) {
+        const initial = { ...next, buds: next.buds || next.cells.map(() => 0) };
+        const bends = result.solution.filter(move => move.pivot != null);
+        const needsOverlayProof = budCount || rainbowCount || glassMaximum || trellisMaximum || pivotCount;
+        const lostDependency = bends.some(bend => {
+          if (legalPath(initial, width, bend.start, bend.end)) return true;
+          if (!needsOverlayProof) return false;
+          const withoutPivot = { ...initial, pivots: initial.pivots.filter(cell => cell !== bend.pivot) };
+          const alternative = findRoute(withoutPivot, width, [], performance.now() + 500, 100000);
+          return alternative.route || alternative.limited;
+        });
+        let final = initial;
+        for (const move of next.solution) {
+          final = cut(final, width, ...move);
+          if (!final) break;
+        }
+        if (lostDependency || !final || final.cells.some(Boolean) || final.buds.some(Boolean)) {
+          if (attempts > 1) continue;
+          throw Error('This seed did not preserve all required blocked bends.');
+        }
+      }
       const glassCount = next.glass?.filter(Boolean).length || 0;
       if (glassCount) next.id += '-glass-' + glassCount;
       if (budCount) next.id += '-buds-' + budCount;
@@ -846,11 +903,13 @@ async function loadMgBoard(width, seed, seedInput) {
       openLevel(next);
       status.textContent = width + '×' + width + ' · seed ' + actualSeed + ' · ' +
         mgStages[manual.chainStage] + ' · ' + (filledCells.length + glassCount + trellisCount) + '/' + base.cells.length +
-        ' cells · ' + new Set(filledCells).size + ' types · ' + budCount + ' buds' + (rainbowCount || pivotCount ? ' · ' + rainbowCount + ' rainbows · ' + pivotCount + (pivotCount ? ' ' + pivotMode : '') + ' pivots' : '') + (glassCount ? ' · ' + glassCount + ' glass tiles' : '') + (trellisCount ? ' · ' + trellisCount + ' trellises' : '');
+        ' cells · ' + new Set(filledCells).size + ' types · ' + budCount + ' buds' + (rainbowCount || pivotCount ? ' · ' + rainbowCount + ' rainbows · ' + pivotCount + (pivotCount ? ' ' + pivotMode : '') + ' pivots' : '') + (glassCount ? ' · ' + glassCount + ' glass tiles' : '') + (trellisCount ? ' · ' + trellisCount + ' trellises' : '') + (manual.embeddedPivot ? ' · ' + embeddedCount + '/' + pivotMaximum + ' required Lateral Pivot' + (embeddedCount === 1 ? '' : 's') : '');
       if (advance) seedInput.value = actualSeed % Number(seedInput.max) + 1;
       return;
     }
-    status.textContent = glassMaximum || trellisMaximum
+    status.textContent = manual.embeddedPivot
+      ? 'No certified blocked bend found after ' + attempts + ' attempts with these settings.'
+      : glassMaximum || trellisMaximum
       ? 'No fully filled board with the selected crossings in 50 seeds.'
       : 'No fully filled board in 50 seeds with these settings.';
   } catch (error) {
@@ -898,11 +957,13 @@ try {
       toggle.addEventListener('change', updateCount);
       updateCount();
     }
-    const pivotToggles = [get('lab-pivots-lateral'), get('lab-pivots-diagonal')];
+    const lateralPivot = get('lab-pivots-lateral');
+    const diagonalPivot = get('lab-pivots-diagonal');
     const updatePivotCount = () => {
-      get('lab-pivots-count-option').hidden = !pivotToggles.some(toggle => toggle.checked);
+      get('lab-pivots-count-option').hidden = !lateralPivot.checked && !diagonalPivot.checked;
     };
-    for (const toggle of pivotToggles) toggle.addEventListener('change', updatePivotCount);
+    lateralPivot.addEventListener('change', updatePivotCount);
+    diagonalPivot.addEventListener('change', updatePivotCount);
     updatePivotCount();
     get('lab-set-option').hidden = true;
     get('lab-load').textContent = 'Generate board';
@@ -912,11 +973,15 @@ try {
     const size = get('lab-size');
     const types = get('lab-types');
     for (const width of [4, 3]) size.prepend(new Option(width + '×' + width, width));
-    size.addEventListener('change', () => {
+    const embeddedPivot = get('lab-pivots-lateral');
+    const updateSize = () => {
       const width = Number(size.value);
       types.max = width < 5 ? width : 8;
       if (Number(types.value) > Number(types.max)) types.value = width - 1;
-    });
+      if (width === 3 && embeddedPivot.checked) types.value = 3;
+    };
+    size.addEventListener('change', updateSize);
+    embeddedPivot.addEventListener('change', updateSize);
     for (const [id, puzzle, label] of [
       ['glass-demo', glassDemo, 'Glass Tile'],
       ['trellis-demo', trellisDemo, 'Turning Trellis'],
@@ -929,6 +994,17 @@ try {
         get('lab-status').textContent = '4×4 · ' + label + ' demo';
       };
     }
+    get('lateral-trial').hidden = false;
+    get('lateral-trial-load').onclick = () => {
+      if (preparing) return;
+      const variant = get('lateral-trial-variant').value;
+      const { label, ...trial } = lateralTrials[variant];
+      openLevel({
+        ...trial, id: 'lateral-pivot-' + variant, width: 4, cells: lateralTrialCells,
+        ...(trial.pivots.length ? { pivotMode: 'lateral' } : {}),
+      });
+      get('lab-status').textContent = '4×4 · Lateral Pivot test · ' + label;
+    };
     get('lab-seed').value = 20001;
     for (const id of ['mg-stage','mg-seed-bias','mg-chain-bias','mg-group-bias']) {
       const input = get(id);

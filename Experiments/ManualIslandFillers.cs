@@ -5,11 +5,11 @@ internal static class ManualIslandFillers
 {
     internal sealed record Pair(int Island,int Counterpart,int Type,int CutIndex,int NeighborMatches);
     internal sealed record Result(int[] Cells,BoardCut[] Solution,List<Pair> Pairs,int[] Unfilled);
-    internal static Result Fill(int[] original,BoardCut[] solution,int seed,int node,CancellationToken cancellation)
+    internal static Result Fill(int[] original,BoardCut[] solution,int seed,int node,CancellationToken cancellation, IReadOnlySet<int> reserved=null)
     {
         int size=(int)Math.Sqrt(original.Length);var cells=(int[])original.Clone();var cuts=solution.ToList();var pairs=new List<Pair>();
         var random=new Random(unchecked(seed*397^node*104729^29173));
-        bool Island(int i)=>cells[i]==0&&Neighbors(i,size).All(n=>cells[n]!=0);
+        bool Island(int i)=>reserved?.Contains(i)!=true&&cells[i]==0&&Neighbors(i,size).All(n=>cells[n]!=0);
         var attempted=new HashSet<int>();
         while(true){
             int island=Enumerable.Range(0,cells.Length).FirstOrDefault(i=>Island(i)&&!attempted.Contains(i),-1);
@@ -18,7 +18,7 @@ internal static class ManualIslandFillers
             var expected=Removals(cells,cuts);if(expected==null)throw new InvalidOperationException("Invalid chain before island fill.");
             var candidates=new List<(int Other,int Type,int Score,int Tie)>();
             var types=cells.Where(t=>t>0).Distinct().OrderBy(t=>t).ToArray();
-            for(int other=0;other<cells.Length;other++)if(other!=island&&cells[other]==0&&LabGeometry.Trace(size,island,other).Length>0)
+            for(int other=0;other<cells.Length;other++)if(other!=island&&reserved?.Contains(other)!=true&&cells[other]==0&&LabGeometry.Trace(size,island,other).Length>0)
                 foreach(int type in types){
                     int score=Neighbors(island,size).Concat(Neighbors(other,size)).Distinct().Count(i=>cells[i]==type);
                     candidates.Add((other,type,score,random.Next()));
@@ -50,7 +50,7 @@ internal static class ManualIslandFillers
     {
         int size=(int)Math.Sqrt(cells.Length);var state=(int[])cells.Clone();var result=new List<int[]>();
         foreach(var cut in cuts){
-            var span=LabGeometry.Trace(size,cut.Start,cut.End);int type=state[cut.Start];
+            var span=LabGeometry.Trace(size,cut);int type=state[cut.Start];
             if(type==0||state[cut.End]!=type||span.Length==0||span.Any(i=>state[i]!=0&&state[i]!=type))return null;
             var removed=span.Where(i=>state[i]==type).ToArray();if(removed.Length<2)return null;
             result.Add(removed);foreach(int i in removed)state[i]=0;

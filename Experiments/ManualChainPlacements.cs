@@ -58,10 +58,10 @@ internal static class ManualChainPlacements
         }
         return false;
     }
-    internal static List<Placement> Find(int[] cells,int size,int[] previous,int count,bool diagonal,CancellationToken cancellation,bool opening=false)
+    internal static List<Placement> Find(int[] cells,int size,int[] previous,int count,bool diagonal,CancellationToken cancellation,bool opening=false,int[] parentPath=null)
     {
         var result=new List<Placement>();var cache=For(size);
-        ulong parentSpan=cache.LineMask(previous.Min(),previous.Max()),occupied=Occupied(cells);
+        ulong parentSpan=parentPath==null?cache.LineMask(previous.Min(),previous.Max()):Mask(parentPath),occupied=Occupied(cells);
         foreach(var candidate in cache.Templates(count,diagonal,opening)){
             cancellation.ThrowIfCancellationRequested();
             if((candidate.SpanMask&occupied)!=0)continue;

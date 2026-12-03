@@ -4,6 +4,8 @@ namespace Bomome.Bouquet.Domain
     {
         public int Start { get; }
         public int End { get; }
-        public BoardCut(int start, int end) { Start = start; End = end; }
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        public int? Pivot { get; }
+        public BoardCut(int start, int end, int? pivot = null) { Start = start; End = end; Pivot = pivot; }
     }
 }

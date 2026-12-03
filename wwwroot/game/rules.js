@@ -13,16 +13,16 @@ function matchesEnds(state, start, end) {
 }
 
 function* paths(state, width, start, end) {
-  if (!matchesEnds(state, start, end)) return;
   const straight = span(width, start, end);
   if (straight) yield { points: [start, end], cells: straight };
   for (const pivot of state.pivots || []) {
     const first = span(width, start, pivot);
     const second = span(width, pivot, end);
     if (!first || !second) continue;
-    if (state.pivotMode && state.pivotMode !== 'full') {
+    const mode = (pivot === state.requiredPivot || state.requiredPivots?.includes(pivot)) ? 'lateral' : state.pivotMode;
+    if (mode && mode !== 'full') {
       const diagonalLeg = leg => ![1, width].includes(Math.abs(leg[1] - leg[0]));
-      const wantDiagonal = state.pivotMode === 'diagonal';
+      const wantDiagonal = mode === 'diagonal';
       if (diagonalLeg(first) !== wantDiagonal || diagonalLeg(second) !== wantDiagonal) continue;
     }
     const cells = [...first, ...second.slice(1)];
@@ -41,6 +41,7 @@ function trellisAllows(state, width, path, index, offset) {
 }
 
 export function legalPath(state, width, start, end) {
+  if (!matchesEnds(state, start, end)) return null;
   for (const path of paths(state, width, start, end)) {
     let type = 0;
     const clear = path.cells.every((index, offset) => {
@@ -74,8 +75,12 @@ export function cut(state, width, start, end, path = legalPath(state, width, sta
   return next;
 }
 
-export function possiblePath(state, width, start, end) {
+export function dragPath(state, width, start, end) {
   return paths(state, width, start, end).next().value;
+}
+
+export function possiblePath(state, width, start, end) {
+  return matchesEnds(state, start, end) ? dragPath(state, width, start, end) : undefined;
 }
 
 export function alignedTargets(state, width, start) {
@@ -88,7 +93,7 @@ export function legalTargets(state, width, start) {
 
 // Try the reference route first, then search alternate cuts within a small budget.
 // Every returned move belongs to a replayable clearing route from this state.
-export function findRoute(current, width, reference, deadline) {
+export function findRoute(current, width, reference, deadline, maxStates = 4000) {
   for (let offset = 0; offset < reference.length; offset++) {
     let state = current;
     for (const [a, b] of reference.slice(offset)) {
@@ -104,7 +109,7 @@ export function findRoute(current, width, reference, deadline) {
   let limited = false;
   function canClear(state) {
     if (!state.cells.some(Boolean)) return [];
-    if (performance.now() > deadline || dead.size >= 4000) {
+    if (performance.now() > deadline || dead.size >= maxStates) {
       limited = true;
       return false;
     }

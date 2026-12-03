@@ -18,6 +18,8 @@ public static partial class Program
             return new System.Text.Json.Nodes.JsonObject
             {
                 ["cells"] = result["cells"]?.DeepClone(),
+                ["pivots"] = result["pivots"]?.DeepClone(),
+                ["pivotMode"] = result["pivotMode"]?.DeepClone(),
                 ["solution"] = result["solution"]?.DeepClone(),
                 ["certified"] = result["certified"]?.DeepClone(),
                 ["diagnostic"] = result["diagnostic"]?.DeepClone(),

@@ -3,9 +3,9 @@ using Bomome.Bouquet.Domain;
 internal static class ManualFinalPair
 {
     internal sealed record Result(bool Applied,string Reason,int[] Cells,BoardCut[] Solution,int Type,int[] Pair,int CheckedStates,bool Fallback=false,bool ShortcutSafe=true,string Mode="final-fill");
-    internal static Result Fill(int[] cells,BoardCut[] cuts,int seed,int node,CancellationToken cancellation,int maximumTypes=12)
+    internal static Result Fill(int[] cells,BoardCut[] cuts,int seed,int node,CancellationToken cancellation,int maximumTypes=12,IReadOnlySet<int> reserved=null)
     {
-        int size=(int)Math.Sqrt(cells.Length);var empty=Enumerable.Range(0,cells.Length).Where(i=>cells[i]==0).ToArray();int checkedStates=0;
+        int size=(int)Math.Sqrt(cells.Length);var empty=Enumerable.Range(0,cells.Length).Where(i=>cells[i]==0&&reserved?.Contains(i)!=true).ToArray();int checkedStates=0;
         Result Skip(string reason)=>new(false,reason,cells,cuts,0,empty,checkedStates);
         if(empty.Length==1)return ExtendPair(cells,cuts,empty[0],seed,node,cancellation);
         if(empty.Length is not (2 or 3))return Skip("Requires exactly two or three vacant cells.");
@@ -37,7 +37,7 @@ internal static class ManualFinalPair
         if(expected==null)throw new InvalidOperationException("Invalid certificate before island extension.");
         var random=new Random(unchecked(seed*397^node*104729^41971));
         foreach(int at in Enumerable.Range(0,cuts.Length).OrderBy(_=>random.Next())){
-            cancellation.ThrowIfCancellationRequested();var group=expected[at];
+            cancellation.ThrowIfCancellationRequested();if(cuts[at].Pivot.HasValue)continue;var group=expected[at];
             if(group.Length!=2||!ManualIslandFillers.Neighbors(group[0],size).Contains(group[1]))continue;
             var triple=group.Append(island).OrderBy(i=>i).ToArray();var line=LabGeometry.Trace(size,triple[0],triple[^1]);
             if(line.Length==0||triple.Any(i=>!line.Contains(i)))continue;

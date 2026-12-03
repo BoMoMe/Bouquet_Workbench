@@ -12,6 +12,10 @@ static class LabGeometry
         if(start==end || (dx!=0 && dy!=0 && Math.Abs(dx)!=Math.Abs(dy))) return Array.Empty<int>();
         return Enumerable.Range(0,Math.Max(Math.Abs(dx),Math.Abs(dy))+1).Select(i=>start+i*(Math.Sign(dx)+width*Math.Sign(dy))).ToArray();
     }
+    public static int[] Trace(int width, BoardCut cut) => cut.Pivot is int pivot
+        ? Trace(width, cut.Start, pivot).Concat(Trace(width, pivot, cut.End).Skip(1)).ToArray()
+        : Trace(width, cut.Start, cut.End);
+
     public static void Validate(int[] cells,int width,int height)
     {
         if(width<2 || width>16 || height<2 || height>16 || cells==null || cells.Length!=width*height || cells.Any(v=>v<0 || v>12))
@@ -34,7 +38,7 @@ static class LabGeometry
     {
         var state=(int[])cells.Clone(); var groups=new List<LabGroup>();
         foreach(var cut in solution) {
-            var path=Trace(width,cut.Start,cut.End);int type=state[cut.Start];
+            var path=Trace(width,cut);int type=state[cut.Start];
             var removed=path.Where(i=>state[i]==type).ToArray();
             groups.Add(new LabGroup(cut,path,removed,type));foreach(int i in removed)state[i]=0;
         }
