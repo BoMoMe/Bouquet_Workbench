@@ -1,8 +1,8 @@
 import { combineQuadrants, compositeWidth, quadrantWidth } from './quadrants.js?v=1';
-import { decodeBoard, encodeBoard } from './board-code.js?v=8';
+import { decodeBoard, encodeBoard } from './board-code.js?v=9';
 import { addGlassTiles, addLabElements, addLinkedBuds, addTrellises } from './game-elements.js?v=16';
 import { choose, interval, record } from './progression.js?v=2';
-import { alignedTargets, cut, dragPath, findRoute, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=92';
+import { alignedTargets, cut, dragPath, findRoute, hasLegalCut, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=94';
 
 const params = new URLSearchParams(location.search);
 const look = params.get('look');
@@ -236,12 +236,19 @@ function render(message = '', focus = null) {
   get('remaining').textContent = left + ' left';
   get('message').textContent = message || (states.length === 1 && selected === null && !hint ? level.tip?.replaceAll('spheres', 'pieces').replaceAll('sphere', 'piece') : '') || '';
   get('assistant').disabled = left === 0;
+  get('dead-end-hint').hidden = left === 0 || hasLegalCut(state, level.width);
   get('undo').disabled = states.length < 2;
   get('restart').disabled = states.length < 2 && selected === null;
   board.style.setProperty('--width', level.width);
+  const composite = level.width === compositeWidth;
+  get('separate-quadrants-option').hidden = !composite;
+  get('separate-quadrants').checked = Boolean(level.separateQuadrants);
+  board.toggleAttribute('data-quadrants', composite && Boolean(level.separateQuadrants));
   board.replaceChildren(...state.cells.map((type, index) => {
     const tile = document.createElement('button');
     tile.className = type ? 'tile' : 'tile empty';
+    if (composite && index % compositeWidth === quadrantWidth - 1) tile.classList.add('quadrant-right');
+    if (composite && Math.floor(index / compositeWidth) === quadrantWidth - 1) tile.classList.add('quadrant-bottom');
     if (showGuideSource && index === selected) tile.classList.add('guide-source');
     if (hint?.includes(index)) tile.classList.add('hint');
     if (state.rainbows?.[index]) tile.classList.add('rainbow');
@@ -304,7 +311,7 @@ function openLevel(next, resume = false) {
   }
   const moves = resume && save.id === next.id ? [...save.moves] : [];
   level = next;
-  states = [{ cells: next.cells, buds: next.buds || next.cells.map(() => 0), rainbows: next.rainbows, pivots: next.pivots, pivotMode: next.pivotMode, requiredPivot: next.requiredPivot, requiredPivots: next.requiredPivots, glass: next.glass, trellis: next.trellis }];
+  states = [{ cells: next.cells, buds: next.buds || next.cells.map(() => 0), rainbows: next.rainbows, pivots: next.pivots, pivotMode: next.pivotMode, requiredPivot: next.requiredPivot, requiredPivots: next.requiredPivots, glass: next.glass, trellis: next.trellis, separateQuadrants: next.separateQuadrants }];
   selected = pointer = null;
   dragConnector.hidden = true;
   assistedCuts = [];
@@ -668,6 +675,15 @@ get('levels').disabled = true;
 get('play').onclick = () => {
   const current = (campaign ? save.dda.board : null) || levels.find(entry => entry.id === save.id);
   openLevel(current || levels[0], Boolean(current));
+};
+get('separate-quadrants').onchange = event => {
+  if (level?.width !== compositeWidth) return;
+  const separateQuadrants = event.target.checked;
+  level = { ...level, separateQuadrants };
+  states = states.map(state => ({ ...state, separateQuadrants }));
+  selected = null;
+  assistedCuts = [];
+  render();
 };
 get('undo').onclick = () => {
   if (states.length < 2) return;

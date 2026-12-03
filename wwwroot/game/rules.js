@@ -15,6 +15,7 @@ function matchesEnds(state, start, end) {
 }
 
 function* paths(state, width, start, end) {
+  if (width === compositeWidth && state.separateQuadrants && quadrantOf(start) !== quadrantOf(end)) return;
   const straight = span(width, start, end);
   if (straight) yield { points: [start, end], cells: straight };
   for (const pivot of state.pivots || []) {
@@ -147,6 +148,10 @@ export function findRoute(current, width, reference, deadline, maxStates = 4000)
     if (limited) break;
   }
   return { route: null, limited };
+}
+
+export function hasLegalCut(state, width) {
+  return !legalCuts(state, width).next().done;
 }
 
 function* legalCuts(state, width) {

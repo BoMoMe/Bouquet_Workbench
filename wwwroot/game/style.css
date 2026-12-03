@@ -219,3 +219,19 @@ dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px so
   #board .tile.trellis-turn::after{animation:trellis-turn 180ms ease-out both}
   @keyframes trellis-turn{from{transform:rotate(-90deg)}to{transform:rotate(0)}}
 }
+
+.assistant-control{position:relative}
+#dead-end-hint{
+  position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:4;
+  width:max-content;max-width:165px;padding:5px 9px;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface);color:var(--ink);font-size:.76rem;line-height:1.3;text-align:center;pointer-events:none
+}
+#dead-end-hint::after{
+  content:"";position:absolute;top:100%;left:calc(50% - 4px);width:7px;height:7px;
+  background:var(--surface);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  transform:translateY(-4px) rotate(45deg)
+}
+
+#separate-quadrants-option[hidden]{display:none}
+#board[data-quadrants] .quadrant-right{border-right:2px solid var(--muted)}
+#board[data-quadrants] .quadrant-bottom{border-bottom:2px solid var(--muted)}

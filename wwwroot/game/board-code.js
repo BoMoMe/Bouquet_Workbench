@@ -1,10 +1,10 @@
-import { cut } from './rules.js?v=92';
+import { cut } from './rules.js?v=94';
 
 // BL1 is a snapshot, independent of generator seeds, settings, and board IDs.
 // Keep decoding BL1 when introducing new formats or mechanics.
 const prefixes = new Set(['BL1.', 'BL2.', 'BL3.', 'BL4.', 'BL5.', 'BL6.']);
 const maxLength = 4096;
-const fields = new Set(['width', 'cells', 'solution', 'buds', 'rainbows', 'pivots', 'glass', 'trellis', 'pivotMode', 'requiredPivot', 'requiredPivots']);
+const fields = new Set(['width', 'cells', 'solution', 'buds', 'rainbows', 'pivots', 'glass', 'trellis', 'pivotMode', 'requiredPivot', 'requiredPivots', 'separateQuadrants']);
 
 export function encodeBoard(board) {
   const snapshot = {};
@@ -34,8 +34,9 @@ export function decodeBoard(input) {
   if (!board || Object.keys(board).some(key => !fields.has(key))) bad();
   const { width, cells, solution, buds, rainbows, pivots, glass, trellis, pivotMode, requiredPivot, requiredPivots } = board;
   if (prefix === 'BL6.') {
-    if (width !== 10 || Object.keys(board).some(key => !['width', 'cells', 'solution'].includes(key))) bad();
+    if (width !== 10 || Object.keys(board).some(key => !['width', 'cells', 'solution', 'separateQuadrants'].includes(key))) bad();
   } else if (!Number.isInteger(width) || width < 3 || width > 7) bad();
+  if (board.separateQuadrants !== undefined && (prefix !== 'BL6.' || typeof board.separateQuadrants !== 'boolean')) bad();
   const length = width * width;
   const inRange = (value, max) => Number.isInteger(value) && value >= 0 && value <= max;
   const grid = (array, valid) => Array.isArray(array) && array.length === length && array.every(valid);
