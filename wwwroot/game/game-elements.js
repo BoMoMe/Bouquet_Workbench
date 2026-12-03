@@ -1,4 +1,4 @@
-import { cut, legalPath } from './rules.js?v=84';
+import { cut, legalPath } from './rules.js?v=92';
 
 function alignedSpan(a,b,width) {
   const dx=b%width-a%width, dy=Math.floor(b/width)-Math.floor(a/width);

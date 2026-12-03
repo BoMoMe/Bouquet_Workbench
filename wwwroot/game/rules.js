@@ -1,3 +1,5 @@
+import { compositeCell, compositeWidth, quadrantOf, quadrantWidth } from './quadrants.js?v=1';
+
 function span(width, start, end) {
   if (start === end) return null;
   const dx = end % width - start % width;
@@ -94,6 +96,21 @@ export function legalTargets(state, width, start) {
 // Try the reference route first, then search alternate cuts within a small budget.
 // Every returned move belongs to a replayable clearing route from this state.
 export function findRoute(current, width, reference, deadline, maxStates = 4000) {
+  if (width === compositeWidth) {
+    const route = [];
+    let independent = true;
+    for (let quadrant = 0; quadrant < 4; quadrant++) {
+      const indices = Array.from({ length: quadrantWidth ** 2 }, (_, cell) => compositeCell(quadrant, cell));
+      const cells = indices.map(cell => current.cells[cell]);
+      if (!cells.some(Boolean)) continue;
+      const local = reference.filter(move => move.every(cell => quadrantOf(cell) === quadrant))
+        .map(move => move.map(cell => indices.indexOf(cell)));
+      const result = findRoute({ cells, buds: cells.map(() => 0) }, quadrantWidth, local, deadline, maxStates);
+      if (!result.route) { independent = false; break; }
+      route.push(...result.route.map(move => move.map(cell => indices[cell])));
+    }
+    if (independent) return { route, limited: false };
+  }
   for (let offset = 0; offset < reference.length; offset++) {
     let state = current;
     for (const [a, b] of reference.slice(offset)) {

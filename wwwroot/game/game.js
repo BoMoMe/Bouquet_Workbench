@@ -1,7 +1,8 @@
-import { decodeBoard, encodeBoard } from './board-code.js?v=6';
-import { addGlassTiles, addLabElements, addLinkedBuds, addTrellises } from './game-elements.js?v=14';
+import { combineQuadrants, compositeWidth, quadrantWidth } from './quadrants.js?v=1';
+import { decodeBoard, encodeBoard } from './board-code.js?v=8';
+import { addGlassTiles, addLabElements, addLinkedBuds, addTrellises } from './game-elements.js?v=16';
 import { choose, interval, record } from './progression.js?v=2';
-import { alignedTargets, cut, dragPath, findRoute, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=87';
+import { alignedTargets, cut, dragPath, findRoute, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=92';
 
 const params = new URLSearchParams(location.search);
 const look = params.get('look');
@@ -817,6 +818,41 @@ async function generateMg(request) {
   return result;
 }
 
+async function loadQuadBoard(seed, seedInput, manual) {
+  const status = get('lab-status');
+  const button = get('lab-load');
+  const fullOnly = get('mg-full').checked;
+  const maxSeed = Number(seedInput.max);
+  preparing = true;
+  button.disabled = true;
+  try {
+    const boards = [];
+    for (let quadrant = 0; quadrant < 4; quadrant++) {
+      for (let attempt = 0; attempt < (fullOnly ? 50 : 12); attempt++) {
+        const quadSeed = (seed - 1 + quadrant * 104729 + attempt) % maxSeed + 1;
+        status.textContent = 'Generating quadrant ' + (quadrant + 1) + ' of 4 · seed ' + quadSeed + '…';
+        const result = await generateMg({
+          method:'Manual', seed:quadSeed, node:1, sameTypeCycle:true, manual,
+          tuning:{boardSize:quadrantWidth,constructionNodes:200000,timeBudgetMilliseconds:60000},
+        });
+        if (!result?.certified || !result.cells?.some(Boolean) || (fullOnly && result.cells.includes(0))) continue;
+        boards.push({ id:result.id, cells:result.cells, solution:result.solution.map(({start,end})=>[start,end]) });
+        break;
+      }
+      if (boards.length !== quadrant + 1) throw Error('No compatible board for quadrant ' + (quadrant + 1) + '. Try another seed.');
+    }
+    const next = combineQuadrants(boards);
+    openLevel(next);
+    status.textContent = '10×10 · seed ' + seed + ' · ' + next.cells.filter(Boolean).length + '/100 cells';
+    if (get('lab-advance').checked) seedInput.value = seed % maxSeed + 1;
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    preparing = false;
+    button.disabled = false;
+  }
+}
+
 async function loadMgBoard(width, seed, seedInput) {
   const typesInput = get('lab-types');
   if (!typesInput.reportValidity() || !typesInput.value) return;
@@ -831,6 +867,7 @@ async function loadMgBoard(width, seed, seedInput) {
     islandsEnabled: get('mg-islands').checked, finalCellsEnabled: get('mg-final').checked,
     pocketsEnabled: get('mg-pockets').checked,
   };
+  if (width === compositeWidth) return loadQuadBoard(seed, seedInput, manual);
   manual.embeddedPivot = get('lab-pivots-lateral').checked;
   if (manual.embeddedPivot && manual.chainStage < 2) {
     status.textContent = 'Embedded blocked bend requires chain stage 2A or 2B.';
@@ -1005,10 +1042,12 @@ try {
     for (const option of document.querySelectorAll('.mg-option')) option.hidden = false;
     const size = get('lab-size');
     const types = get('lab-types');
+    size.add(new Option('10×10', compositeWidth));
     for (const width of [4, 3]) size.prepend(new Option(width + '×' + width, width));
     const embeddedPivot = get('lab-pivots-lateral');
     const updateSize = () => {
       const width = Number(size.value);
+      get('lab-elements').hidden = width === compositeWidth;
       types.max = width < 5 ? width : 8;
       if (Number(types.value) > Number(types.max)) types.value = width - 1;
       if (width === 3 && embeddedPivot.checked) types.value = 3;
