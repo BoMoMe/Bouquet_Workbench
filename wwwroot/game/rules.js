@@ -150,6 +150,32 @@ export function findRoute(current, width, reference, deadline, maxStates = 4000)
   return { route: null, limited };
 }
 
+// Only flag pieces with no potential route, even if temporary blockers clear.
+export function orphanCells(state, width) {
+  const occupied = state.cells.flatMap((type, index) => type ? [index] : []);
+  const types = state.cells.map((type, index) => [type, state.buds?.[index]].filter(Boolean));
+  const reachable = new Set();
+  for (const [offset, start] of occupied.entries()) {
+    for (let i = offset + 1; i < occupied.length; i++) {
+      const end = occupied[i];
+      const startWild = state.rainbows?.[start];
+      const endWild = state.rainbows?.[end];
+      const anyColor = startWild && endWild;
+      const matching = startWild ? types[end] : endWild ? types[start] : types[start].filter(type => types[end].includes(type));
+      if (!matching.length && !anyColor) continue;
+      for (const path of paths(state, width, start, end)) {
+        if (path.cells.some(index => state.glass?.[index] === 2)) continue;
+        for (const index of path.cells) {
+          if (state.cells[index] && (anyColor || state.rainbows?.[index] || matching.includes(state.cells[index]))) {
+            reachable.add(index);
+          }
+        }
+      }
+    }
+  }
+  return new Set(occupied.filter(index => !reachable.has(index)));
+}
+
 export function hasLegalCut(state, width) {
   return !legalCuts(state, width).next().done;
 }

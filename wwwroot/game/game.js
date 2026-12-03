@@ -2,7 +2,7 @@ import { combineQuadrants, compositeWidth, quadrantWidth } from './quadrants.js?
 import { decodeBoard, encodeBoard } from './board-code.js?v=9';
 import { addGlassTiles, addLabElements, addLinkedBuds, addTrellises } from './game-elements.js?v=16';
 import { choose, interval, record } from './progression.js?v=2';
-import { alignedTargets, cut, dragPath, findRoute, hasLegalCut, legalPath, legalTargets, possiblePath, planAssistance } from './rules.js?v=94';
+import { alignedTargets, cut, dragPath, findRoute, hasLegalCut, legalPath, legalTargets, orphanCells, possiblePath, planAssistance } from './rules.js?v=95';
 
 const params = new URLSearchParams(location.search);
 const look = params.get('look');
@@ -22,6 +22,13 @@ let activeLook = previewLooks.includes(look) ? look : playerLooks.includes(saved
 
 const get = id => document.getElementById(id);
 const board = get('board');
+const orphanHint = get('orphan-hint');
+const orphanHintKey = 'bloomline.orphan-hint.v1';
+try { orphanHint.checked = localStorage.getItem(orphanHintKey) !== 'off'; } catch {}
+orphanHint.addEventListener('change', () => {
+  try { localStorage.setItem(orphanHintKey, orphanHint.checked ? 'on' : 'off'); } catch {}
+  if (level) render(get('message').textContent);
+});
 const guides = get('guides');
 const tapConnectors = get('tap-connectors');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -229,6 +236,7 @@ function render(message = '', focus = null) {
   const hint = assistedCuts[0];
   const targets = hint || selected === null ? [] : legalTargets(state, level.width, selected);
   const showGuideSource = !hint && selected !== null && alignedTargets(state, level.width, selected).length > 0;
+  const orphans = orphanHint.checked ? orphanCells(state, level.width) : null;
   const left = state.cells.filter(Boolean).length + state.buds.filter(Boolean).length;
   const number = campaign ? save.dda.node : levels.indexOf(level) + 1;
   get('level-number').textContent = sharedMode ? 'Shared puzzle' : lab ? 'Lab board' : 'Level ' + number;
@@ -251,6 +259,7 @@ function render(message = '', focus = null) {
     if (composite && Math.floor(index / compositeWidth) === quadrantWidth - 1) tile.classList.add('quadrant-bottom');
     if (showGuideSource && index === selected) tile.classList.add('guide-source');
     if (hint?.includes(index)) tile.classList.add('hint');
+    if (orphans?.has(index)) tile.classList.add('orphan-hint');
     if (state.rainbows?.[index]) tile.classList.add('rainbow');
     if (state.pivots?.includes(index)) {
       tile.classList.add('pivot');
@@ -274,6 +283,7 @@ function render(message = '', focus = null) {
       (glass === 1 ? ', intact glass tile' : glass === 2 ? ', cracked glass blocks cuts' : '') +
       (state.buds[index] ? (showBudColors.checked ? ', bud reveals ' + pieceNames[state.buds[index]] : ', hidden bud') : '') +
       (targets.includes(index) ? ', legal cut target' : '') +
+      (orphans?.has(index) ? ', no possible cut' : '') +
       (hint?.includes(index) ? ', Assistant target' : ''));
     if (type) {
       tile.style.setProperty('--piece', colors[type]);

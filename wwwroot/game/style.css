@@ -235,3 +235,9 @@ dialog{width:min(100% - 32px,450px);max-height:85dvh;overflow:auto;border:1px so
 #separate-quadrants-option[hidden]{display:none}
 #board[data-quadrants] .quadrant-right{border-right:2px solid var(--muted)}
 #board[data-quadrants] .quadrant-bottom{border-bottom:2px solid var(--muted)}
+
+#board .tile.orphan-hint{outline:2px solid var(--invalid);outline-offset:-3px}
+@media(prefers-reduced-motion:no-preference){
+  #board .tile.orphan-hint{animation:orphan-pulse 1.25s ease-in-out 3}
+  @keyframes orphan-pulse{50%{outline-color:transparent}}
+}
