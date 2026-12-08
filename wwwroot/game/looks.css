@@ -259,3 +259,13 @@
   background:linear-gradient(148deg,#ffffff52,transparent 57%),
     conic-gradient(#ef5261,#ffcd42,#49c688,#52aaff,#a86fe5,#ef5261);
 }
+
+
+:is([data-look="buttons"],[data-look="graphite"]) #board :is(.rainbow > .shape:not(.collected-piece), .rainbow-piece) {
+  --piece:#847b95;
+  border-radius:23%;
+}
+:is([data-look="buttons"],[data-look="graphite"]) #board :is(.rainbow > .shape:not(.collected-piece), .rainbow-piece)::after {
+  border-color:#ffffffe0;
+  border-radius:18%;
+}

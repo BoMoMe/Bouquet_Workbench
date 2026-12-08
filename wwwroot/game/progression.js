@@ -34,10 +34,12 @@ export function choose(state,node,seed) {
     return [...candidates.slice(offset),...candidates.slice(0,offset)]
       .sort((a,b) => Number(avoided.has(a.family))-Number(avoided.has(b.family)));
   });
-  if (role !== 'steady' || node < 15 || node % 7 !== 1) return ordered;
-  const trellis = ordered.filter(candidate => candidate.role === 'steady' && candidate.width === 6)
-    .map(candidate => ({...candidate, trellisCount:1, family:candidate.family+'-trellis'}));
-  return [...trellis, ...ordered];
+  if (role === 'relief' || node < 15 || (node - 15) % 5 !== 0) return ordered;
+  const element = ['trellis', 'bud', 'glass', 'rainbow', 'lateral'][Math.floor((node - 15) / 5) % 5];
+  const featured = ordered.filter(candidate => candidate.role === role && candidate.width >= 6)
+    .map(candidate => ({ ...candidate, element, family:candidate.family + '-' + element }));
+  return [...featured, ...ordered];
+
 }
 export function record(state,item,role,node) {
   state.recent = [...state.recent,item].slice(-8);
