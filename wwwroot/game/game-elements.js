@@ -1,4 +1,4 @@
-import { cut, legalPath } from './rules.js?v=92';
+import { cut, legalPath } from './rules.js?v=98';
 
 function alignedSpan(a,b,width) {
   const dx=b%width-a%width, dy=Math.floor(b/width)-Math.floor(a/width);
@@ -90,7 +90,8 @@ export function addLinkedBuds(board,count) {
 
 export function addLabElements(board, rainbowCount, pivotCount, seed, emptyPivotsOnly = false, pivotMode = 'full') {
   if (!rainbowCount && !pivotCount) return board;
-  const { cells, width, solution } = board;
+  const { width, solution } = board;
+  const cells = board.cells.slice();
   const buds = board.buds || cells.map(() => 0);
   const rainbows = cells.map(() => false);
   const pivots = [...(board.pivots || [])];
@@ -110,12 +111,29 @@ export function addLabElements(board, rainbowCount, pivotCount, seed, emptyPivot
   }
 
   let added = 0;
+  const palette = [...new Set(cells.filter(Boolean))];
   for (const index of order) {
     if (added === rainbowCount) break;
     if (!cells[index]) continue;
+    const original = cells[index];
     rainbows[index] = true;
-    if (replay()) added++;
-    else rainbows[index] = false;
+    const states = replay();
+    const usedAt = states?.findIndex(state => !state.rainbows[index]) - 1;
+    let placed = false;
+    if (usedAt >= 0) {
+      const before = states[usedAt];
+      const path = legalPath(before, width, ...solution[usedAt]);
+      if (path.cells.some(cell => cell !== index && before.cells[cell] && !before.rainbows[cell])) {
+        for (const other of palette) {
+          if (other === original || other === buds[index]) continue;
+          cells[index] = other;
+          // The certificate uses the wildcard to match a different visible color.
+          if (replay()) { placed = true; break; }
+        }
+      }
+    }
+    if (placed) added++;
+    else { cells[index] = original; rainbows[index] = false; }
   }
   if (added !== rainbowCount) return null;
   if (pivotCount) {
@@ -133,8 +151,17 @@ export function addLabElements(board, rainbowCount, pivotCount, seed, emptyPivot
       if (!replay()) pivots.splice(pivots.indexOf(index), 1);
     }
   }
-  if (pivots.length !== targetPivots || !replay()) return null;
-  return { ...board, rainbows, pivots, pivotMode: targetPivots && pivotMode !== 'full' ? pivotMode : undefined };
+  const verified = replay();
+  if (pivots.length !== targetPivots || !verified) return null;
+  for (let step = 0; step < solution.length; step++) {
+    const before = verified[step], after = verified[step + 1];
+    const used = order.filter(index => before.rainbows[index] && !after.rainbows[index]);
+    if (!used.length) continue;
+    const path = legalPath(before, width, ...solution[step]);
+    const ordinary = path.cells.find(cell => before.cells[cell] && !before.rainbows[cell]);
+    if (ordinary === undefined || used.some(index => before.cells[index] === before.cells[ordinary])) return null;
+  }
+  return { ...board, cells, rainbows, pivots, pivotMode: targetPivots && pivotMode !== 'full' ? pivotMode : undefined };
 }
 
 
@@ -201,20 +228,24 @@ function addCrossingTiles(board, maximum, seed, kind) {
         candidate.cells[cell] = 0;
         candidate.solution[step] = [survivors[0], survivors.at(-1)];
       }
-      for (const orientation of kind === 'trellis' ? [1, 2] : [1]) {
+      for (const orientation of kind === 'trellis' ? [5, 6] : [1]) {
         candidate[kind][cell] = orientation;
         const verified = replay(candidate);
-        if (!verified || verified.end[kind].some((value, index) =>
-          candidate[kind][index] && (kind === 'trellis' ? value < 3 : value !== 2))) continue;
-        const uses = verified.steps.flatMap(({ path }, index) => path.cells.includes(cell) ? [index] : []);
-        const competing = hasCompetingCut(verified.steps[uses[0]], cell);
-        const score = (uses.length > 1 ? 4 : 0) + (competing ? 2 : 0) + (uses[0] < 3 ? 1 : 0);
+        if (!verified) continue;
+        const crossings = index => verified.steps.flatMap(({ path }, step) => path.cells.includes(index) ? [step] : []);
+        if (candidate[kind].some((value, index) => value &&
+          (kind === 'trellis' ? crossings(index).length < 2 : verified.end.glass[index] !== 2))) continue;
+        const uses = crossings(cell);
+        const competing = verified.steps.slice(0, uses[0] + 1).some(step => hasCompetingCut(step, cell));
+        if (kind === 'glass' && !competing) continue;
+        const score = (uses.length > 2 ? 8 : 0) + (uses.at(-1) - uses[0] > 1 ? 4 : 0) +
+          (competing ? 2 : 0) + (uses[0] < 3 ? 1 : 0);
         if (score > bestScore) {
           best = { candidate: { ...candidate, [kind]: [...candidate[kind]] }, verified };
           bestScore = score;
         }
       }
-      if (bestScore === (kind === 'trellis' ? 7 : 3)) break;
+      if (bestScore === (kind === 'trellis' ? 15 : 3)) break;
     }
     if (!best) return added ? current : null;
     current = best.candidate;
